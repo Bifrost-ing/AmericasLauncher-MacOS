@@ -36,7 +36,284 @@
     ],
     "exe": "tools/macos/run.sh",
     "launchArgs": "run --execute \"{gameExe}\"",
-    "notes": "srt54558's fork of MacBox (beta branch), as published: its own low-memory preset for 16 GB Macs, no launcher patches",
+    "notes": "srt54558's fork of MacBox (beta branch), as published. The launcher applies the fork's own memory presets by the Mac's memory (Memory button: auto, 16, 24-36, 48 or 64 GB+)",
+    "recommended": {
+      "apple-16gb": {
+        "summary": "The project's low-ram preset (macbox.sh, Macs up to 18 GB), with Xbox Series S: 720p window, no Retina, textures capped at 128, no frame generation, 0.75 render scale, a 2 GB GPU budget and tight heaps, so the game fits a 16 GB Mac. The launcher runs tools/macos/run.sh, which applies only part of this by itself.",
+        "env": [
+          {
+            "name": "MACBOX_GPU",
+            "value": "metal",
+            "desc": "Native Apple Metal backend (the project's fastest and most complete)."
+          },
+          {
+            "name": "MACBOX_WINDOW_MAX",
+            "value": "1280x720",
+            "desc": "Caps the game window; the picture the game renders follows it."
+          },
+          {
+            "name": "MACBOX_METAL_RETINA",
+            "value": "0",
+            "desc": "1x backing scale instead of 2x Retina: less memory and GPU time for the picture."
+          },
+          {
+            "name": "MACBOX_METAL_RT_COMPRESS",
+            "value": "0",
+            "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
+          },
+          {
+            "name": "MACBOX_METAL_HW_RT",
+            "value": "0",
+            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
+          },
+          {
+            "name": "MACBOX_METAL_MAX_TEX_DIM",
+            "value": "128",
+            "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
+          },
+          {
+            "name": "MACBOX_METALFX_FG",
+            "value": "0",
+            "desc": "MetalFX frame generation (macOS 15+): more frames shown, more GPU time and memory."
+          },
+          {
+            "name": "MACBOX_PAIRED_WAVES",
+            "value": "0",
+            "desc": "Paired wave64 compute lowering (exact, but heavier on registers)."
+          },
+          {
+            "name": "MACBOX_RENDER_SCALE",
+            "value": "0.75",
+            "desc": "Internal render scale (1.0: the game's own)."
+          },
+          {
+            "name": "MACBOX_SPILL_SHADERS",
+            "value": "1",
+            "desc": "Spills large shaders to memory instead of failing them."
+          },
+          {
+            "name": "MACBOX_METAL_LAZY_CPU_WRAPS",
+            "value": "1",
+            "desc": "Wraps the game's CPU memory for the GPU only when it is used."
+          },
+          {
+            "name": "MACBOX_COLD_UNRESIDENT",
+            "value": "0",
+            "desc": "Keeps idle resources resident (the low-memory preset leaves this off)."
+          },
+          {
+            "name": "MACBOX_METAL_RESIDENCY_DETACH",
+            "value": "1",
+            "desc": "Lets macOS page out GPU memory the game is not using."
+          },
+          {
+            "name": "MACBOX_MLOCK_XMEM",
+            "value": "0",
+            "desc": "Does not pin the game's memory in RAM, so macOS can compress it on a small Mac."
+          },
+          {
+            "name": "MACBOX_TIGHT_HEAPS",
+            "value": "1",
+            "desc": "Smaller Metal heaps, less memory held in reserve."
+          },
+          {
+            "name": "MACBOX_TEXTURE_UNUSED_MB",
+            "value": "32",
+            "desc": "Gives up unused texture memory above this many MB."
+          },
+          {
+            "name": "MACBOX_SPLIT_WRAPS_MB",
+            "value": "32",
+            "desc": "Splits large memory wraps into pieces of this many MB."
+          },
+          {
+            "name": "MACBOX_METAL_BUDGET_GB",
+            "value": "2",
+            "desc": "GPU memory budget in GB."
+          },
+          {
+            "name": "MACBOX_METAL_PHYS_CHUNK_MB",
+            "value": "16",
+            "desc": "Allocates GPU memory in chunks of this many MB."
+          },
+          {
+            "name": "MACBOX_DSTORAGE_WORKERS",
+            "value": "3",
+            "desc": "Fewer DirectStorage threads: less memory for streaming buffers."
+          },
+          {
+            "name": "MACBOX_PIPELINE_WORKERS",
+            "value": "3",
+            "desc": "Fewer shader-compile threads: less memory at once."
+          }
+        ]
+      },
+      "apple-36gb": {
+        "summary": "The project's balanced preset (macbox.sh, 19-36 GB Macs), with Xbox Series S: 720p window, no Retina, textures capped at 256, MetalFX frame generation on.",
+        "env": [
+          {
+            "name": "MACBOX_GPU",
+            "value": "metal",
+            "desc": "Native Apple Metal backend (the project's fastest and most complete)."
+          },
+          {
+            "name": "MACBOX_WINDOW_MAX",
+            "value": "1280x720",
+            "desc": "Caps the game window; the picture the game renders follows it."
+          },
+          {
+            "name": "MACBOX_METAL_RETINA",
+            "value": "0",
+            "desc": "1x backing scale instead of 2x Retina: less memory and GPU time for the picture."
+          },
+          {
+            "name": "MACBOX_METAL_RT_COMPRESS",
+            "value": "0",
+            "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
+          },
+          {
+            "name": "MACBOX_METAL_HW_RT",
+            "value": "0",
+            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
+          },
+          {
+            "name": "MACBOX_METAL_MAX_TEX_DIM",
+            "value": "256",
+            "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
+          },
+          {
+            "name": "MACBOX_METALFX_FG",
+            "value": "1",
+            "desc": "MetalFX frame generation (macOS 15+): more frames shown, more GPU time and memory."
+          },
+          {
+            "name": "MACBOX_PAIRED_WAVES",
+            "value": "1",
+            "desc": "Paired wave64 compute lowering (exact, but heavier on registers)."
+          },
+          {
+            "name": "MACBOX_PAIRED_MAX_VGPRS",
+            "value": "36",
+            "desc": "Largest shader the paired lowering is used for."
+          },
+          {
+            "name": "MACBOX_SPLIT_WRAPS_MB",
+            "value": "32",
+            "desc": "Splits large memory wraps into pieces of this many MB."
+          },
+          {
+            "name": "MACBOX_RENDER_SCALE",
+            "value": "0.75",
+            "desc": "Internal render scale (1.0: the game's own)."
+          }
+        ]
+      },
+      "apple-48gb": {
+        "summary": "The project's high preset (macbox.sh, 37-48 GB Macs), with Xbox Series S: 1600x900 window, full textures, MetalFX frame generation on.",
+        "env": [
+          {
+            "name": "MACBOX_GPU",
+            "value": "metal",
+            "desc": "Native Apple Metal backend (the project's fastest and most complete)."
+          },
+          {
+            "name": "MACBOX_WINDOW_MAX",
+            "value": "1600x900",
+            "desc": "Caps the game window; the picture the game renders follows it."
+          },
+          {
+            "name": "MACBOX_METAL_RETINA",
+            "value": "0",
+            "desc": "1x backing scale instead of 2x Retina: less memory and GPU time for the picture."
+          },
+          {
+            "name": "MACBOX_METAL_RT_COMPRESS",
+            "value": "0",
+            "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
+          },
+          {
+            "name": "MACBOX_METAL_HW_RT",
+            "value": "0",
+            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
+          },
+          {
+            "name": "MACBOX_METAL_MAX_TEX_DIM",
+            "value": "0",
+            "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
+          },
+          {
+            "name": "MACBOX_METALFX_FG",
+            "value": "1",
+            "desc": "MetalFX frame generation (macOS 15+): more frames shown, more GPU time and memory."
+          },
+          {
+            "name": "MACBOX_PAIRED_WAVES",
+            "value": "1",
+            "desc": "Paired wave64 compute lowering (exact, but heavier on registers)."
+          },
+          {
+            "name": "MACBOX_PAIRED_MAX_VGPRS",
+            "value": "36",
+            "desc": "Largest shader the paired lowering is used for."
+          }
+        ]
+      },
+      "apple-64gb": {
+        "summary": "The project's quality preset (macbox.sh, Macs over 48 GB), with Xbox Series X: 1080p window, full textures, full render scale, MetalFX frame generation on.",
+        "env": [
+          {
+            "name": "MACBOX_GPU",
+            "value": "metal",
+            "desc": "Native Apple Metal backend (the project's fastest and most complete)."
+          },
+          {
+            "name": "MACBOX_WINDOW_MAX",
+            "value": "1920x1080",
+            "desc": "Caps the game window; the picture the game renders follows it."
+          },
+          {
+            "name": "MACBOX_METAL_RETINA",
+            "value": "0",
+            "desc": "1x backing scale instead of 2x Retina: less memory and GPU time for the picture."
+          },
+          {
+            "name": "MACBOX_METAL_RT_COMPRESS",
+            "value": "0",
+            "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
+          },
+          {
+            "name": "MACBOX_METAL_HW_RT",
+            "value": "0",
+            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
+          },
+          {
+            "name": "MACBOX_METAL_MAX_TEX_DIM",
+            "value": "0",
+            "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
+          },
+          {
+            "name": "MACBOX_METALFX_FG",
+            "value": "1",
+            "desc": "MetalFX frame generation (macOS 15+): more frames shown, more GPU time and memory."
+          },
+          {
+            "name": "MACBOX_PAIRED_WAVES",
+            "value": "1",
+            "desc": "Paired wave64 compute lowering (exact, but heavier on registers)."
+          },
+          {
+            "name": "MACBOX_PAIRED_MAX_VGPRS",
+            "value": "64",
+            "desc": "Largest shader the paired lowering is used for."
+          },
+          {
+            "name": "MACBOX_RENDER_SCALE",
+            "value": "1.0",
+            "desc": "Internal render scale (1.0: the game's own)."
+          }
+        ]
+      }
+    },
     "mac": {
       "builtFile": "target/x86_64-pc-windows-gnullvm/release/gdk-run.exe",
       "checks": [
