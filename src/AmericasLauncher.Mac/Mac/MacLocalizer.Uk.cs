@@ -376,5 +376,41 @@ Show in Finder ||| Показати у Finder
 Launch options ||| Параметри запуску
 F10 (fn+F10 on a Mac keyboard) shows the settings menu over the game: resolution, upscaler, frame generation and more, kept for the next launch. ||| F10 (fn+F10 на клавіатурі Mac) відкриває меню налаштувань поверх гри: роздільна здатність, масштабування, генерація кадрів та інше; вибір зберігається на наступний запуск.
 First launch only: the runner translates the game's shaders, which can take several minutes, and the first minutes in the world are slower. ||| Лише перший запуск: раннер перекладає шейдери гри, це може тривати кілька хвилин, і перші хвилини у світі гра йде повільніше.
+# ---- v3.0.0 interface
+General ||| Загальне
+Play ||| Грати
+Library ||| Бібліотека
+More ||| Більше
+Collapse menu ||| Згорнути меню
+Expand menu ||| Розгорнути меню
+Hide runner pages ||| Сховати сторінки раннерів
+Show runner pages ||| Показати сторінки раннерів
+Current ||| Поточна
+What changed in each version of the launcher for macOS, newest first. ||| Що змінилося в кожній версії лаунчера для macOS, від найновішої.
+The save folder of each runner, found in its Wine prefix. Each runner keeps its own saves. ||| Папка збережень кожного раннера, знайдена в його Wine-префіксі. Кожен раннер має власні збереження.
+Found automatically in the runner's Wine prefix: drive_c/users/<user>/AppData/Local/<runner>/data/<TITLE_ID>/saves (victory, macbox or winmac, by runner). Each runner keeps its own saves. The folder cannot be changed here. ||| Знаходиться автоматично в Wine-префіксі раннера: drive_c/users/<user>/AppData/Local/<runner>/data/<TITLE_ID>/saves (victory, macbox або winmac, залежно від раннера). Кожен раннер має власні збереження. Змінити папку тут не можна.
+Game settings ||| Налаштування гри
+Recommended Runners for now ||| Рекомендовані раннери зараз
+16 or 18 GB ||| 16 або 18 ГБ
+24 GB or more ||| 24 ГБ і більше
+Palmera (experimental) ||| Palmera (експериментальний)
+More Apple Silicon runners as they become playable on a Mac. ||| Більше раннерів для Apple Silicon, коли на них можна буде грати на Mac.
+Mods, once an Apple Silicon runner loads them. ||| Моди, щойно раннер для Apple Silicon почне їх завантажувати.
+A notarized app, so macOS opens it without asking. ||| Нотаризований застосунок, який macOS відкриває без запитань.
+Leaderboard ||| Таблиця лідерів
+Milestone ||| Етап
+Best FPS ||| Найкращий FPS
+Score ||| Бал
+Launcher ||| Лаунчер
+Game ||| Гра
+Launcher updates ||| Оновлення лаунчера
+Logs and release notes stay in English. ||| Журнали та примітки до випусків лишаються англійською.
+Review Before Build ||| Перевірка перед збиранням
+Pre-launch Tips ||| Поради перед запуском
+Questions & Requests? ||| Питання та побажання?
+Quit Americas Launcher? ||| Вийти з Americas Launcher?
+Choose the Game Folder in Settings and the game's own picture shows here. ||| Виберіть папку гри в налаштуваннях, і тут з'явиться власне зображення гри.
+xbs_splash.png was not found in the Game Folder. ||| xbs_splash.png не знайдено в папці гри.
+Open GitHub ||| Відкрити GitHub
 """;
 }

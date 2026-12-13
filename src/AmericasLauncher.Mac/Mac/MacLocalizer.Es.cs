@@ -376,5 +376,41 @@ Show in Finder ||| Mostrar en Finder
 Launch options ||| Opciones de inicio
 F10 (fn+F10 on a Mac keyboard) shows the settings menu over the game: resolution, upscaler, frame generation and more, kept for the next launch. ||| F10 (fn+F10 en un teclado Mac) muestra el menú de ajustes sobre el juego: resolución, escalado, generación de fotogramas y más, guardados para el próximo inicio.
 First launch only: the runner translates the game's shaders, which can take several minutes, and the first minutes in the world are slower. ||| Solo el primer inicio: el runner traduce los shaders del juego, lo que puede tardar varios minutos, y los primeros minutos en el mundo van más lentos.
+# ---- v3.0.0 interface
+General ||| General
+Play ||| Jugar
+Library ||| Biblioteca
+More ||| Más
+Collapse menu ||| Contraer menú
+Expand menu ||| Expandir menú
+Hide runner pages ||| Ocultar páginas de runners
+Show runner pages ||| Mostrar páginas de runners
+Current ||| Actual
+What changed in each version of the launcher for macOS, newest first. ||| Qué cambió en cada versión del launcher para macOS, de la más reciente a la más antigua.
+The save folder of each runner, found in its Wine prefix. Each runner keeps its own saves. ||| La carpeta de partidas guardadas de cada runner, encontrada en su prefijo de Wine. Cada runner guarda sus propias partidas.
+Found automatically in the runner's Wine prefix: drive_c/users/<user>/AppData/Local/<runner>/data/<TITLE_ID>/saves (victory, macbox or winmac, by runner). Each runner keeps its own saves. The folder cannot be changed here. ||| Se encuentra automáticamente en el prefijo de Wine del runner: drive_c/users/<user>/AppData/Local/<runner>/data/<TITLE_ID>/saves (victory, macbox o winmac, según el runner). Cada runner guarda sus propias partidas. La carpeta no se puede cambiar aquí.
+Game settings ||| Ajustes del juego
+Recommended Runners for now ||| Runners recomendados por ahora
+16 or 18 GB ||| 16 o 18 GB
+24 GB or more ||| 24 GB o más
+Palmera (experimental) ||| Palmera (experimental)
+More Apple Silicon runners as they become playable on a Mac. ||| Más runners para Apple Silicon a medida que se puedan jugar en Mac.
+Mods, once an Apple Silicon runner loads them. ||| Mods, en cuanto un runner para Apple Silicon los cargue.
+A notarized app, so macOS opens it without asking. ||| Una app notarizada, que macOS abre sin preguntar.
+Leaderboard ||| Clasificación
+Milestone ||| Hito
+Best FPS ||| Mejor FPS
+Score ||| Puntuación
+Launcher ||| Launcher
+Game ||| Juego
+Launcher updates ||| Actualizaciones del launcher
+Logs and release notes stay in English. ||| Los registros y las notas de versión siguen en inglés.
+Review Before Build ||| Revisar antes de compilar
+Pre-launch Tips ||| Consejos antes de jugar
+Questions & Requests? ||| ¿Preguntas y peticiones?
+Quit Americas Launcher? ||| ¿Salir de Americas Launcher?
+Choose the Game Folder in Settings and the game's own picture shows here. ||| Elige la carpeta del juego en Ajustes y aquí aparecerá la imagen del propio juego.
+xbs_splash.png was not found in the Game Folder. ||| No se encontró xbs_splash.png en la carpeta del juego.
+Open GitHub ||| Abrir GitHub
 """;
 }
