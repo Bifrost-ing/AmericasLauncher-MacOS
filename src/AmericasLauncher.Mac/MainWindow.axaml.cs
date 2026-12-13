@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using AmericasLauncher.Mac;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
@@ -36,13 +37,15 @@ public partial class MainWindow : Window
         ApplyCustomRunnerNames();
 
         ConfirmLaunchAsync = AskBeforeLaunchAsync;
+        ConfirmQuitAsync = () => Dialogs.MessageDialog.ShowAsync(this, "Quit", "Quit Americas Launcher?", yesNo: true);
         InitLaunchPage();
         InitSettingsPage();
         InitLauncherUpdates();
         UpdateOneClickState();
-        LoadReleaseNotes();   // the launcher opens on Home
         InitLanguage();
         UpdateTitleSection(HomeNavButton);
+        InitSidebar();
+        UpdateBannerArt();
         // The sidebar fills the window and keeps its last group at the bottom; when the window is too short it scrolls.
         SidebarScroll.PropertyChanged += (_, e) => { if (e.Property == ScrollViewer.ViewportProperty) SidebarGrid.MinHeight = SidebarScroll.Viewport.Height; };
     }
@@ -52,16 +55,38 @@ public partial class MainWindow : Window
 
     private void Coffee_Click(object? sender, RoutedEventArgs e) => OpenInFinder(CoffeeUrl);   // /usr/bin/open opens URLs too
 
-    private void Quit_Click(object? sender, RoutedEventArgs e) => Close();
+    /// <summary>The launcher's repository (the sidebar footer's GitHub button).</summary>
+    internal const string GithubUrl = "https://github.com/JzM1ckey/AmericasLauncher-MacOS";
 
-    /// <summary>The page's name after the title, in grey (" · Settings"), as the Windows launcher shows it.</summary>
+    private void GithubPage_Click(object? sender, RoutedEventArgs e) => OpenInFinder(GithubUrl);
+
+    private void Questions_Click(object? sender, RoutedEventArgs e) => OpenInFinder(GithubUrl + "/issues");
+
+    /// <summary>Quit asks first (v3.0.0, as on Windows). A seam for tests.</summary>
+    internal Func<Task<bool>> ConfirmQuitAsync { get; set; }
+
+    private async void Quit_Click(object? sender, RoutedEventArgs e)
+    {
+        if (await ConfirmQuitAsync()) Close();
+    }
+
+    /// <summary>The page's name after the title (" - Settings"), as the Windows launcher shows it; a runner page shows the
+    /// runner's name. The label is the sidebar's, so it follows the language.</summary>
     private void UpdateTitleSection(RadioButton page)
     {
-        var name = page.Content is StackPanel sp
-            ? sp.Children.OfType<TextBlock>().FirstOrDefault(t => !t.Classes.Contains("nav-icon"))?.Text ?? ""
+        var name = page.Content is Control c
+            ? c.GetLogicalDescendants().OfType<TextBlock>().FirstOrDefault(t => t.Classes.Contains("nav-label"))?.Text ?? ""
             : "";
-        TitleSectionText.Text = name == "" ? "" : "  ·  " + name;
+        TitleSectionText.Text = name == "" ? "" : "  -  " + name;
     }
+
+    /// <summary>The sidebar page that is open now.</summary>
+    private RadioButton CurrentNavButton() =>
+        NavButtons().FirstOrDefault(b => b.IsChecked == true) ?? HomeNavButton;
+
+    private IEnumerable<RadioButton> NavButtons() =>
+        new[] { HomeNavButton, ReleaseNotesNavButton, LaunchNavButton, SaveNavButton, FoldersNavButton,
+            PortStatusNavButton, RunnersNavButton, SettingsNavButton }.Concat(RunnerNavPanel.Children.OfType<RadioButton>());
 
     /// <summary>The language selector under the version (English, Ukrainian, Russian, French, Spanish), set from the saved choice.</summary>
     private void InitLanguage()
@@ -86,8 +111,7 @@ public partial class MainWindow : Window
         MacLocalizer.SetLanguage(code);
         // The game settings' tiles are made translated (their captions are upper case), so make them again.
         if (GameSettingsPanel != null) UpdateGameSettings();
-        if (SidebarGrid != null) UpdateTitleSection(new[] { HomeNavButton, LaunchNavButton, SaveNavButton, FoldersNavButton,
-            PortStatusNavButton, RunnersNavButton, SettingsNavButton }.First(b => b.IsChecked == true));
+        if (SidebarGrid != null) UpdateTitleSection(CurrentNavButton());
     }
 
     /// <summary>Opens a page by its view name (e.g. "SettingsView").</summary>
@@ -104,6 +128,7 @@ public partial class MainWindow : Window
         var button = viewName switch
         {
             "HomeView" => HomeNavButton,
+            "ReleaseNotesView" => ReleaseNotesNavButton,
             "SaveView" => SaveNavButton,
             "LaunchView" => LaunchNavButton,
             "PortStatusView" => PortStatusNavButton,
@@ -121,10 +146,11 @@ public partial class MainWindow : Window
         // previous button is still checked at this moment, so the page follows the sender.
         if (sender is not RadioButton { IsChecked: true } checkedButton) return;
         if (LaunchView == null || HomeView == null || PortStatusView == null || RunnersView == null || SettingsView == null || SaveView == null
-            || FoldersView == null || RunnerView == null) return;
+            || FoldersView == null || RunnerView == null || ReleaseNotesView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
 
         HomeView.IsVisible = checkedButton == HomeNavButton;
+        ReleaseNotesView.IsVisible = checkedButton == ReleaseNotesNavButton;
         LaunchView.IsVisible = checkedButton == LaunchNavButton;
         SaveView.IsVisible = checkedButton == SaveNavButton;
         PortStatusView.IsVisible = checkedButton == PortStatusNavButton;
@@ -135,7 +161,8 @@ public partial class MainWindow : Window
         if (checkedButton.Tag is string runnerId) OpenRunnerPage(runnerId);
         UpdateTitleSection(checkedButton);
 
-        if (checkedButton == HomeNavButton) LoadReleaseNotes();
+        if (checkedButton == ReleaseNotesNavButton) LoadReleaseNotes();
+        if (checkedButton == HomeNavButton || checkedButton.Tag is string || checkedButton == LaunchNavButton) UpdateBannerArt();
         if (checkedButton == SaveNavButton) RefreshSavePage();
         if (checkedButton == FoldersNavButton) RefreshFoldersPage();
         if (checkedButton == PortStatusNavButton && !_portLoadedOnce)

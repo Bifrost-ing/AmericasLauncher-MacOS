@@ -49,6 +49,8 @@ public sealed class MacPortStatusService(HttpClient http, Func<string> builtInJs
     /// <summary>One Mac runner's progress, as data/mac-status.json gives it.</summary>
     public sealed record RunnerStatus(string Name, string Repo, double Score, string Reached, string Story, string Render, double Fps, string Stability)
     {
+        /// <summary>The place on the Port Status leaderboard, 1 for the best score.</summary>
+        public int Rank { get; init; }
         public string ScoreLabel => $"{Score:0}%";
         public string FpsLabel => Fps > 0 ? $"{Fps:0.#} FPS" : "-";
     }

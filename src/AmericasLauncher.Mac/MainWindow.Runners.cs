@@ -262,11 +262,11 @@ public partial class MainWindow
     {
         if (MacMemory.Pressure() is not var (free, swap))
         {
-            SetStatus(game, Brushes.LimeGreen);
+            SetStatus(game, Brush.Parse("#4ADE80"));
             return;
         }
         var (memory, level) = MacMemory.Describe(free, swap);
-        SetStatus($"{game} · {memory}", level switch { 2 => Brushes.OrangeRed, 1 => Brushes.Orange, _ => Brushes.LimeGreen });
+        SetStatus($"{game} · {memory}", level switch { 2 => Brush.Parse("#F87171"), 1 => Brush.Parse("#F0C850"), _ => Brush.Parse("#4ADE80") });
         if (level == 2 && _memoryWarned < 2)
         {
             _memoryWarned = 2;
@@ -376,7 +376,7 @@ public partial class MainWindow
         if (Selected is not { } profile)
         {
             VersionText.Text = "Emulator version: -";
-            SetStatus("", Brushes.Gray);
+            SetStatus("", Brush.Parse("#9C9CA6"));
             return;
         }
 
@@ -389,12 +389,12 @@ public partial class MainWindow
                 if (source != "")
                 {
                     VersionText.Text = $"Source: {source} · not built yet";
-                    SetStatus("Downloaded, not built", Brushes.Orange);
+                    SetStatus("Downloaded, not built", Brush.Parse("#F0C850"));
                 }
                 else
                 {
                     VersionText.Text = "Emulator version: not installed";
-                    SetStatus("Not installed", Brushes.LightSlateGray);
+                    SetStatus("Not installed", Brush.Parse("#A3A3AD"));
                 }
                 return;
             }
@@ -409,23 +409,23 @@ public partial class MainWindow
 
             if (!await CanUseGitAsync())
             {
-                SetStatus("Git is unavailable", Brushes.LightSlateGray);
+                SetStatus("Git is unavailable", Brush.Parse("#A3A3AD"));
                 return;
             }
-            SetStatus("Checking for updates...", Brushes.LightSlateGray);
+            SetStatus("Checking for updates...", Brush.Parse("#A3A3AD"));
             var status = await _runners.CheckForUpdateAsync(profile, sourceOnly: true);
             if (ticket != _refreshCounter) return;
             switch (status)
             {
-                case UpdateStatus.UpToDate when needsBuild: SetStatus("Source newer than build", Brushes.Orange); break;
-                case UpdateStatus.UpToDate: SetStatus("Up to date", Brushes.LimeGreen); break;
-                case UpdateStatus.UpdateAvailable: SetStatus("New update available", Brushes.Orange); break;
-                default: SetStatus("Could not check for updates", Brushes.LightSlateGray); break;
+                case UpdateStatus.UpToDate when needsBuild: SetStatus("Source newer than build", Brush.Parse("#F0C850")); break;
+                case UpdateStatus.UpToDate: SetStatus("Up to date", Brush.Parse("#4ADE80")); break;
+                case UpdateStatus.UpdateAvailable: SetStatus("New update available", Brush.Parse("#F0C850")); break;
+                default: SetStatus("Could not check for updates", Brush.Parse("#A3A3AD")); break;
             }
         }
         catch
         {
-            if (ticket == _refreshCounter) SetStatus("Could not check for updates", Brushes.LightSlateGray);
+            if (ticket == _refreshCounter) SetStatus("Could not check for updates", Brush.Parse("#A3A3AD"));
         }
     }
 

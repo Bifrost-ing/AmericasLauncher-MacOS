@@ -53,16 +53,16 @@ public class HomeAndSaveTests
     }
 
     [AvaloniaFact]
-    public void Home_Shows_Quick_Play_And_Planned_Updates_Beside_Open_Release_Notes()
+    public void Home_Is_A_Quick_Play_Banner_With_Recommended_Runners_And_Planned_Updates()
     {
         var w = Open();
         var texts = w.FindControl<Control>("HomeView")!.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToList();
         Assert.Contains("Quick Play", texts);
         Assert.Contains("Planned / Future Updates", texts);
-        Assert.DoesNotContain(w.FindControl<Control>("HomeLeftColumn")!.GetVisualDescendants().OfType<TextBlock>(),
-            t => (t.Text ?? "").Contains("1-Click-Play"));   // older release notes still say it
-        Assert.True(w.FindControl<Expander>("ReleaseNotesExpander")!.IsExpanded);
-        Assert.NotEqual(Grid.GetColumn(w.FindControl<Control>("OneClickCard")!), Grid.GetColumn(w.FindControl<Control>("ReleaseNotesCard")!));
+        Assert.Contains("Recommended Runners for now", texts);
+        Assert.DoesNotContain(texts, t => t.Contains("1-Click-Play"));   // older release notes still say it; they live on their own page
+        Assert.NotNull(w.FindControl<Image>("QuickPlayImage")!.Source);
+        Assert.Null(w.FindControl<Control>("ReleaseNotesExpander"));
         w.Close();
     }
 
@@ -76,13 +76,13 @@ public class HomeAndSaveTests
     }
 
     [AvaloniaFact]
-    public void A_Faint_Background_Picture_Sits_Behind_The_Pages()
+    public void The_Banners_Show_The_Launchers_Art_Without_A_Game_Folder()
     {
         var w = Open();
-        var image = w.FindControl<Image>("BackgroundImage")!;
-        Assert.NotNull(image.Source);
-        Assert.InRange(image.Opacity, 0.05, 0.5);
-        Assert.False(image.IsHitTestVisible);
+        Assert.Null(w.FindControl<Image>("BackgroundImage"));   // v3.0.0: no picture behind the pages, it is on the banners
+        Assert.NotNull(w.FindControl<Image>("LaunchBannerArt")!.Source);
+        Assert.NotNull(w.FindControl<Image>("RunnerBannerArt")!.Source);
+        Assert.True(w.FindControl<TextBlock>("QuickPlayImageHint")!.IsVisible);
         w.Close();
     }
 

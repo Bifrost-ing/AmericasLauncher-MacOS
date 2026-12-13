@@ -21,6 +21,12 @@ public sealed class MacSettings
     /// <summary>Apple's Game Porting Toolkit .dmg when the user keeps it outside Downloads, or "".</summary>
     public string ToolkitDmg { get; set; } = "";
 
+    /// <summary>The sidebar is folded into an icon rail (v3.0.0).</summary>
+    public bool SidebarCollapsed { get; set; }
+
+    /// <summary>Launch's runner pages are folded away in the sidebar (v3.0.0).</summary>
+    public bool LaunchGroupFolded { get; set; }
+
     /// <summary>Never throws: a missing or unreadable file gives the defaults.</summary>
     public static MacSettings Load()
     {

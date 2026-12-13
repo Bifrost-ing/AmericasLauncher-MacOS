@@ -48,12 +48,13 @@ public class FoldersAndSidebarTests
     {
         var w = Open();
         w.ShowPage("FoldersView");
-        var panel = w.FindControl<UniformGrid>("FoldersPanel")!;
-        Assert.Equal(3, panel.Columns);
+        var panel = w.FindControl<StackPanel>("FoldersPanel")!;
         var titles = panel.Children.OfType<Border>()
-            .Select(b => ((TextBlock)((StackPanel)b.Child!).Children[0]).Text).ToList();
+            .Select(b => Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(b).OfType<TextBlock>()
+                .First(t => t.Classes.Contains("folder-title")).Text).ToList();
         Assert.Equal(Profile(w, "macbox").Name, titles[0]);
         Assert.Equal(w.FindControl<ListBox>("RunnerBox")!.ItemCount, titles.Count);
+        Assert.Equal(titles.Count.ToString(), w.FindControl<TextBlock>("FoldersCountText")!.Text);
         w.Close();
     }
 
@@ -85,11 +86,11 @@ public class FoldersAndSidebarTests
     }
 
     [AvaloniaFact]
-    public void Settings_Keeps_Language_And_Switches_In_The_Right_Column()
+    public void Settings_Keeps_Language_And_Switches_In_The_Launcher_Group()
     {
         var w = Open("""{ "ShowPreLaunchTips": false }""");
-        var right = w.FindControl<StackPanel>("SettingsRightColumn")!;
-        var names = right.GetLogicalDescendantsNames();
+        var group = w.FindControl<Control>("SettingsLauncherGroup")!;
+        var names = group.GetLogicalDescendantsNames();
         Assert.Contains("LanguageBox", names);
         Assert.Contains("ReviewBeforeBuildToggle", names);
         Assert.Contains("ShowPreLaunchTipsToggle", names);
@@ -98,16 +99,56 @@ public class FoldersAndSidebarTests
     }
 
     [AvaloniaFact]
-    public void A_Narrow_Settings_Page_Puts_The_Right_Column_Under_The_Rest()
+    public void Settings_Is_One_Column_With_A_Jump_Link_For_Every_Group()
     {
         var w = Open();
-        var right = w.FindControl<StackPanel>("SettingsRightColumn")!;
-        w.ApplySettingsLayout(700);
-        Assert.Equal((1, 0), (Grid.GetRow(right), Grid.GetColumn(right)));
-        Assert.False(w.FindControl<Border>("SettingsDivider")!.IsVisible);
-        w.ApplySettingsLayout(1200);
-        Assert.Equal((0, 2), (Grid.GetRow(right), Grid.GetColumn(right)));
-        Assert.True(w.FindControl<Border>("SettingsDivider")!.IsVisible);
+        var column = w.FindControl<StackPanel>("SettingsColumn")!;
+        var groups = new[] { "SettingsLauncherGroup", "SettingsGameGroup", "SettingsRunnersGroup", "SettingsLaunchOptionsGroup", "SettingsStorageGroup" };
+        foreach (var g in groups) Assert.NotNull(w.FindControl<Control>(g));
+        var tags = w.FindControl<Panel>("SettingsJumpLinks")!.Children.OfType<Button>().Select(b => b.Tag as string).ToList();
+        Assert.Equal(groups, tags);
+        Assert.Null(w.FindControl<Control>("SettingsRightColumn"));
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void The_Sidebar_Folds_Into_An_Icon_Rail_And_Remembers_It()
+    {
+        var w = Open();
+        Assert.False(w.SidebarCollapsed);
+        w.ApplySidebarCollapsed(true);
+        Assert.True(w.FindControl<Border>("SidebarPanel")!.Width < 100);
+        var label = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(w.FindControl<RadioButton>("HomeNavButton")!)
+            .OfType<TextBlock>().First(t => t.Classes.Contains("nav-label"));
+        Assert.False(label.IsVisible);
+        w.ApplySidebarCollapsed(false);
+        Assert.True(label.IsVisible);
+        Assert.Equal("MG", MainWindow.Monogram("MacBox GDK"));
+        Assert.Equal("WI", MainWindow.Monogram("WinMac"));
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public void Folding_Launch_Hides_The_Runner_Pages()
+    {
+        var w = Open();
+        w.ApplyLaunchGroupFolded(true);
+        Assert.False(w.FindControl<Grid>("LaunchSubItems")!.IsVisible);
+        w.ApplyLaunchGroupFolded(false);
+        Assert.True(w.FindControl<Grid>("LaunchSubItems")!.IsVisible);
+        w.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Quit_Asks_First()
+    {
+        var w = Open();
+        var asked = 0;
+        w.ConfirmQuitAsync = () => { asked++; return Task.FromResult(false); };
+        w.FindControl<Button>("QuitButton")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        await Task.Delay(10);
+        Assert.Equal(1, asked);
+        Assert.True(w.IsVisible);
         w.Close();
     }
 }

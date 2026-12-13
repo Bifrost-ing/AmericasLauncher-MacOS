@@ -3,14 +3,16 @@
         x:Class="AmericasLauncher.Dialogs.MessageDialog"
         Width="460" SizeToContent="Height" MaxHeight="600"
         CanResize="False" WindowStartupLocation="CenterOwner"
-        Background="#191E29" Foreground="#F8FAFC">
-    <StackPanel Margin="20" Spacing="16">
+        Background="#18181D" Foreground="#FFFFFF">
+    <StackPanel Margin="24,22" Spacing="18">
         <ScrollViewer MaxHeight="440">
-            <SelectableTextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="13" />
+            <SelectableTextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="13.5" LineHeight="20" Foreground="#E6E6EA" />
         </ScrollViewer>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button x:Name="NoButton" Content="No" IsVisible="False" MinWidth="80" />
-            <Button x:Name="OkButton" Content="OK" MinWidth="80" IsDefault="True" />
+            <Button x:Name="NoButton" Content="No" IsVisible="False" MinWidth="88" Padding="16,8"
+                    Classes="patriot-blue-button" HorizontalContentAlignment="Center" />
+            <Button x:Name="OkButton" Content="OK" MinWidth="88" Padding="16,8" IsDefault="True"
+                    Classes="patriot-blue-button patriot-red-button" HorizontalContentAlignment="Center" />
         </StackPanel>
     </StackPanel>
 </Window>

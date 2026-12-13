@@ -60,7 +60,7 @@ public partial class MainWindow
         return await win.ShowDialog<string?>(this);
     }
 
-    private static TextBlock Txt(string text, double size = 13, string color = "#CBD5E1") => new()
+    private static TextBlock Txt(string text, double size = 13, string color = "#C7C7CF") => new()
     {
         Text = text, FontSize = size, Foreground = Brush.Parse(color), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
     };
@@ -81,7 +81,7 @@ public partial class MainWindow
     private static Window NewDialog(string title, double width, double height) => new()
     {
         Title = title, Width = width, Height = height, WindowStartupLocation = WindowStartupLocation.CenterOwner,
-        Background = Brush.Parse("#191E29"), ShowInTaskbar = false, CanResize = true
+        Background = Brush.Parse("#18181D"), ShowInTaskbar = false, CanResize = true
     };
 
     private static Control DialogLayout(IEnumerable<Control> body, params Button[] buttons)
@@ -160,8 +160,8 @@ public partial class MainWindow
 
         var list = new ListBox
         {
-            ItemsSource = QuickPlayChoices(), Background = Brush.Parse("#131823"), Foreground = Brush.Parse("#F8FAFC"),
-            BorderBrush = Brush.Parse("#2E3A52"), FontSize = 13, Height = 260,
+            ItemsSource = QuickPlayChoices(), Background = Brush.Parse("#141418"), Foreground = Brush.Parse("#FFFFFF"),
+            BorderBrush = Brush.Parse("#34343B"), FontSize = 13, Height = 260,
             ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<RunnerProfile>((p, _) => new TextBlock
             {
                 Text = p?.Id == QuickPlayMainRunnerId ? $"{p.Name}  (Recommended)" : p?.Name
@@ -174,7 +174,7 @@ public partial class MainWindow
         next.Click += (_, _) => { if (list.SelectedItem is RunnerProfile picked) win.Close(picked); };
         cancel.Click += (_, _) => win.Close(null);
         list.DoubleTapped += (_, _) => { if (list.SelectedItem is RunnerProfile picked) win.Close(picked); };
-        win.Content = DialogLayout([Txt("1. Choose the runner for Quick Play:", 14, "#F8FAFC"), list], next, cancel);
+        win.Content = DialogLayout([Txt("1. Choose the runner for Quick Play:", 14, "#FFFFFF"), list], next, cancel);
         if (await win.ShowDialog<RunnerProfile?>(this) is { } chosen)
             await ShowRunnerSettingsPopupAsync(chosen, finishSetup: true);
     }

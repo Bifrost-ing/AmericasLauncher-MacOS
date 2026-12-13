@@ -43,7 +43,8 @@ public partial class MainWindow
     {
         _launcherUpdate = update;
         TitleUpdateText.IsVisible = update != null;
-        SettingsUpdateDot.IsVisible = update != null;
+        SettingsUpdateDot.IsVisible = update != null && !_sidebarCollapsed;
+        SettingsRailDot.IsVisible = update != null && _sidebarCollapsed;
         OpenReleaseButton.IsVisible = update != null;
         OpenReleaseButton.Content = update?.ZipUrl != null ? "Update Now" : "Open Release";
     }

@@ -25,6 +25,7 @@ public partial class MainWindow
         FoldersPanel.Children.Clear();
         foreach (var p in _launchProfiles)
             FoldersPanel.Children.Add(FolderCard(p));
+        FoldersCountText.Text = _launchProfiles.Count.ToString();
     }
 
     private void FoldersRefresh_Click(object? sender, RoutedEventArgs e) => RefreshFoldersPage();
@@ -72,55 +73,57 @@ public partial class MainWindow
         catch (Exception) { return null; }
     }
 
+    /// <summary>One compact row (v3.0.0): a status dot (green: on disk, gold: not downloaded yet), the runner's name
+    /// and folder, what is built there, and its three actions on the right.</summary>
     private Border FolderCard(RunnerProfile p)
     {
         var folder = RunnerFolder(p);
         var exists = Directory.Exists(folder);
         var linked = folder != RunnerService.SourceDir(p);
-        var card = new StackPanel();
-        card.Children.Add(new TextBlock { Text = p.Name, FontSize = 14, FontWeight = FontWeight.Bold, Foreground = Brush.Parse("#F8FAFC") });
-        card.Children.Add(new TextBlock
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
+        var dot = new Avalonia.Controls.Shapes.Ellipse
+        {
+            Width = 8, Height = 8, Fill = Brush.Parse(exists ? "#4ADE80" : "#F0C850"),
+            VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(4, 7, 14, 0)
+        };
+        row.Children.Add(dot);
+
+        var text = new StackPanel { Spacing = 3 };
+        Grid.SetColumn(text, 1);
+        var title = new TextBlock { Text = p.Name, FontSize = 14, FontWeight = FontWeight.SemiBold, Foreground = Brush.Parse("#FFFFFF") };
+        title.Classes.Add("folder-title");
+        text.Children.Add(title);
+        text.Children.Add(new TextBlock
         {
             Text = exists ? MacLocalizer.T("Folder: " + folder) : MacLocalizer.T("Folder not found"),
-            Foreground = Brush.Parse(exists ? "#94A3B8" : "#FACC15"),
-            FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0)
+            Foreground = Brush.Parse(exists ? "#A3A3AD" : "#F0C850"),
+            FontSize = 12, FontFamily = new FontFamily("Menlo, monospace"), TextWrapping = TextWrapping.Wrap
         });
-        if (linked)
-            card.Children.Add(new TextBlock
-            {
-                Text = MacLocalizer.T("Local folder (linked from the runners folder)"), FontSize = 12, Foreground = Brush.Parse("#60A5FA"),
-                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0)
-            });
-        card.Children.Add(new TextBlock
-        {
-            Text = MacLocalizer.T(FolderBuildInfo(p)), FontSize = 12.5, Foreground = Brush.Parse("#CBD5E1"),
-            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0)
-        });
+        var info = MacLocalizer.T(FolderBuildInfo(p));
+        if (linked) info += "  ·  " + MacLocalizer.T("Local folder (linked from the runners folder)");
+        text.Children.Add(new TextBlock { Text = info, FontSize = 12, Foreground = Brush.Parse("#C7C7CF"), TextWrapping = TextWrapping.Wrap });
+        row.Children.Add(text);
 
-        var buttons = new WrapPanel { Margin = new Thickness(0, 12, 0, 0) };
-        Button B(string text, bool enabled, Func<Task> act)
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+        Grid.SetColumn(buttons, 2);
+        void B(string label, bool enabled, Func<Task> act)
         {
             var b = new Button
             {
-                Content = MacLocalizer.T(text), IsEnabled = enabled && !_foldersBusy, Padding = new Thickness(12, 6),
-                Margin = new Thickness(0, 0, 8, 8), FontSize = 12.5
+                Content = MacLocalizer.T(label), IsEnabled = enabled && !_foldersBusy, Padding = new Thickness(12, 6), FontSize = 12.5
             };
             b.Classes.AddRange(["patriot-blue-button", "secondary-button"]);
             b.Click += async (_, _) => await act();
             buttons.Children.Add(b);
-            return b;
         }
         B("Add local folder", true, () => AddLocalFolderAsync(p));
         B("Move folder", exists, () => MoveRunnerFolderAsync(p));
         B("Open folder", exists, () => { OpenInFinder(folder); return Task.CompletedTask; });
-        card.Children.Add(buttons);
+        row.Children.Add(buttons);
 
-        return new Border
-        {
-            Background = Brush.Parse("#E0212838"), BorderBrush = Brush.Parse("#2E3A52"), BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(12), Padding = new Thickness(14), Margin = new Thickness(0, 0, 10, 10),
-            VerticalAlignment = VerticalAlignment.Stretch, Child = card
-        };
+        var border = new Border { Padding = new Thickness(12, 12), CornerRadius = new CornerRadius(8), Child = row };
+        border.Classes.Add("folder-row");
+        return border;
     }
 
     private static void OpenInFinder(string path)
