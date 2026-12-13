@@ -13,7 +13,23 @@ internal static class GitInstallation
     // Use the same executable for the card, the dependency check and git operations. An installer
     // can finish while the launcher is open, so don't cache a missing or removed installation.
     internal static Task<string?> FindAsync(CancellationToken ct) => Task.Run(
-        () => Find(Environment.GetEnvironmentVariable("PATH"), InstallRoots()), ct);
+        () => OperatingSystem.IsWindows()
+            ? Find(Environment.GetEnvironmentVariable("PATH"), InstallRoots())
+            : FindUnix(Environment.GetEnvironmentVariable("PATH")), ct);
+
+    // macOS (the Mac build shares this code): git on PATH, else Homebrew's or the Xcode command line tools'.
+    // An app opened from Finder gets a PATH without Homebrew, and there is no registry to read.
+    internal static string? FindUnix(string? path)
+    {
+        foreach (var dir in (path ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries)
+                     .Concat(["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]))
+        {
+            if (!Path.IsPathFullyQualified(dir)) continue;
+            var file = Path.Combine(dir, "git");
+            if (File.Exists(file)) return file;
+        }
+        return null;
+    }
 
     internal static string? Find(string? path, IEnumerable<string> roots)
     {
