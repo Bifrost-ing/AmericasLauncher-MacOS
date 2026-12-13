@@ -9,7 +9,9 @@ namespace AmericasLauncher.Mac;
 /// (the "mac" block of runners.mac.json). Paths are relative to the runner's source folder. Console is the
 /// Xbox profile used until the user picks one: "x", "s" or "off". ConsoleFirst: the runner takes --console
 /// before its other arguments (a native runner's script stops reading options at the game folder).
-/// ShaderConverterEnv: the variable that gets the path of Apple's Metal Shader Converter, for setup and launch.</summary>
+/// ShaderConverterEnv: the variable that gets the path of Apple's Metal Shader Converter, for setup and launch.
+/// RayTracingEnv: the runner's switch for the game's ray tracing (MacBox's MACBOX_BVH_BUILDER, on by default); the
+/// Ray tracing button sets it to 0.</summary>
 public sealed record MacRunnerExtras(
     string BuiltFile,
     IReadOnlyList<string> Checks,
@@ -17,7 +19,8 @@ public sealed record MacRunnerExtras(
     string WinePrefix,
     string Console = "x",
     bool ConsoleFirst = false,
-    string ShaderConverterEnv = "")
+    string ShaderConverterEnv = "",
+    string RayTracingEnv = "")
 {
     public static readonly MacRunnerExtras None = new("", [], [], "");
 }
@@ -76,7 +79,8 @@ public sealed class MacRunnerCatalog
                 Str(mac, "builtFile"), List(mac, "checks"), List(mac, "upscalers"), HomePath(Str(mac, "winePrefix")),
                 Str(mac, "console") is "s" or "off" ? Str(mac, "console") : "x",
                 mac.TryGetProperty("consoleFirst", out var first) && first.ValueKind == JsonValueKind.True,
-                Str(mac, "shaderConverterEnv"));
+                Str(mac, "shaderConverterEnv"),
+                Str(mac, "rayTracingEnv"));
         }
     }
 

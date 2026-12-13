@@ -66,6 +66,24 @@ public class MacSettingsTests
     }
 
     [AvaloniaFact]
+    public void Ray_Tracing_Is_On_And_Can_Be_Turned_Off_Per_Runner()
+    {
+        var w = Open();
+        var button = w.FindControl<Button>("RayTracingButton")!;
+        Assert.False(button.IsVisible);   // a Custom Runner has no ray-tracing switch
+        w.FindControl<ListBox>("RunnerBox")!.SelectedItem = w.VisibleRunners.First(p => p.Id == "macbox-srt");
+        Assert.True(button.IsVisible);
+        Assert.Equal("Ray tracing: ON", button.Content);
+        Click(button);
+        Assert.Equal("Ray tracing: OFF", button.Content);
+        Assert.Contains("macbox-srt", MacSettings.Load().RayTracingOff);
+        Click(button);
+        Assert.Equal("Ray tracing: ON", button.Content);
+        Assert.DoesNotContain("macbox-srt", MacSettings.Load().RayTracingOff);
+        w.Close();
+    }
+
+    [AvaloniaFact]
     public void Fsr_Without_Folder_Warns()
     {
         var w = Open();

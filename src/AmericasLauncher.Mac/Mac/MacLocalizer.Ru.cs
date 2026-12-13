@@ -86,6 +86,9 @@ Click to cycle the upscaler this runner offers: the game's own, AMD FSR, or Off.
 This runner has no upscaler choice. ||| У этого раннера нет выбора апскейлера.
 Memory: auto ({0}) ||| Память: авто ({0})
 Memory: {0} ||| Память: {0}
+Ray tracing: ON ||| Трассировка лучей: ВКЛ
+Ray tracing: OFF ||| Трассировка лучей: ВЫКЛ
+Click to turn the game's ray tracing on or off for this runner. Off stops building the ray-tracing structures: faster and lighter on memory, without ray-traced shadows and reflections. It applies at the next start. ||| Нажмите, чтобы включить или выключить трассировку лучей игры для этого раннера. Выключено: структуры для трассировки не строятся, игра быстрее и легче для памяти, но без трассированных теней и отражений. Действует со следующего запуска.
 Click to cycle the memory profile of this runner's recommended settings: auto (by this Mac's memory) or a Mac size. Smaller profiles cap textures and the window and keep the game's memory tighter. Picking a size also sets the Xbox profile its project pairs with it. ||| Нажмите, чтобы переключать профиль памяти рекомендуемых настроек этого раннера: авто (по памяти этого Mac) или размер Mac. Меньшие профили ограничивают текстуры и окно и держат память игры плотнее. Выбор размера также ставит профиль Xbox, с которым его сочетает проект раннера.
 Yellow: New source upstream (Update Source), or downloaded but not built yet (Build). ||| Жёлтый: в репозитории есть новые исходники («Обновить исходники») или они скачаны, но ещё не собраны («Собрать»).
 Yellow: Runner is installed, but an update is available. ||| Жёлтый: раннер установлен, но доступно обновление.

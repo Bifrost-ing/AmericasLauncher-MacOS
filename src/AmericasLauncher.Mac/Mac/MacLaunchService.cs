@@ -22,7 +22,8 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
     public Process Launch(
         RunnerProfile p, string gameFolder, string gameExe, Action<string> log, Action? onExited,
         RunnerLaunchOptions? options, string consoleMode, string upscaler, string fidelityFxDir, bool useRecommended,
-        Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null, string? memoryKey = null)
+        Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null, string? memoryKey = null,
+        bool rayTracing = true)
     {
         if (!catalog.IsInstalled(p)) throw new InvalidOperationException($"{p.Name} is not installed yet.");
         if (!Directory.Exists(gameFolder)) throw new InvalidOperationException("Game folder not found: " + gameFolder);
@@ -75,6 +76,9 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         env.TryAdd("VICTORY_NO_HANG_WATCHDOG", "1");   // world loads on a Mac outlast the game's own hang watchdog
         env.TryAdd("NO_COLOR", "1");
         if (!string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot)) env.TryAdd("VICTORY_CACHE_DIR", RunnerService.CustomCacheRoot);
+        // Ray tracing turned off with its button: the runner's switch, over the preset and the launch options.
+        var rtEnv = catalog.Extras(p).RayTracingEnv;
+        if (!rayTracing && rtEnv.Length > 0) env[rtEnv] = "0";
         if (extraEnv != null)   // a benchmark run's switches, over everything else
             foreach (var (name, value) in extraEnv) env[name] = value;
 
@@ -87,6 +91,8 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         if (options is { IsEmpty: false })
             log($"Your launch options for {p.Name}: {options.Env.Count} environment variable(s)" +
                 (string.IsNullOrWhiteSpace(options.ExtraArgs) ? "" : $", extra arguments: {options.ExtraArgs.Trim()}"));
+        if (rtEnv.Length > 0)
+            log(rayTracing ? "Ray tracing: ON" : $"Ray tracing: OFF ({rtEnv}=0)");
         if (catalog.SupportsConsole(p))
             log($"Console: {(consoleMode == "off" ? "OFF" : consoleMode == "s" ? "Xbox Series S" : "Xbox Series X")}");
         log("> " + string.Join(' ', args.Select(a => a.Contains(' ') ? $"\"{a}\"" : a)));

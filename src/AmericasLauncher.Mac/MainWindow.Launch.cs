@@ -72,6 +72,7 @@ public partial class MainWindow
         UpdateConsoleState();
         UpdateUpscalerState();
         UpdateMemoryState();
+        UpdateRayTracingState();
         UpdateBenchButton();
         UpdateRunnerLegendAndButtons(Selected);
         _ = RefreshVersionAsync();
@@ -88,6 +89,7 @@ public partial class MainWindow
             UpdateConsoleState();
             UpdateUpscalerState();
             UpdateMemoryState();
+            UpdateRayTracingState();
             UpdateBenchButton();
             UpdateRunnerLegendAndButtons(Selected);
             _ = RefreshVersionAsync();
@@ -198,6 +200,7 @@ public partial class MainWindow
         _macSettings.Save();
         UpdateUpscalerState();
         UpdateMemoryState();
+        UpdateRayTracingState();
         if (next == "fsr" && string.IsNullOrWhiteSpace(_macSettings.FidelityFxDir))
             Log("[!] FSR needs the folder with amd_fidelityfx_upscaler_dx12.dll (Settings > Custom Directories).");
     }
@@ -241,9 +244,34 @@ public partial class MainWindow
             UpdateConsoleState();
         }
         UpdateMemoryState();
+        UpdateRayTracingState();
         UpdateRecommendedText();
         if (!_config.UseRecommended)
             Log("[!] The memory profile is part of the recommended settings, which are off (Settings > Recommended Settings).");
+    }
+
+    // ---- Ray tracing (Mac settings) -----------------------------------------------------------------------------
+
+    /// <summary>The Ray tracing button: shown for a runner with a ray-tracing switch (MacBox and its srt fork).
+    /// On by default; off sets the switch to 0 at the next start.</summary>
+    private void UpdateRayTracingState()
+    {
+        var supported = Selected is { } p && _catalog.Extras(p).RayTracingEnv.Length > 0;
+        RayTracingButton.IsVisible = supported;
+        RayTracingButton.IsEnabled = supported;
+        if (!supported || Selected is not { } profile) return;
+        RayTracingButton.Content = _macSettings.RayTracingOff.Contains(profile.Id) ? "Ray tracing: OFF" : "Ray tracing: ON";
+        ToolTip.SetTip(RayTracingButton,
+            "Click to turn the game's ray tracing on or off for this runner. Off stops building the ray-tracing " +
+            "structures: faster and lighter on memory, without ray-traced shadows and reflections. It applies at the next start.");
+    }
+
+    private void RayTracing_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).RayTracingEnv.Length == 0) return;
+        if (!_macSettings.RayTracingOff.Remove(profile.Id)) _macSettings.RayTracingOff.Add(profile.Id);
+        _macSettings.Save();
+        UpdateRayTracingState();
     }
 
     private void Console_Click(object? sender, RoutedEventArgs e)

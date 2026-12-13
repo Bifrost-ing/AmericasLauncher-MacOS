@@ -898,6 +898,7 @@ public partial class MainWindow
         _macSettings.ToolkitDmg = "";
         UpdateUpscalerState();
         UpdateMemoryState();
+        UpdateRayTracingState();
         UpdateFidelityFxDirBox();
         UpdateToolkitDmgBox();
 

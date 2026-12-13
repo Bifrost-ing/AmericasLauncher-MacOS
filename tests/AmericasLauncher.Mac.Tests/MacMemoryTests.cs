@@ -54,6 +54,9 @@ public class MacMemoryTests
         Assert.Equal(texDim, env["MACBOX_METAL_MAX_TEX_DIM"]);
         Assert.Equal(fg, env["MACBOX_METALFX_FG"]);
         Assert.All(srt.Recommended.Values.SelectMany(r => r.Env), e => Assert.NotEqual("", e.Description));
+        // Ray tracing stays as the runner has it; only the Ray tracing button turns it off.
+        Assert.DoesNotContain(srt.Recommended.Values.SelectMany(r => r.Env), e => e.Name is "MACBOX_METAL_HW_RT" or "MACBOX_BVH_BUILDER");
+        Assert.Equal("MACBOX_BVH_BUILDER", MacRunnerCatalog.Load().Extras(srt).RayTracingEnv);
     }
 
     [Fact]
