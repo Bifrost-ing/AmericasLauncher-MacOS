@@ -10,7 +10,7 @@
     <AssemblyName>AmericasLauncher</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>2.2.6</Version>
+    <Version>2.3.0</Version>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
@@ -36,6 +36,19 @@
     <Compile Remove="..\AmericasLauncher\Services\GamepadService.cs" />
     <Compile Remove="..\AmericasLauncher\Services\DiscordRpcService.cs" />
     <Compile Remove="..\AmericasLauncher\Services\LarpCityDisplay.cs" />
+    <!-- Windows only (from the Windows launcher 2.7-3.2): Win32 file APIs, WPF dialogs, brushes and pictures. -->
+    <Compile Remove="..\AmericasLauncher\Services\FolderTransfer.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\LocalSaveArchive.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\LarpPhotos.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\ThemeBrushes.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\ThemedMessageBox.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\TooltipTemplateSelector.cs" />
+    <!-- Windows mods (Menyoo, Portwatch, mod packages) and the WPF prompts; Mac/DownloadCheck.Ask.cs replaces DownloadCheck.Ask.cs. -->
+    <Compile Remove="..\AmericasLauncher\Services\DownloadCheck.Ask.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\ExternalLink.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\ModPackage.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\MenyooService.cs" />
+    <Compile Remove="..\AmericasLauncher\Services\PortwatchPackage.cs" />
     <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
     <!-- The Mac runner list replaces the Windows one (runners.json). -->
     <Content Include="Data\runners.mac.json">

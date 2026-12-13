@@ -245,6 +245,9 @@
                                     <Button x:Name="UpscalerButton" Classes="patriot-blue-button" Content="Upscaler: Game"
                                             Height="30" FontSize="11" Padding="6,0" Margin="0,0,0,6"
                                             HorizontalAlignment="Stretch" Click="Upscaler_Click"/>
+                                    <Button x:Name="MemoryButton" Classes="patriot-blue-button" Content="Memory: auto"
+                                            Height="30" FontSize="11" Padding="6,0" Margin="0,0,0,6" IsVisible="False"
+                                            HorizontalAlignment="Stretch" Click="Memory_Click"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -360,6 +363,10 @@
                                         <Button Classes="patriot-blue-button" Margin="0,0,10,6"
                                                 Content="{Binding #UpscalerButton.Content}"
                                                 IsEnabled="{Binding #UpscalerButton.IsEnabled}" Click="Upscaler_Click"/>
+                                        <Button Classes="patriot-blue-button" Margin="0,0,10,6"
+                                                Content="{Binding #MemoryButton.Content}"
+                                                IsVisible="{Binding #MemoryButton.IsVisible}"
+                                                IsEnabled="{Binding #MemoryButton.IsEnabled}" Click="Memory_Click"/>
                                         <Button Classes="patriot-blue-button" Margin="0,0,10,6"
                                                 Content="{Binding #BenchButton.Content}"
                                                 IsVisible="{Binding #BenchButton.IsVisible}"

@@ -84,6 +84,9 @@ Click to cycle between Xbox Series X, Xbox Series S, and OFF for this runner. ||
 This runner has no console selection. ||| Este runner no tiene selección de consola.
 Click to cycle the upscaler this runner offers: the game's own, AMD FSR, or Off. MetalFX is not offered by any Mac runner yet. ||| Haz clic para alternar el escalador de este runner: el del juego, AMD FSR u Off. Ningún runner para Mac ofrece MetalFX todavía.
 This runner has no upscaler choice. ||| Este runner no tiene opción de escalador.
+Memory: auto ({0}) ||| Memoria: auto ({0})
+Memory: {0} ||| Memoria: {0}
+Click to cycle the memory profile of this runner's recommended settings: auto (by this Mac's memory) or a Mac size. Smaller profiles cap textures and the window and keep the game's memory tighter. Picking a size also sets the Xbox profile its project pairs with it. ||| Haz clic para alternar el perfil de memoria de los ajustes recomendados de este runner: auto (según la memoria de este Mac) o un tamaño de Mac. Los perfiles pequeños limitan las texturas y la ventana y ajustan la memoria del juego. Elegir un tamaño también fija el perfil de Xbox que su proyecto le asocia.
 Yellow: New source upstream (Update Source), or downloaded but not built yet (Build). ||| Amarillo: hay código nuevo (Actualizar código), o está descargado pero aún sin compilar (Compilar).
 Yellow: Runner is installed, but an update is available. ||| Amarillo: el runner está instalado, pero hay una actualización disponible.
 Black: Runner is not built yet. ||| Negro: el runner aún no está compilado.

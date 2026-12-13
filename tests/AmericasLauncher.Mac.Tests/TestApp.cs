@@ -37,7 +37,9 @@ public static class TestAppBuilder
     /// <summary>Deletes the launcher's config so a test starts from defaults (or writes its own).</summary>
     public static void ResetConfig(string? json = null)
     {
-        if (File.Exists(Services.Paths.ConfigFile)) File.Delete(Services.Paths.ConfigFile);
+        // The config service falls back to the copy from before the last save, so that goes too.
+        foreach (var file in new[] { "", ".bak", ".corrupt" }.Select(s => Services.Paths.ConfigFile + s))
+            if (File.Exists(file)) File.Delete(file);
         if (json == null) return;
         Directory.CreateDirectory(Services.Paths.Root);
         File.WriteAllText(Services.Paths.ConfigFile, json);

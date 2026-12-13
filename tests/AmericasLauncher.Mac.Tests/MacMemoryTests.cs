@@ -13,8 +13,11 @@ public class MacMemoryTests
     [InlineData(8, "apple-16gb")]
     [InlineData(16, "apple-16gb")]
     [InlineData(18, "apple-16gb")]
-    [InlineData(24, "apple")]
-    [InlineData(64, "apple")]
+    [InlineData(24, "apple-36gb")]
+    [InlineData(36, "apple-36gb")]
+    [InlineData(48, "apple-48gb")]
+    [InlineData(64, "apple-64gb")]
+    [InlineData(128, "apple-64gb")]
     public void Preset_Key_Follows_The_Macs_Memory(int gb, string key) => Assert.Equal(key, MacMemory.PresetKey(gb * GB));
 
     [Fact]
@@ -23,6 +26,62 @@ public class MacMemoryTests
         var p = new RunnerProfile();
         p.Recommended["apple"] = new RecommendedPreset { Summary = "apple" };
         Assert.Equal("apple", MacMemory.PresetFor(p, 16 * GB)!.Summary);
+    }
+
+    [Fact]
+    public void A_Runner_Without_A_Profile_For_This_Mac_Uses_Its_Apple_Ones()
+    {
+        var p = new RunnerProfile();
+        p.Recommended["apple"] = new RecommendedPreset { Summary = "apple" };
+        p.Recommended["apple-16gb"] = new RecommendedPreset { Summary = "16" };
+        Assert.Equal("16", MacMemory.PresetFor(p, 16 * GB)!.Summary);
+        Assert.Equal("apple", MacMemory.PresetFor(p, 32 * GB)!.Summary);
+        Assert.Equal(["apple-16gb"], MacMemory.ProfilesOf(p));
+    }
+
+    [Theory]
+    [InlineData(16, "apple-16gb", "128", "0")]
+    [InlineData(32, "apple-36gb", "256", "1")]
+    [InlineData(48, "apple-48gb", "0", "1")]
+    [InlineData(96, "apple-64gb", "0", "1")]
+    public void The_Srt_Fork_Gets_Its_Own_Preset_For_The_Macs_Memory(int gb, string key, string texDim, string fg)
+    {
+        var srt = MacRunnerCatalog.Load().Profiles.Single(p => p.Id == "macbox-srt");
+        Assert.Equal(["apple-16gb", "apple-36gb", "apple-48gb", "apple-64gb"], MacMemory.ProfilesOf(srt));
+        var env = MacMemory.PresetFor(srt, gb * GB)!.Env.ToDictionary(e => e.Name, e => e.Value);
+        Assert.Same(srt.Recommended[key], MacMemory.PresetFor(srt, gb * GB));
+        Assert.Equal("metal", env["MACBOX_GPU"]);
+        Assert.Equal(texDim, env["MACBOX_METAL_MAX_TEX_DIM"]);
+        Assert.Equal(fg, env["MACBOX_METALFX_FG"]);
+        Assert.All(srt.Recommended.Values.SelectMany(r => r.Env), e => Assert.NotEqual("", e.Description));
+    }
+
+    [Fact]
+    public void The_16_GB_Srt_Preset_Has_The_Forks_Low_Ram_Memory_Switches()
+    {
+        var srt = MacRunnerCatalog.Load().Profiles.Single(p => p.Id == "macbox-srt");
+        var env = srt.Recommended["apple-16gb"].Env.ToDictionary(e => e.Name, e => e.Value);
+        Assert.Equal("1280x720", env["MACBOX_WINDOW_MAX"]);
+        Assert.Equal("0", env["MACBOX_METAL_RETINA"]);
+        Assert.Equal("2", env["MACBOX_METAL_BUDGET_GB"]);
+        Assert.Equal("0.75", env["MACBOX_RENDER_SCALE"]);
+        Assert.Equal("1", env["MACBOX_TIGHT_HEAPS"]);
+        Assert.Equal("1", env["MACBOX_METAL_RESIDENCY_DETACH"]);
+        Assert.Equal("0", env["MACBOX_MLOCK_XMEM"]);
+    }
+
+    [Fact]
+    public void A_Picked_Memory_Profile_Wins_Over_The_Macs_Memory()
+    {
+        var srt = MacRunnerCatalog.Load().Profiles.Single(p => p.Id == "macbox-srt");
+        var settings = new MacSettings();
+        Assert.Equal("auto", settings.MemoryChoiceFor(srt));
+        Assert.Equal("apple-16gb", settings.MemoryKeyFor(srt, 16 * GB));
+        settings.MemoryProfile["macbox-srt"] = "apple-36gb";
+        Assert.Equal("apple-36gb", settings.MemoryKeyFor(srt, 16 * GB));
+        settings.MemoryProfile["macbox-srt"] = "apple-99gb";   // not one the runner has
+        Assert.Equal("auto", settings.MemoryChoiceFor(srt));
+        Assert.Equal("apple-64gb", settings.MemoryKeyFor(srt, 64 * GB));
     }
 
     [Theory]
