@@ -338,6 +338,8 @@
                                                     Padding="16,11" Margin="0,0,8,8" Click="Upscaler_Click"/>
                                             <Button x:Name="MemoryButton" Classes="patriot-blue-button banner-button" Content="Memory: auto"
                                                     Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Memory_Click"/>
+                                            <Button x:Name="RayTracingButton" Classes="patriot-blue-button banner-button" Content="Ray tracing: ON"
+                                                    Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="RayTracing_Click"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Grid>
@@ -429,6 +431,10 @@
                                                 Content="{Binding #MemoryButton.Content}"
                                                 IsVisible="{Binding #MemoryButton.IsVisible}"
                                                 IsEnabled="{Binding #MemoryButton.IsEnabled}" Click="Memory_Click"/>
+                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
+                                                Content="{Binding #RayTracingButton.Content}"
+                                                IsVisible="{Binding #RayTracingButton.IsVisible}"
+                                                IsEnabled="{Binding #RayTracingButton.IsEnabled}" Click="RayTracing_Click"/>
                                         <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
                                                 Content="{Binding #BenchButton.Content}"
                                                 IsVisible="{Binding #BenchButton.IsVisible}"

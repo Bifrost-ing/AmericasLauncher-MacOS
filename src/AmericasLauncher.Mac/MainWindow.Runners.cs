@@ -227,7 +227,8 @@ public partial class MainWindow
                     if (ReferenceEquals(_launchCts, cts)) ShowGameStatus(text);
                 }),
                 extraEnv: benchEnv,
-                memoryKey: GpuKey);
+                memoryKey: GpuKey,
+                rayTracing: !_macSettings.RayTracingOff.Contains(profile.Id));
 
             if (!ReferenceEquals(_launchCts, cts))   // Stop was clicked while it was starting
             {

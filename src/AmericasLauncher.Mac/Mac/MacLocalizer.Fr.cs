@@ -86,6 +86,9 @@ Click to cycle the upscaler this runner offers: the game's own, AMD FSR, or Off.
 This runner has no upscaler choice. ||| Ce runner n'a pas de choix d'upscaler.
 Memory: auto ({0}) ||| Mémoire : auto ({0})
 Memory: {0} ||| Mémoire : {0}
+Ray tracing: ON ||| Ray tracing : ON
+Ray tracing: OFF ||| Ray tracing : OFF
+Click to turn the game's ray tracing on or off for this runner. Off stops building the ray-tracing structures: faster and lighter on memory, without ray-traced shadows and reflections. It applies at the next start. ||| Cliquez pour activer ou désactiver le ray tracing du jeu pour ce runner. Désactivé, les structures de ray tracing ne sont plus construites : plus rapide et plus léger en mémoire, sans ombres ni reflets en ray tracing. Effectif au prochain lancement.
 Click to cycle the memory profile of this runner's recommended settings: auto (by this Mac's memory) or a Mac size. Smaller profiles cap textures and the window and keep the game's memory tighter. Picking a size also sets the Xbox profile its project pairs with it. ||| Cliquez pour passer entre les profils mémoire des réglages recommandés de ce runner : auto (selon la mémoire de ce Mac) ou une taille de Mac. Les petits profils limitent les textures et la fenêtre et serrent la mémoire du jeu. Choisir une taille règle aussi le profil Xbox que son projet lui associe.
 Yellow: New source upstream (Update Source), or downloaded but not built yet (Build). ||| Jaune : nouvelle source disponible (Mettre à jour la source), ou téléchargée mais pas encore compilée (Compiler).
 Yellow: Runner is installed, but an update is available. ||| Jaune : le runner est installé, mais une mise à jour est disponible.

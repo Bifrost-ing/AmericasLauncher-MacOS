@@ -19,6 +19,9 @@ public sealed class MacSettings
     /// that is not here, or "auto", follows this Mac's memory.</summary>
     public Dictionary<string, string> MemoryProfile { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Runners whose ray tracing is turned off with the Ray tracing button (it is on for every other).</summary>
+    public HashSet<string> RayTracingOff { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The folder with amd_fidelityfx_upscaler_dx12.dll, or "" when not set.</summary>
     public string FidelityFxDir { get; set; } = "";
 
@@ -41,6 +44,7 @@ public sealed class MacSettings
                 var s = JsonSerializer.Deserialize<MacSettings>(File.ReadAllText(MacPaths.SettingsFile)) ?? new();
                 s.Upscaler = new Dictionary<string, string>(s.Upscaler ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.MemoryProfile = new Dictionary<string, string>(s.MemoryProfile ?? new(), StringComparer.OrdinalIgnoreCase);
+                s.RayTracingOff = new HashSet<string>(s.RayTracingOff ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.FidelityFxDir ??= "";
                 s.ToolkitDmg ??= "";
                 return s;

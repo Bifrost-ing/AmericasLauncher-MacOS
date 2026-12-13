@@ -23,7 +23,8 @@
       ],
       "upscalers": [],
       "winePrefix": "~/Library/Caches/macbox-gdk/wineprefix",
-      "console": "s"
+      "console": "s",
+      "rayTracingEnv": "MACBOX_BVH_BUILDER"
     }
   },
   {
@@ -60,11 +61,6 @@
             "name": "MACBOX_METAL_RT_COMPRESS",
             "value": "0",
             "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
-          },
-          {
-            "name": "MACBOX_METAL_HW_RT",
-            "value": "0",
-            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
           },
           {
             "name": "MACBOX_METAL_MAX_TEX_DIM",
@@ -172,11 +168,6 @@
             "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
           },
           {
-            "name": "MACBOX_METAL_HW_RT",
-            "value": "0",
-            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
-          },
-          {
             "name": "MACBOX_METAL_MAX_TEX_DIM",
             "value": "256",
             "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
@@ -232,11 +223,6 @@
             "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
           },
           {
-            "name": "MACBOX_METAL_HW_RT",
-            "value": "0",
-            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
-          },
-          {
             "name": "MACBOX_METAL_MAX_TEX_DIM",
             "value": "0",
             "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
@@ -282,11 +268,6 @@
             "desc": "Render-target compression off (it broke the picture in the project's issue #120)."
           },
           {
-            "name": "MACBOX_METAL_HW_RT",
-            "value": "0",
-            "desc": "Hardware ray tracing off: slower on M1-M3 and it needs extra memory."
-          },
-          {
             "name": "MACBOX_METAL_MAX_TEX_DIM",
             "value": "0",
             "desc": "Largest size of streamed textures (0: no cap). Smaller saves video memory."
@@ -327,7 +308,8 @@
       ],
       "upscalers": [],
       "winePrefix": "~/Library/Caches/macbox-gdk/wineprefix",
-      "console": "s"
+      "console": "s",
+      "rayTracingEnv": "MACBOX_BVH_BUILDER"
     },
     "branch": "beta"
   },
