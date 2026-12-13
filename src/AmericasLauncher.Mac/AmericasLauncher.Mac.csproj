@@ -10,7 +10,7 @@
     <AssemblyName>AmericasLauncher</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>3.0.1</Version>
+    <Version>3.0.2</Version>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
@@ -52,6 +52,10 @@
     <Compile Include="..\AmericasLauncher\Models\**\*.cs" LinkBase="Shared\Models" />
     <!-- The Mac runner list replaces the Windows one (runners.json). -->
     <Content Include="Data\runners.mac.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Local runner patches, applied after every runner download/update (see RunnerProfile.Patches). -->
+    <Content Include="Data\patches\*.patch">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <AvaloniaResource Include="..\AmericasLauncher\assets\logo.png" Link="assets\logo.png" />

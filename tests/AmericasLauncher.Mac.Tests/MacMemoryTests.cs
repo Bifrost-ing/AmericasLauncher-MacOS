@@ -2,6 +2,7 @@
 using Avalonia.Headless.XUnit;
 using AmericasLauncher.Mac;
 using AmericasLauncher.Models;
+using AmericasLauncher.Services;
 
 namespace AmericasLauncher.Tests;
 
@@ -71,6 +72,20 @@ public class MacMemoryTests
         Assert.Equal("1", env["MACBOX_TIGHT_HEAPS"]);
         Assert.Equal("1", env["MACBOX_METAL_RESIDENCY_DETACH"]);
         Assert.Equal("0", env["MACBOX_MLOCK_XMEM"]);
+        // The launcher's 16 GB fixes, tested on a 16 GB M1 Pro: a smaller stream pool (from its patch)
+        // and up-front wraps (lazy wraps gave GPU page faults as the world loads).
+        Assert.Equal("2200", env["MACBOX_STREAM_BUDGET_MB"]);
+        Assert.Equal("0", env["MACBOX_METAL_LAZY_CPU_WRAPS"]);
+    }
+
+    [Fact]
+    public void The_Srt_Fork_Gets_The_16_GB_Memory_Patch_And_The_App_Ships_It()
+    {
+        var srt = MacRunnerCatalog.Load().Profiles.Single(p => p.Id == "macbox-srt");
+        Assert.Equal(["macbox-srt-16gb-memory.patch"], srt.Patches);
+        var patch = Path.Combine(RunnerService.PatchesDir, "macbox-srt-16gb-memory.patch");
+        Assert.True(File.Exists(patch), patch);
+        Assert.Contains("MACBOX_STREAM_BUDGET_MB", File.ReadAllText(patch));
     }
 
     [Fact]

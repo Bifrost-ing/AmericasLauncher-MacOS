@@ -1,0 +1,111 @@
+From be87916ca4432c50b67a149be97b666fb52fb645 Mon Sep 17 00:00:00 2001
+From: AmericasLauncher <launcher@local>
+Date: Sun, 13 Dec 2026 23:47:03 +0200
+Subject: [PATCH] Stream pool budget (MACBOX_STREAM_BUDGET_MB), from the
+ AmericasLauncher 16 GB patch
+
+---
+ apps/gdk-run/src/run.rs | 81 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+
+diff --git a/apps/gdk-run/src/run.rs b/apps/gdk-run/src/run.rs
+index c51a5d5..2dc7097 100644
+--- a/apps/gdk-run/src/run.rs
++++ b/apps/gdk-run/src/run.rs
+@@ -335,6 +335,8 @@ pub fn run(
+     if let Some(line) = gdk_gpu::profile::start(titled) {
+         println!("profile        {line}");
+     }
++    // AmericasLauncher 16 GB patch: a smaller stream pool (MACBOX_STREAM_BUDGET_MB).
++    stream_budget(image.base(), &hash, matches!(console, Console::SeriesS));
+     let mut loaded_plugins = crate::plugins::load_and_init(
+         title.id,
+         image.base(),
+@@ -437,6 +439,85 @@ fn watch(base: usize, size: usize) {
+     });
+ }
+
++/// The immediates of the title's `xmem_set_stream_budgets` (build 1.0.2.1,
++/// blake3 below; found from larp's `g_mem_stream_pool_budget` at
++/// `0x9C3E060` and `g_mem_stream_category_budgets` at `0x98D26E0`): the
++/// instruction's RVA, its opcode bytes, the immediate's size, its value, and
++/// which console's budget it is (`Some(true)` Series S, `Some(false)`
++/// Series X, `None` both).
++const STREAM_BUDGET_BUILD: &str = "b99f876b74d4a77f03af5f878223b27bd647b5c35a79d5decd9f716504239e93";
++const STREAM_BUDGET_IMMEDIATES: &[(u32, &[u8], usize, u64, Option<bool>)] = &[
++    (0x247_969B, &[0xB8], 4, 0x4050_0000, Some(true)),           // category 0, S (1029 MB)
++    (0x247_96A0, &[0xB9], 4, 0x73F0_0000, Some(false)),          // category 0, X
++    (0x247_96A5, &[0xBA], 4, 0x0F60_0000, Some(false)),          // category 1, X
++    (0x247_96AA, &[0x41, 0xB9], 4, 0x0100_0000, Some(true)),     // categories 5 and 7, S
++    (0x247_96B0, &[0x41, 0xBA], 4, 0x0400_0000, Some(false)),    // categories 5 and 7, X
++    (0x247_96B6, &[0x41, 0xB8], 4, 0x0C80_0000, Some(false)),    // category 2, X
++    (0x247_96BC, &[0x49, 0xBB], 8, 0x1_85C0_0000, Some(false)),  // the pool, X (6236 MB)
++    (0x247_96CA, &[0xB8], 4, 0x0600_0000, Some(true)),           // category 1, S
++    (0x247_96D3, &[0x41, 0xB9], 4, 0xF890_0000, Some(true)),     // the pool, S (3977 MB)
++    (0x247_96DD, &[0xB8], 4, 0x0640_0000, None),                 // category 2 (S), category 4
++    (0x247_96FB, &[0x48, 0xC7, 0x05, 0x0A, 0x90, 0x45, 0x07], 4, 0x0080_0000, None), // category 6
++    (0x247_970D, &[0x48, 0xC7, 0x05, 0xE0, 0x8F, 0x45, 0x07], 4, 0x0500_0000, None), // category 3
++    (0x247_9726, &[0x48, 0xC7, 0x05, 0xEF, 0x8F, 0x45, 0x07], 4, 0x0010_0000, None), // category 8
++];
++/// The pool budgets the title sets: Series S, Series X.
++const STREAM_POOLS: [u64; 2] = [0xF890_0000, 0x1_85C0_0000];
++
++/// `MACBOX_STREAM_BUDGET_MB=<MB>` (port of larp's `--stream-budget`): the
++/// title's budget for streamed textures and geometry is this, and its ten
++/// category budgets are lowered in the same ratio. The title sizes them for
++/// a console's memory (3977 MB as a Series S, 6236 as a Series X) and asks
++/// the system nothing; its pager then makes its pool that size at once (one
++/// physical section: here one Metal buffer), and its own fit lowers the
++/// detail of the lowest-priority owners of a category over its budget. So
++/// a Mac with less GPU memory gets a smaller pool and a title that streams
++/// less. The budgets are immediates of the function that sets them, so
++/// they are rewritten in its code before the title runs (lowering the
++/// stored values afterwards is too late: the pool is made right after).
++/// Only lower: a value at or above the console's leaves it.
++#[cfg(windows)]
++fn stream_budget(base: usize, hash: &str, series_s: bool) {
++    let Some(mb) = std::env::var("MACBOX_STREAM_BUDGET_MB").ok().and_then(|v| v.trim().parse::<u64>().ok()).filter(|&mb| mb > 0) else {
++        return;
++    };
++    if hash != STREAM_BUDGET_BUILD {
++        println!("stream budget  MACBOX_STREAM_BUDGET_MB is set, but this build's budgets are not known; not used");
++        return;
++    }
++    // The title counts its use in 64 KiB pages.
++    let asked = (mb << 20) & !0xFFFF;
++    let scale = |value: u64, s: bool| -> Option<u64> {
++        let own = STREAM_POOLS[usize::from(!s)];
++        (asked < own).then(|| ((u128::from(value) * u128::from(asked) / u128::from(own)) as u64) & !0xFFFF)
++    };
++    let (mut done, mut failed) = (0, 0);
++    for &(rva, opcode, size, value, console) in STREAM_BUDGET_IMMEDIATES {
++        let Some(lowered) = scale(value, console.unwrap_or(series_s)) else { continue };
++        let (mut original, mut replacement) = (opcode.to_vec(), opcode.to_vec());
++        original.extend_from_slice(&value.to_le_bytes()[..size]);
++        replacement.extend_from_slice(&lowered.to_le_bytes()[..size]);
++        if gdk_loader::patch_code(base as u64, rva, &original, &replacement) {
++            done += 1;
++        } else {
++            failed += 1;
++        }
++    }
++    let own = STREAM_POOLS[usize::from(!series_s)];
++    if failed > 0 {
++        println!("stream budget  {failed} of the title's budget instructions were not as expected; the budgets may be partly lowered");
++    }
++    if asked < own {
++        println!(
++            "stream budget  the title's pool budget set to {} MB in place of {} MB (MACBOX_STREAM_BUDGET_MB), its category budgets in the same ratio ({done} immediates rewritten)",
++            asked >> 20,
++            own >> 20
++        );
++    } else {
++        println!("stream budget  {} MB is not below the title's {} MB; the title's stays", asked >> 20, own >> 20);
++    }
++}
++
+ /// Debugging aid: `MACBOX_POKE=<rva>:<byte>,...` (hex) writes the byte at
+ /// each title+rva twice a second. A title that ends itself when its main
+ /// loop has not ticked for a while (a console title: 30 s) runs on
+--
+2.54.0 (Apple Git-157)

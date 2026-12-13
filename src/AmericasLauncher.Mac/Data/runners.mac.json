@@ -32,15 +32,16 @@
     "name": "MacBox GDK (srt fork)",
     "gitUrl": "https://github.com/srt54558/macbox-gdk",
     "dependencies": [],
+    "patches": ["macbox-srt-16gb-memory.patch"],
     "buildCommands": [
       "./setup.sh"
     ],
     "exe": "tools/macos/run.sh",
     "launchArgs": "run --execute \"{gameExe}\"",
-    "notes": "srt54558's fork of MacBox (beta branch), as published. The launcher applies the fork's own memory presets by the Mac's memory (Memory button: auto, 16, 24-36, 48 or 64 GB+)",
+    "notes": "srt54558's fork of MacBox (beta branch), plus the launcher's 16 GB memory patch (a smaller stream pool, MACBOX_STREAM_BUDGET_MB). The launcher applies the fork's own memory presets by the Mac's memory (Memory button: auto, 16, 24-36, 48 or 64 GB+)",
     "recommended": {
       "apple-16gb": {
-        "summary": "The project's low-ram preset (macbox.sh, Macs up to 18 GB), with Xbox Series S: 720p window, no Retina, textures capped at 128, no frame generation, 0.75 render scale, a 2 GB GPU budget and tight heaps, so the game fits a 16 GB Mac. The launcher runs tools/macos/run.sh, which applies only part of this by itself.",
+        "summary": "The project's low-ram preset (macbox.sh, Macs up to 18 GB), with Xbox Series S: 720p window, no Retina, textures capped at 128, no frame generation, 0.75 render scale, a 2 GB GPU budget and tight heaps, plus a 2200 MB stream pool and up-front memory wraps (tested on a 16 GB M1 Pro with ray tracing on), so the game fits a 16 GB Mac. The launcher runs tools/macos/run.sh, which applies only part of this by itself.",
         "env": [
           {
             "name": "MACBOX_GPU",
@@ -89,8 +90,8 @@
           },
           {
             "name": "MACBOX_METAL_LAZY_CPU_WRAPS",
-            "value": "1",
-            "desc": "Wraps the game's CPU memory for the GPU only when it is used."
+            "value": "0",
+            "desc": "Wraps the game's CPU memory for the GPU up front. The preset's lazy wraps (1) gave GPU page faults as the world loads on a 16 GB Mac."
           },
           {
             "name": "MACBOX_COLD_UNRESIDENT",
@@ -121,6 +122,11 @@
             "name": "MACBOX_SPLIT_WRAPS_MB",
             "value": "32",
             "desc": "Splits large memory wraps into pieces of this many MB."
+          },
+          {
+            "name": "MACBOX_STREAM_BUDGET_MB",
+            "value": "2200",
+            "desc": "The game's pool for streamed textures and geometry, in MB (a Series S sets 3977). Added by the launcher's 16 GB patch; it acts only on game build 1.0.2.1. Without it the game runs out of memory as the world loads."
           },
           {
             "name": "MACBOX_METAL_BUDGET_GB",
