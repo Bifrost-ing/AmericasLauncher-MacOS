@@ -15,6 +15,10 @@ public sealed class MacSettings
     /// <summary>Runner id -> "game", "fsr" or "off".</summary>
     public Dictionary<string, string> Upscaler { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Runner id -> the memory profile picked for its recommended settings ("apple-16gb" ...); a runner
+    /// that is not here, or "auto", follows this Mac's memory.</summary>
+    public Dictionary<string, string> MemoryProfile { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The folder with amd_fidelityfx_upscaler_dx12.dll, or "" when not set.</summary>
     public string FidelityFxDir { get; set; } = "";
 
@@ -36,6 +40,7 @@ public sealed class MacSettings
             {
                 var s = JsonSerializer.Deserialize<MacSettings>(File.ReadAllText(MacPaths.SettingsFile)) ?? new();
                 s.Upscaler = new Dictionary<string, string>(s.Upscaler ?? new(), StringComparer.OrdinalIgnoreCase);
+                s.MemoryProfile = new Dictionary<string, string>(s.MemoryProfile ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.FidelityFxDir ??= "";
                 s.ToolkitDmg ??= "";
                 return s;
@@ -59,6 +64,15 @@ public sealed class MacSettings
             return extras.Upscalers.Count == 0 ? "off" : saved;
         return extras.Upscalers.Count > 0 ? extras.Upscalers[0] : "off";
     }
+
+    /// <summary>The memory profile picked for <paramref name="p"/>: one it has settings for, else "auto".</summary>
+    public string MemoryChoiceFor(RunnerProfile p) =>
+        MemoryProfile.TryGetValue(p.Id, out var key) && MacMemory.ProfilesOf(p).Contains(key) ? key : "auto";
+
+    /// <summary>The memory profile whose recommended settings <paramref name="p"/> starts with on a Mac with
+    /// <paramref name="bytes"/>: the one picked, else the one for this Mac's memory.</summary>
+    public string MemoryKeyFor(RunnerProfile p, long bytes) =>
+        MemoryChoiceFor(p) is var key && key != "auto" ? key : MacMemory.PresetKey(bytes);
 
     public static string Label(string upscaler) => upscaler switch
     {

@@ -13,15 +13,39 @@ public static partial class MacMemory
     /// <summary>Macs up to this size (16 and 18 GB) get the tighter "apple-16gb" settings.</summary>
     public const long SmallMacBytes = 20L << 30;
 
+    /// <summary>The memory profiles a runner can recommend settings for, smallest first: the key in its
+    /// "recommended" block, the label, the largest Mac it is picked for, and the Xbox profile its project pairs with
+    /// it. The sizes follow MacBox's own presets (macbox.sh: low-ram to 18 GiB, balanced to 36, high to 48, quality
+    /// above).</summary>
+    public static readonly IReadOnlyList<(string Key, string Label, long MaxBytes, string Console)> Profiles =
+    [
+        ("apple-16gb", "16 GB", SmallMacBytes, "s"),
+        ("apple-36gb", "24-36 GB", 40L << 30, "s"),
+        ("apple-48gb", "48 GB", 52L << 30, "s"),
+        ("apple-64gb", "64 GB+", long.MaxValue, "x")
+    ];
+
     public static long PhysicalBytes => GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;
 
-    /// <summary>The recommended-settings key for a Mac with <paramref name="bytes"/> of memory.</summary>
-    public static string PresetKey(long bytes) => bytes <= SmallMacBytes ? "apple-16gb" : "apple";
+    /// <summary>The memory-profile key for a Mac with <paramref name="bytes"/> of memory.</summary>
+    public static string PresetKey(long bytes) => Profiles.First(t => bytes <= t.MaxBytes).Key;
 
-    /// <summary>The runner's recommended settings for this Mac: its "apple-16gb" ones on a small Mac when it has
-    /// them, else its "apple" ones (else "both").</summary>
+    /// <summary>The label of a memory-profile key ("16 GB"), or the key itself.</summary>
+    public static string ProfileLabel(string key) => Profiles.FirstOrDefault(t => t.Key == key).Label ?? key;
+
+    /// <summary>The memory profiles <paramref name="p"/> has settings of its own for, smallest first.</summary>
+    public static IReadOnlyList<string> ProfilesOf(RunnerProfile p) =>
+        Profiles.Where(t => p.Recommended.ContainsKey(t.Key)).Select(t => t.Key).ToList();
+
+    /// <summary>The runner's recommended settings for this Mac: those for its memory profile when it has them, else
+    /// its "apple" ones (else "both").</summary>
     public static RecommendedPreset? PresetFor(RunnerProfile p, long? bytes = null) =>
-        p.Recommended.TryGetValue(PresetKey(bytes ?? PhysicalBytes), out var preset) ? preset : p.PresetFor("apple");
+        PresetFor(p, PresetKey(bytes ?? PhysicalBytes));
+
+    /// <summary>The runner's recommended settings for the memory profile <paramref name="key"/>, else its "apple"
+    /// ones (else "both").</summary>
+    public static RecommendedPreset? PresetFor(RunnerProfile p, string key) =>
+        p.Recommended.TryGetValue(key, out var preset) ? preset : p.PresetFor("apple");
 
     /// <summary>The warning shown before launching such a runner on a small Mac.</summary>
     public const string SmallMacWarning =

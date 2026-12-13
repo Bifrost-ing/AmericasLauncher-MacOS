@@ -226,7 +226,8 @@ public partial class MainWindow
                 {
                     if (ReferenceEquals(_launchCts, cts)) ShowGameStatus(text);
                 }),
-                extraEnv: benchEnv);
+                extraEnv: benchEnv,
+                memoryKey: GpuKey);
 
             if (!ReferenceEquals(_launchCts, cts))   // Stop was clicked while it was starting
             {

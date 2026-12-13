@@ -18,9 +18,9 @@ public partial class MainWindow
     /// <summary>The runner cards: the Mac runners from runners.mac.json.</summary>
     public IReadOnlyList<RunnerProfile> VisibleRunners => _launchProfiles;
 
-    /// <summary>Card key for recommended settings: "apple-16gb" on Macs with 20 GB or less, else "apple"
-    /// (see <see cref="MacMemory.PresetFor"/>).</summary>
-    public string GpuKey => MacMemory.PresetKey(MacMemory.PhysicalBytes);
+    /// <summary>The memory profile of the selected runner's recommended settings: the one picked on its Memory
+    /// button, else the one for this Mac's memory (see <see cref="MacMemory.PresetFor(RunnerProfile, string)"/>).</summary>
+    public string GpuKey => Selected is { } p ? _macSettings.MemoryKeyFor(p, MacMemory.PhysicalBytes) : MacMemory.PresetKey(MacMemory.PhysicalBytes);
 
     /// <summary>The runner whose launch options a card's gear asked for; shown when the editor next loads.</summary>
     private RunnerProfile? _launchOptionsTarget;
@@ -71,6 +71,7 @@ public partial class MainWindow
         UpdateMissingPathsBanner();
         UpdateConsoleState();
         UpdateUpscalerState();
+        UpdateMemoryState();
         UpdateBenchButton();
         UpdateRunnerLegendAndButtons(Selected);
         _ = RefreshVersionAsync();
@@ -86,6 +87,7 @@ public partial class MainWindow
             }
             UpdateConsoleState();
             UpdateUpscalerState();
+            UpdateMemoryState();
             UpdateBenchButton();
             UpdateRunnerLegendAndButtons(Selected);
             _ = RefreshVersionAsync();
@@ -211,8 +213,53 @@ public partial class MainWindow
         _macSettings.Upscaler[profile.Id] = next;
         _macSettings.Save();
         UpdateUpscalerState();
+        UpdateMemoryState();
         if (next == "fsr" && string.IsNullOrWhiteSpace(_macSettings.FidelityFxDir))
             Log("[!] FSR needs the folder with amd_fidelityfx_upscaler_dx12.dll (Settings > Custom Directories).");
+    }
+
+    // ---- Memory profile (Mac settings) --------------------------------------------------------------------------
+
+    /// <summary>The Memory button: shown for a runner whose project recommends settings by the Mac's memory (the
+    /// srt fork of MacBox). "auto" follows this Mac's memory; a size picks that profile's settings instead.</summary>
+    private void UpdateMemoryState()
+    {
+        var profiles = Selected is { } p ? MacMemory.ProfilesOf(p) : [];
+        var supported = profiles.Count > 1;
+        MemoryButton.IsVisible = supported;
+        MemoryButton.IsEnabled = supported;
+        if (!supported || Selected is not { } profile) return;
+        var choice = _macSettings.MemoryChoiceFor(profile);
+        MemoryButton.Content = choice == "auto"
+            ? $"Memory: auto ({MacMemory.ProfileLabel(MacMemory.PresetKey(MacMemory.PhysicalBytes))})"
+            : $"Memory: {MacMemory.ProfileLabel(choice)}";
+        ToolTip.SetTip(MemoryButton,
+            "Click to cycle the memory profile of this runner's recommended settings: auto (by this Mac's memory) or a " +
+            "Mac size. Smaller profiles cap textures and the window and keep the game's memory tighter. Picking a size " +
+            "also sets the Xbox profile its project pairs with it.");
+    }
+
+    private void Memory_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile) return;
+        var choices = new List<string> { "auto" };
+        choices.AddRange(MacMemory.ProfilesOf(profile));
+        if (choices.Count < 3) return;
+        var next = choices[(choices.IndexOf(_macSettings.MemoryChoiceFor(profile)) + 1) % choices.Count];
+        if (next == "auto") _macSettings.MemoryProfile.Remove(profile.Id);
+        else _macSettings.MemoryProfile[profile.Id] = next;
+        _macSettings.Save();
+        var key = _macSettings.MemoryKeyFor(profile, MacMemory.PhysicalBytes);
+        if (_catalog.SupportsConsole(profile))
+        {
+            _config.ConsoleMode[profile.Id] = MacMemory.Profiles.First(t => t.Key == key).Console;
+            _configService.Save(_config);
+            UpdateConsoleState();
+        }
+        UpdateMemoryState();
+        UpdateRecommendedText();
+        if (!_config.UseRecommended)
+            Log("[!] The memory profile is part of the recommended settings, which are off (Settings > Recommended Settings).");
     }
 
     private void Console_Click(object? sender, RoutedEventArgs e)

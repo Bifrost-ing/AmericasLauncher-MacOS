@@ -31,9 +31,7 @@ interface with [Avalonia](https://avaloniaui.net/) so it runs natively on Apple 
 | 2 | Port Status for Mac runners, from [MetalWatch-VI](https://metalwatch-vi.github.io/) | ✅ Done |
 | 2 | The interface in English, Ukrainian, Russian, French or Spanish | ✅ Done |
 | 2 | Quick Play, runner pages, the Save and Folders pages, Game Settings (F10 menu) | ✅ Done |
-| 2 | BareMetalVI, a native runner (no Wine), with settings for 16 GB Macs | ✅ Preview |
 | 3 | A `.app` you can download ([Releases](https://github.com/JzM1ckey/AmericasLauncher-MacOS/releases)) that updates itself | ✅ Preview |
-| 4 | More Mac runners (Palmera added in 2.2.6), notarized app | 🚧 In progress |
 
 What works on the Mac:
 
@@ -113,7 +111,7 @@ and draw straight to Metal. All of them are **experimental and not playable yet*
 | Runner | Based on | In the launcher | Repository |
 |---|---|---|---|
 | **MacBox GDK** (main) | Its own clean-room layer: CrossOver Wine with a native Metal backend | ✅ Install, update, launch; the main runner: first in the list, picked already in Quick Play and on the Launch page (experimental, new in 2.0.10). The launcher runs it as published. On a 16 or 18 GB Mac use WinMac instead (Experimental Patches were removed in 2.2.0) | [0xjohnnydev/macbox-gdk](https://github.com/0xjohnnydev/macbox-gdk) |
-| MacBox GDK (srt fork) | [srt54558](https://github.com/srt54558/macbox-gdk)'s fork of MacBox, its `beta` branch | ✅ Install, update, launch, as published (no launcher patches). The fork already fits a 16 GB Mac with its own low-memory preset and has Metal fixes MacBox does not have yet; its beta branch fixed the dark interiors on a 16 GB M1 Pro. It shares MacBox's Wine build folder, so switching between the two can rebuild Wine's parts | [srt54558/macbox-gdk](https://github.com/srt54558/macbox-gdk) |
+| MacBox GDK (srt fork) | [srt54558](https://github.com/srt54558/macbox-gdk)'s fork of MacBox, its `beta` branch | ✅ Install, update, launch, as published (no launcher patches). The launcher starts it with the fork's own memory preset for the Mac's memory (its `macbox.sh` presets: 16, 24-36, 48 or 64 GB+), and the **Memory** button beside the Xbox profile picks another; `tools/macos/run.sh` alone applies only part of the 16 GB one. It has Metal fixes MacBox does not have yet; its beta branch fixed the dark interiors on a 16 GB M1 Pro. It shares MacBox's Wine build folder, so switching between the two can rebuild Wine's parts | [srt54558/macbox-gdk](https://github.com/srt54558/macbox-gdk) |
 | WinMac | sahib453's MacBox fork with a native Metal backend and an F10 settings menu | ✅ Install, update, launch, as published. The first setup takes about an hour and needs the Game Porting Toolkit .dmg in Downloads | [sahib453/WinMac](https://github.com/sahib453/WinMac) |
 | Palmera | [maxritter](https://github.com/maxritter/palmera)'s runtime: CrossOver Wine, Rosetta 2, native Metal with MetalFX upscaling and frame generation (on by default, switch off with `PALMERA_METALFX_FG=0`), RDNA2 shaders compiled for Metal; scales its memory budget to 16 to 64 GB | ✅ Install, update, launch, as published (new in 2.2.6, experimental and untested in the launcher). Needs the Game Porting Toolkit .dmg in Downloads like MacBox; the first setup takes about an hour | [maxritter/palmera](https://github.com/maxritter/palmera) |
 | BareMetalVI | VIctory, without Wine (native Metal) | ✅ Install, update, launch (experimental) | [BareMetalVI/BareMetalVI](https://github.com/BareMetalVI/BareMetalVI) |

@@ -41,6 +41,31 @@ public class MacSettingsTests
     }
 
     [AvaloniaFact]
+    public void Memory_Profile_Cycles_For_The_Srt_Fork_And_Sets_Its_Console()
+    {
+        var w = Open();
+        var button = w.FindControl<Button>("MemoryButton")!;
+        Assert.False(button.IsVisible);   // a Custom Runner has no memory profiles
+        w.FindControl<ListBox>("RunnerBox")!.SelectedItem = w.VisibleRunners.First(p => p.Id == "macbox-srt");
+        Assert.True(button.IsVisible);
+        Assert.StartsWith("Memory: auto (", (string)button.Content!);
+        Click(button);
+        Assert.Equal("Memory: 16 GB", button.Content);
+        Assert.Equal("apple-16gb", MacSettings.Load().MemoryProfile["macbox-srt"]);
+        Assert.Equal("apple-16gb", w.GpuKey);
+        Click(button);
+        Click(button);
+        Click(button);
+        Assert.Equal("Memory: 64 GB+", button.Content);
+        Assert.Equal("Xbox Series X", w.FindControl<Button>("ConsoleButton")!.Content);
+        Assert.Contains("64 GB+", w.FindControl<TextBlock>("RecommendedTitleText")!.Text);
+        Click(button);
+        Assert.StartsWith("Memory: auto (", (string)button.Content!);
+        Assert.False(MacSettings.Load().MemoryProfile.ContainsKey("macbox-srt"));
+        w.Close();
+    }
+
+    [AvaloniaFact]
     public void Fsr_Without_Folder_Warns()
     {
         var w = Open();

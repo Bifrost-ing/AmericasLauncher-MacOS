@@ -140,8 +140,12 @@ public partial class MainWindow
             return;
         }
 
-        RecommendedTitleText.Text = $"{profile.Name} — Apple Silicon";
-        var preset = MacMemory.PresetFor(profile);
+        var memoryKey = _macSettings.MemoryKeyFor(profile, MacMemory.PhysicalBytes);
+        var byMemory = profile.Recommended.ContainsKey(memoryKey);
+        RecommendedTitleText.Text = byMemory
+            ? $"{profile.Name} — Apple Silicon, {MacMemory.ProfileLabel(memoryKey)}"
+            : $"{profile.Name} — Apple Silicon";
+        var preset = MacMemory.PresetFor(profile, memoryKey);
         if (preset == null)
         {
             RecommendedBodyText.Text = "This runner has no recommended settings.";
@@ -883,6 +887,7 @@ public partial class MainWindow
         _macSettings.FidelityFxDir = "";
         _macSettings.ToolkitDmg = "";
         UpdateUpscalerState();
+        UpdateMemoryState();
         UpdateFidelityFxDirBox();
         UpdateToolkitDmgBox();
 

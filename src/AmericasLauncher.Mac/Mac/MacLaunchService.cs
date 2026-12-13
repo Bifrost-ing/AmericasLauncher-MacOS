@@ -22,7 +22,7 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
     public Process Launch(
         RunnerProfile p, string gameFolder, string gameExe, Action<string> log, Action? onExited,
         RunnerLaunchOptions? options, string consoleMode, string upscaler, string fidelityFxDir, bool useRecommended,
-        Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null)
+        Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null, string? memoryKey = null)
     {
         if (!catalog.IsInstalled(p)) throw new InvalidOperationException($"{p.Name} is not installed yet.");
         if (!Directory.Exists(gameFolder)) throw new InvalidOperationException("Game folder not found: " + gameFolder);
@@ -32,7 +32,8 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         var script = Path.Combine(sourceDir, p.Exe);
 
         // 1-2. Recommended preset, then the user's own launch options on top.
-        var preset = useRecommended ? MacMemory.PresetFor(p) : null;
+        memoryKey ??= MacMemory.PresetKey(MacMemory.PhysicalBytes);
+        var preset = useRecommended ? MacMemory.PresetFor(p, memoryKey) : null;
         var merged = new RunnerLaunchOptions();
         if (preset != null)
         {
@@ -78,7 +79,9 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
             foreach (var (name, value) in extraEnv) env[name] = value;
 
         if (preset != null)
-            log($"Recommended settings: {p.Name} / Apple Silicon, {MacMemory.PhysicalBytes >> 30} GB ({preset.Env.Count} variable(s))");
+            log($"Recommended settings: {p.Name} / Apple Silicon, {MacMemory.PhysicalBytes >> 30} GB" +
+                (p.Recommended.ContainsKey(memoryKey) ? $", memory profile {MacMemory.ProfileLabel(memoryKey)}" : "") +
+                $" ({preset.Env.Count} variable(s))");
         else if (!useRecommended)
             log("Recommended settings are turned off (Settings).");
         if (options is { IsEmpty: false })

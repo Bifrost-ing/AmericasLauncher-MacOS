@@ -20,6 +20,25 @@ Settings ||| Ayarlar
 Language ||| Dil
 A new launcher update is available ||| Yeni bir launcher güncellemesi mevcut
 Questions & Requests? ||| Sorular ve istekler?
+Collapse menu ||| Menüyü daralt
+Expand menu ||| Menüyü genişlet
+General ||| Genel
+Library ||| Kütüphane
+More ||| Daha fazla
+Show runner pages ||| Runner sayfalarını göster
+Hide runner pages ||| Runner sayfalarını gizle
+Latest ||| En yeni
+Contributors ||| Katkıda bulunanlar
+release ||| sürüm
+releases ||| sürüm
+Newer ||| Daha yeni
+Older ||| Daha eski
+change ||| değişiklik
+changes ||| değişiklik
+areas ||| alan
+fix ||| düzeltme
+fixes ||| düzeltme
+Fix ||| Düzeltme
 Click here ||| Buraya tıkla
 Rename this runner ||| Bu runner'ı yeniden adlandır
 Launch options for this runner ||| Bu runner için başlatma seçenekleri
@@ -37,6 +56,8 @@ Install / Update ||| Kur / Güncelle
 ⚙  Build ||| ⚙  Derle
 Build the source that is already downloaded. The source is not updated. ||| Zaten indirilmiş kaynağı derleyin. Kaynak güncellenmez.
 ▶  Launch Game ||| ▶  Oyunu başlat
+Ultrawide (native) ||| Ultra geniş (yerel)
+Start maximized ||| Pencereyi büyütülmüş olarak başlat
 Emulator version: - ||| Emülatör sürümü: -
 Emulator version: not installed ||| Emülatör sürümü: kurulu değil
 Emulator version: unknown ||| Emülatör sürümü: bilinmiyor
@@ -81,6 +102,33 @@ Planned / Future Updates ||| Planlanan / gelecek güncellemeler
 •  The Kelvaroq runner will be added. It is still being built by its own developer and will be added here once it is published. ||| •  Kelvaroq runner'ı eklenecek. Hâlâ geliştiricisi tarafından yapılıyor ve yayınlandığında buraya eklenecek.
 •  Runner updates will be supported, and the launcher will be kept up to date with them. ||| •  Runner güncellemeleri desteklenecek ve launcher bunlarla güncel tutulacak.
 Release Notes ||| Sürüm notları
+Record run ||| Ölçümü kaydet
+Frame count ||| Kare sayısı
+Slowest {0} · FPS ||| En yavaş {0} · FPS
+Measure performance ||| Performansı ölç
+Use the same route and settings. FPS is based on PresentMon intervals. ||| Aynı rotayı ve ayarları kullanın. FPS, PresentMon aralıklarından hesaplanır.
+Import CSV ||| CSV içe aktar
+Copy report ||| Raporu kopyala
+Export JSON ||| JSON dışa aktar
+Clear results ||| Sonuçları temizle
+Average FPS ||| Ortalama FPS
+Duration (s) ||| Süre (sn)
+Swap chains ||| Takas zincirleri
+Start a game or import a PresentMon CSV. ||| Bir oyun başlatın veya PresentMon CSV dosyasını içe aktarın.
+Run this PresentMon console? Capture starts after 5 seconds. ||| Bu PresentMon konsolu çalıştırılsın mı? Kayıt 5 saniye sonra başlar.
+Reports include measurements only. ||| Raporlarda yalnızca ölçümler bulunur.
+Capture failed. Check the game and PresentMon. ||| Kayıt başarısız. Oyunu ve PresentMon’u kontrol edin.
+Choose a CSV for one process with MsBetweenPresents. ||| MsBetweenPresents içeren tek işlemli bir CSV seçin.
+Report copied. ||| Rapor kopyalandı.
+Copy or save log ||| Günlüğü kopyala veya kaydet
+Copy log ||| Günlüğü kopyala
+Save log ||| Günlüğü kaydet
+Log copied. ||| Günlük kopyalandı.
+Common paths are hidden. Remove any remaining personal details before sharing. ||| Yaygın dosya yolları gizlendi. Paylaşmadan önce diğer kişisel bilgileri kaldırın.
+Apply ||| Uygula
+Vodka in Larp Based ||| Vodka, Larp Based içinde
+Gimzzy in Larp Based ||| Gimzzy, Larp Based içinde
+Not every runtime is required to run the game. You can download only the ones you need. ||| Oyunu çalıştırmak için tüm bileşenler gerekli değildir. Yalnızca ihtiyacınız olanları indirin.
 Buy me a coffee ||| Bana bir kahve ısmarla
 Runner: {0}. Check Update, Build, then Play. ||| Runner: {0}. Güncellemeyi kontrol et, derle, sonra oyna.
 Set up once: pick a runner and its settings. After that it is just Check Update, Build and Play. ||| Bir kez kurun: bir runner ve ayarlarını seçin. Bundan sonra yalnızca Güncellemeyi kontrol et, Derle ve Oyna.
@@ -107,10 +155,13 @@ Darner: DLSS settings ||| Darner: DLSS ayarları
 {0}: Recommended settings & Launch options ||| {0}: Önerilen ayarlar ve başlatma seçenekleri
 Save and finish setup ||| Kaydet ve kurulumu bitir
 Save and close ||| Kaydet ve kapat
+New Custom Runner ||| Yeni Özel Runner
+{0}: settings ||| {0}: ayarlar
+Add runner ||| Runner ekle
 Enter the GitHub URL of this Custom Runner first. ||| Önce bu Özel Runner'ın GitHub adresini girin.
 Delete the Quick Play setup? Installed runners and their settings are kept. ||| Hızlı oyun kurulumu silinsin mi? Kurulu runner'lar ve ayarları korunur.
 Start a new setup? It replaces the current one. ||| Yeni bir kurulum başlatılsın mı? Mevcut kurulumun yerini alır.
-  by TrustNo1-Coder |||   by TrustNo1-Coder
+  by TrustNo1-Coder |||   TrustNo1-Coder tarafından
 Formerly Nvidia - VIctory: renamed to Darner, but it still runs the same. Best with Nvidia. Install downloads the newest darner.exe from the Darner releases on git.gtahub.st; Play with Framegen starts it and shows its log below. ||| Eski adı Nvidia - VIctory: Darner olarak yeniden adlandırıldı, ama aynı şekilde çalışıyor. En iyisi: Nvidia. Kur, git.gtahub.st'deki Darner sürümlerinden en yeni darner.exe'yi indirir; Play with Framegen bunu başlatır ve günlüğünü aşağıda gösterir.
 1. Get the runner ||| 1. Runner'ı al
 Install ▾ ||| Kur ▾
@@ -199,7 +250,7 @@ D-pad right ||| D-pad sağ
 Data is fetched live from  ||| Veriler canlı olarak şuradan alınır:
 Loading... ||| Yükleniyor...
 Refresh ||| Yenile
-Overall progress · closest effort to playable ||| Genel ilerleme · oynanabilirliğe en yakın çaba
+Overall progress · closest effort to playable ||| Genel ilerleme · oynanabilirliğe en yakın proje
 Top 3 avg: --% ||| İlk 3 ort.: --%
 Top 3 avg: {0}% · Reached: {1} ||| İlk 3 ort.: %{0} · Ulaşılan: {1}
 Story progress ||| Hikâye ilerlemesi
@@ -241,8 +292,16 @@ Game Folder ||| Oyun klasörü
 Select Game Folder ||| Oyun klasörünü seç
 Game Executable ||| Oyun exe'si
 Select Game Exe ||| Oyun exe'sini seç
+In Settings, select the folder containing your game files. ||| Ayarlardan oyun dosyalarını içeren klasörü seçin.
+In Settings, select the game's .exe file inside the Game Folder. ||| Ayarlardan oyun klasöründeki oyuna ait .exe dosyasını seçin.
+Use the folder containing this .exe as your new Game Folder? ||| Bu .exe dosyasının bulunduğu klasör yeni oyun klasörü olarak kullanılsın mı?
+Open Settings ||| Ayarları aç
 Custom Runners ||| Özel runner'lar
-Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Kendi runner'larınız için üç yuva. GitHub deposunun adresini sonunda .git olmadan girin. Örnek: https://github.com/Marvisak/VIctory
+Runners you added from the Launch list. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory ||| Başlat listesinden eklediğiniz runner'lar. GitHub deposunun adresini sonunda .git olmadan girin. Örnek: https://github.com/Marvisak/VIctory
+Its name and URL are cleared. Installed files are kept. ||| Adı ve adresi silinir. Kurulu dosyalar korunur.
+GitHub repository URL ||| GitHub deposu adresi
+Example: https://github.com/Marvisak/VIctory (no .git at the end) ||| Örnek: https://github.com/Marvisak/VIctory (sonunda .git olmadan)
+Progress and logs for {0} are on its page. ||| {0} için ilerleme ve günlükler kendi sayfasındadır.
 Recommended Settings & Launch Options ||| Önerilen ayarlar ve başlatma seçenekleri
 What each runner's project recommends (pick your GPU on the Launch screen) and your own extra arguments and variables for it. Yours win over the recommended ones. ||| Her runner projesinin önerdikleri (Başlat ekranında ekran kartınızı seçin) ve buna ait kendi ek argümanlarınız ve değişkenleriniz. Sizinkiler önerilenlerin yerine geçer.
 Recommended settings ||| Önerilen ayarlar
@@ -266,9 +325,11 @@ Copy these variables as NAME=value lines ||| Bu değişkenleri NAME=value satır
 Remove all ||| Tümünü kaldır
 Remove every variable for this runner ||| Bu runner için tüm değişkenleri kaldır
 Storage & Cache ||| Depolama ve önbellek
-Installed runners, the pipeline / shader cache and custom folders. Cool Start resets everything. ||| Kurulu runner'lar, pipeline / shader önbelleği ve özel klasörler. Cool Start her şeyi sıfırlar.
+Cool Start removes default builds and caches. Saves, mods and custom folders are kept. ||| Cool Start varsayılan konumlardaki derlemeleri ve önbellekleri siler. Kayıtlar, modlar ve özel klasörler korunur.
+Remove the builds and caches listed below? ||| Aşağıdaki derlemeler ve önbellekler silinsin mi?
+This deletes files in these folders except data, saves and mods. Your local save exports, custom folders and game files are kept. ||| Bu klasörlerdeki data, saves ve mods dışındaki dosyalar silinir. Dışa aktarılan kayıtlar, özel klasörler ve oyun dosyaları korunur.
 Cool Start (Reset) ||| Cool Start (Sıfırla)
-Delete all runners, cache, and Americas Launcher local files to start fresh ||| Baştan başlamak için tüm runner'ları, önbelleği ve Americas Launcher yerel dosyalarını sil
+Review default builds and caches before deleting them ||| Varsayılan derlemeleri ve önbellekleri silmeden önce gözden geçir
 Refresh Sizes ||| Boyutları yenile
 Custom Directories ||| Özel dizinler
 Runners Folder ||| Runner klasörü
@@ -285,7 +346,7 @@ Splits Install / Update into Update Source (downloads the runner with git, build
 Select Custom Runners Directory ||| Özel runner'lar dizinini seç
 Select Custom Pipeline / Shader Cache Directory ||| Özel pipeline / shader önbellek dizinini seç
 Select the game folder ||| Oyun klasörünü seçin
-Select the game exe (Game.exe) ||| Oyun exe'sini seçin (Game.exe)
+Select the game exe (game_scarlett_master.exe) ||| Oyun exe'sini seçin (game_scarlett_master.exe)
 Recommended settings are disabled for Darner (the runner manages its own settings). ||| Darner için önerilen ayarlar devre dışı (runner kendi ayarlarını yönetir).
 GPU is set to Off — recommended settings are disabled. ||| GPU kapalı olarak ayarlandı — önerilen ayarlar devre dışı.
 This runner has no recommended settings. ||| Bu runner'ın önerilen ayarı yok.
@@ -355,7 +416,7 @@ English keyboard ||| İngilizce klavye
 On: An english keyboard layout is used in the game window, so another language input does not take the keys. ||| Açık: Oyun penceresinde İngilizce klavye düzeni kullanılır, böylece başka bir dil girişi tuşları almaz.
 GPU (part of its name) ||| GPU (adının bir parçası)
 Which graphics card runs the game, on a pc with more than one. Auto lets windows and the game pick. ||| Birden fazla ekran kartı olan bir bilgisayarda oyunu hangi kartın çalıştıracağı. Otomatik, Windows ve oyunun seçmesine izin verir.
-Frame gen paused in movies ||| Kare üretimi filmlerde duraklatılır
+Frame gen paused in movies ||| Kare üretimi ara sahnelerde duraklatılır
 On: Frame generation pauses while the game plays a movie. In the world the game works on a movie nearly every frame, so on may leave frame generation off the whole time. ||| Açık: Oyun bir film oynatırken kare üretimi duraklar. Dünyada oyun neredeyse her karede bir film üzerinde çalışır, bu yüzden açık bırakılırsa kare üretimi sürekli kapalı kalabilir.
 Force 3x on RTX 40 (mod) ||| RTX 40'ta 3x'i zorla (mod)
 RTX 40: 3x DLSS frame gen through MFG unlocker (a mod). No flip metering on RTX 40: Pacing is less even than 2x. If the card gives fewer, 2x stays. Applies at next start. ||| RTX 40: MFG unlocker (bir mod) üzerinden 3x DLSS kare üretimi. RTX 40'ta flip ölçümü yok: Akış 2x'ten daha az düzenli. Kart daha azını verirse 2x kalır. Bir sonraki başlatmada uygulanır.
@@ -366,7 +427,7 @@ Brightens dark scene pixels before the interface. 0% is off, 100% is the maximum
 Neutral probe light ||| Nötr sonda ışığı
 On: Plain gray light where the light estimate has none, in place of a coloured cast. No effect with ray tracing on or light estimate off. ||| Açık: Işık tahmininin olmadığı yerlerde renkli ton yerine düz gri ışık. Işın izleme açıkken veya ışık tahmini kapalıyken etkisi yoktur.
 Reflection estimate ||| Yansıma tahmini
-On: Reflections get a stand-in for what they would show, in place of the sky. It can take odd colours: Off if reflections look wrong. ||| Açık: Yansımalara, gökyüzü yerine gösterecekleri şeyin yer tutucusu verilir. Garip renkler alabilir: Yansımalar yanlış görünüyorsa kapatın.
+On: Reflections get a stand-in for what they would show, in place of the sky. It can take odd colours: Off if reflections look wrong. ||| Açık: Yansımalar, gökyüzü yerine göstermeleri gereken şeyin yaklaşık bir karşılığını kullanır. Garip renkler çıkabilir: yansımalar yanlış görünüyorsa kapatın.
 Fog cap ||| Sis sınırı
 The most light the fog and haze may have. Lower keeps fog from glowing too bright. None: As the game makes it. ||| Sis ve puslu havanın alabileceği en fazla ışık. Düşük değer, sisin çok parlamasını önler. Yok: Oyunun yaptığı gibi.
 Ray tracing ||| Işın izleme
@@ -376,7 +437,7 @@ On: The water gets the light of its own depth. Off: The water is darker and blue
 Face relocation and heat haze ||| Yüz yeniden konumlandırma ve sıcak hava bulanıklığı
 Left out: Two steps of the game are skipped, the face relocation and the heat haze. Faster, and they broke the picture on some cards. Run: The game does both. ||| Dışarıda bırakılır: Oyunun iki adımı atlanır: yüz yeniden konumlandırma ve sıcak hava bulanıklığı. Daha hızlı, ama bazı kartlarda görüntüyü bozuyorlardı. Çalıştır: Oyun ikisini de yapar.
 Repainted textures ||| Yeniden boyanan dokular
-Textures the game paints again without saying so are looked at this often. Oftener shows changes sooner, but costs time. Off: The usual checks. ||| Oyunun bunu söylemeden yeniden boyadığı dokulara bu sıklıkta bakılır. Daha sık, değişiklikleri daha erken gösterir ama zaman alır. Kapalı: Olağan kontroller.
+Textures the game paints again without saying so are looked at this often. Oftener shows changes sooner, but costs time. Off: The usual checks. ||| Oyunun haber vermeden yeniden çizdiği dokular bu sıklıkta kontrol edilir. Daha sık kontrol değişiklikleri daha erken gösterir ama zaman alır. Kapalı: Olağan kontroller.
 Early depth test ||| Erken derinlik testi
 On: Pixels hidden behind others are dropped before they are coloured, as on the console. Faster. Off is for tests. ||| Açık: Konsoldaki gibi, arkasında kalan pikseller renklendirilmeden atılır. Daha hızlı. Kapalı yalnızca testler içindir.
 Skip big copy-backs ||| Büyük geri kopyalamaları atla
@@ -390,7 +451,7 @@ Sends the drawing of the game to the card from a thread of ours. Higher stages a
 Card steps ||| Kart adımları
 Steps that waited for the card on the CPU are done on the card in order. Higher stages are faster: Lower it if the picture breaks. ||| CPU'da kartı bekleyen adımlar, sırayla kartta yapılır. Yüksek aşamalar daha hızlıdır: Görüntü bozulursa düşürün.
 Constants after placed copies ||| Yerleştirilmiş kopyalardan sonra sabitler
-On: A fill that reads what a copy just wrote takes it from the card, not after a wait. Faster on some pcs. ||| Açık: Bir kopyanın az önce yazdığını okuyan bir doldurma, beklemeden kartın kendisinden alır. Bazı bilgisayarlarda daha hızlı.
+On: A fill that reads what a copy just wrote takes it from the card, not after a wait. Faster on some pcs. ||| Açık: Kopyalanan veriyi okuyan işlemler beklemek yerine veriyi doğrudan ekran kartından alır. Bazı bilgisayarlarda daha hızlı.
 Narrow GPU barriers ||| Dar GPU bariyerleri
 On: The waits between GPU work cover only what is used, not everything. Can be faster. A test: Off if the picture breaks. ||| Açık: GPU işleri arasındaki beklemeler yalnızca kullanılanı kapsar, her şeyi değil. Daha hızlı olabilir. Bir test: Görüntü bozulursa kapatın.
 Indirect batch ||| Dolaylı toplu iş
@@ -398,10 +459,10 @@ Draws the game has the card work out are sent in batches. Higher stages batch mo
 Card compares from (KB) ||| Kart karşılaştırmaları (KB'den itibaren)
 The smallest game buffer checked for changes on the card in place of the CPU. 64 checks more of them there: Less CPU time, more card memory. ||| Değişiklikler için CPU yerine kartta kontrol edilen en küçük oyun tamponu. 64, orada daha fazla kontrol yapar: Daha az CPU süresi, daha fazla kart belleği.
 Constants heap in place ||| Sabitler yığını yerinde
-On: The small graphics heap of the game lives in card memory in place, not as copies. A test: Off if the picture breaks. ||| Açık: Oyunun küçük grafik yığını kopya olarak değil, kart belleğinde yerinde yaşar. Bir test: Görüntü bozulursa kapatın.
+On: The small graphics heap of the game lives in card memory in place, not as copies. A test: Off if the picture breaks. ||| Açık: Oyunun küçük grafik yığını, kopyalar halinde değil, doğrudan kart belleğinde bulunur. Bir test: Görüntü bozulursa kapalıdır.
 Thin lists ||| İnce listeler
 Video memory limit ||| Video belleği sınırı
-Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget. ||| Oyunun kullandığı video belleğini sınırlar; diğer programlar için yer bırakır. MB cinsinden bir sayı, en az 2048. Boş: Windows'un bütçesi.
+Caps the video memory the game uses, leaving room for other programs. A number in MB, at least 2048. Empty: Windows' budget. ||| Oyunun kullandığı video belleğini sınırlar ve diğer programlara yer bırakır. MB cinsinden bir sayı, en az 2048. Boş bırakılırsa Windows'un belirlediği bütçe kullanılır.
 Clear shader cache ||| Shader önbelleğini temizle
 On: Deletes the translated shaders at start, so they are built again. Use after an update breaks the picture. ||| Açık: Başlangıçta çevrilmiş shader'ları siler, böylece yeniden oluşturulurlar. Bir güncelleme görüntüyü bozduktan sonra kullanın.
 Preload shaders ||| Shader'ları önceden yükle
@@ -464,7 +525,7 @@ PROFILE ||| PROFİL
 Quality ||| Kalite
 RESOLUTION ||| ÇÖZÜNÜRLÜK
 Releases page ||| Sürümler sayfası
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; FoxHound'u aç, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; Oyunu başlat, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE KLASÖRÜ (DLSS için; NVIDIA'nın Streamline SDK'sının bin\x64 klasörü)
 Series S (faster) ||| Series S (daha hızlı)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Foxhound.exe'yi başlatır. Ayarları (çözünürlük, DLSS, klasörler...) kendi penceresinde.
@@ -489,7 +550,7 @@ Custom Runner ||| Özel Runner
 Auto Update failed: ||| Otomatik güncelleme başarısız:
 Could not check for updates: ||| Güncellemeler kontrol edilemedi:
 Failed to load: ||| Yüklenemedi:
-Install failed: ||| Kurulum başarısız:
+Install failed:  ||| Kurulum başarısız: 
 Loaded from ||| Şuradan yüklendi:
 Update failed: ||| Güncelleme başarısız:
 Custom Runner 1 ||| Özel Runner 1
@@ -518,7 +579,7 @@ AMD ||| AMD
 •  Darner ||| •  Darner
 •  Foxhound ||| •  Foxhound
 •  ReVIctory ||| •  ReVIctory
-Auto Mod Installer ||| Otomatik mod kurucu
+Mods Installer ||| Mod kurucu
 ViceX-Darner ||| ViceX-Darner
 GitHub ||| GitHub
 Check for updates ||| Güncellemeleri kontrol et
@@ -610,7 +671,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| ReVIctory'yi başlat
 Running... ||| Çalışıyor...
 Choose a ReVIctory release to download: ||| İndirmek için bir ReVIctory sürümü seçin:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Launch ReVIctory'yi başlatır; Stop durdurur.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Oyunu başlat onu başlatır; Oyunu durdur durdurur.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Önce Ayarlar'da Oyun Klasörü'nü seçin. victory.exe oraya indirilir.
 Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
 Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
@@ -777,7 +838,7 @@ Render size while DLSS or FSR upscales, each side as a part of the output's: qua
 Sharpening of the upscaled picture: FSR's own under FSR, NVIDIA Image Scaling's under DLSS, none with the title's own upscaler. The title's own sharpening never runs with an upscaler. Takes effect at once. ||| Büyütülmüş görüntünün keskinliği: FSR ile FSR'nin, DLSS ile NVIDIA Image Scaling'in; oyunun kendi ölçekleyicisiyle hiçbiri. Oyunun kendi keskinliği bir ölçekleyiciyle asla çalışmaz. Hemen uygulanır.
 Pictures generated between the title's frames: one, two or three to each (2x to 4x; FSR makes one). Needs DLSS or FSR upscaling. Takes effect at once. ||| Oyunun kareleri arasında üretilen kareler: her biri için bir, iki veya üç (2x–4x; FSR bir tane üretir). DLSS veya FSR ölçeklemesi gerekir. Hemen uygulanır.
 What generates the pictures between the title's frames: NVIDIA DLSS frame generation, or AMD FSR's. Either works with either upscaler. Takes effect at once. ||| Oyunun kareleri arasındaki kareleri üreten: NVIDIA DLSS kare üretimi veya AMD FSR'ninki. İkisi de her ölçekleyiciyle çalışır. Hemen uygulanır.
-The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Sürücü, her karenin oyun tikini kartın kaldırabildiği kadar geç başlatır; böylece pedin yaptığı şey daha erken görünür. Boost ayrıca kartı en yüksek saatinde tutar. NVIDIA kartlar. Hemen uygulanır.
+The driver starts each frame's game tick as late as the card can take the frame, so what the pad does shows sooner. Boost also holds the card at its highest clock. NVIDIA cards. Takes effect at once. ||| Sürücü, her karenin oyun tikini kartın o kareyi işleyebileceği en geç zamanda başlatır; böylece kumandadaki hareketler daha erken görünür. Boost özelliği ayrıca kartı en yüksek saat hızında tutar. NVIDIA kartları. Etkisi anında başlar.
 Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9). Takes effect at once. ||| Oyunun istediğinden bir veya iki seviye daha kaba akıtılan dokular, her mesafede: her bir seviye düşüş, karttaki en yakın dokuların belleğinin yaklaşık dörtte üçünü azaltır. Belleği dolan kartlar için (panelin VRAM satırı, F9). Hemen uygulanır.
 The title's temporal anti-aliasing: 0 turns it off, above 0 on (1 is the title's default). Takes effect at once: the title makes its renderer's resources again. ||| Oyunun zamansal kenar yumuşatması: 0 kapatır, 0'ın üzerinde açar (1 oyunun varsayılanıdır). Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
 Longest blur, the limit of the motion blur's length (the title's default is 16). Takes effect at once. ||| En uzun bulanıklık, hareket bulanıklığının uzunluk sınırı (oyunun varsayılanı 16). Hemen uygulanır.
@@ -822,7 +883,7 @@ Soft shadows. Takes effect at once: the title makes its renderer's resources aga
 Samples of the screen-space reflection and occlusion. Takes effect at once. ||| Ekran alanı yansıma ve oklüzyonunun örnekleri. Hemen uygulanır.
 Quality of trees. Takes effect at once. ||| Ağaçların kalitesi. Hemen uygulanır.
 Tessellation of trees. Takes effect at once. ||| Ağaçların tessellation'ı. Hemen uygulanır.
-Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| İmposterlerin (uzak nesneler için düz vekiller) kalitesi. Hemen uygulanır.
+Quality of imposters (flat stand-ins for distant objects). Takes effect at once. ||| Sahte nesnelerin kalitesi (uzaktaki nesnelerin düz yedekleri). Etkisi anında başlar.
 Detail bias of vehicles. Takes effect at once. ||| Araçların ayrıntı sapması. Hemen uygulanır.
 Quality of the lighting of volumetric effects. Takes effect at once: the title makes its renderer's resources again. ||| Hacimsel efektlerin aydınlatma kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
 Quality of the lighting of water. Takes effect at once: the title makes its renderer's resources again. ||| Su aydınlatmasının kalitesi. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
@@ -943,7 +1004,7 @@ Highest texture quality of weapons. Takes effect at once. ||| Silahların en yü
 Top 10 of The race, from  ||| The race ilk 10, kaynak:
 The title's motion blur. Takes effect at once: the title makes its renderer's resources again. ||| Oyunun hareket bulanıklığı. Hemen uygulanır: oyun render kaynaklarını yeniden oluşturur.
 The picture's gamma, 2.4 at the title's default of 15 (gamma x 0.0533 + 1.6). Takes effect at once. ||| Görüntünün gama değeri; oyunun varsayılan 15 değerinde 2,4 (gamma x 0,0533 + 1,6). Hemen uygulanır.
-A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Oyunun sınırın yanında tuttuğu bir kare hızı; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
+A frame rate the title keeps beside the cap; no reader of it was found. Takes effect at once. ||| Oyunun kare sınırına ek olarak tuttuğu kare hızı değeri (oyun içinde kullanıldığı bir yer tespit edilemedi). Hemen uygulanır.
 A second sharpening strength, of the advanced part; no reader of it was found. Takes effect at once. ||| Gelişmiş bölümdeki ikinci keskinleştirme gücü; bunu okuyan bir şey bulunamadı. Hemen uygulanır.
 Installed in {0} (release {1}) ||| {0} konumuna kuruldu (sürüm {1})
 Only Install "Update" if you have a full build! ||| "Update" paketini yalnızca tam bir sürümünüz varsa kurun!
@@ -972,11 +1033,11 @@ Could not read the MFG Unlocker releases: {0} ||| MFG Unlocker sürümleri okuna
 No MFG Unlocker release with a zip was found. ||| Zip dosyası olan bir MFG Unlocker sürümü bulunamadı.
 Choose an MFG Unlocker version to download: ||| İndirmek için bir MFG Unlocker sürümü seçin:
 Install an older MFG Unlocker ||| Eski bir MFG Unlocker sürümü kur
-Delete winmm.dll from: {0}? Other mods are not touched. ||| winmm.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
+Delete MFGUnlocker.dll from: {0}? Other mods are not touched. ||| MFGUnlocker.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
 Could not install MFG Unlocker: {0} ||| MFG Unlocker kurulamadı: {0}
 The zip has no MFGUnlocker.dll. ||| Zip dosyasında MFGUnlocker.dll yok.
 (newest) ||| (en yeni)
-Select Build(All) ||| Derleme seç (tümü)
+Select Version (+ Pre-Release) ||| Derleme seç (tümü)
 Stable Last ||| Son kararlı
 Controller Navigation: ON ||| Kumanda ile gezinme: AÇIK
 Controller Navigation: OFF ||| Kumanda ile gezinme: KAPALI
@@ -987,6 +1048,23 @@ Delete this local save? This cannot be undone. ||| Bu yerel kayıt silinsin mi? 
 Could not delete the save: {0} ||| Kayıt silinemedi: {0}
 Deleted {0}. ||| {0} silindi.
 Quit ||| Çıkış
+Quit Americas Launcher? ||| Americas Launcher kapatılsın mı?
+Game ||| Oyun
+Runners & Storage ||| Runner'lar ve Depolama
+Check folders.txt and finish any pending folder move in Darner, then refresh. ||| folders.txt dosyasını kontrol edin ve Darner’da bekleyen klasör taşıma işlemini tamamlayın. Ardından sayfayı yenileyin.
+Check the Vodka data folder in Launch Options before managing saves. ||| Kayıtları yönetmeden önce başlatma seçeneklerindeki Vodka veri klasörünü kontrol edin.
+Limit startup update checks to once every 10 hours ||| Başlangıçta güncellemeleri en fazla 10 saatte bir denetle
+Uninstall Darner… ||| Darner’ı kaldır…
+Uninstall ReVIctory… ||| ReVIctory’yi kaldır…
+Saves, data and mods are kept by default. ||| Kayıtlar, veriler ve modlar varsayılan olarak korunur.
+Delete only {0}? Other files are kept. ||| Yalnızca {0} silinsin mi? Diğer dosyalar korunur.
+Remove {0} and its local files? The game folder is kept. ||| {0} ve yerel dosyaları kaldırılsın mı? Oyun klasörü korunur.
+Clear this box to also delete saves, data and mods. ||| Kayıtları, verileri ve modları da silmek için bu kutunun işaretini kaldırın.
+Keep saves, data and mods ||| Kayıtları, verileri ve modları koru
+Remove only bin\larp.exe? Other files in this custom folder are kept. ||| Yalnızca bin\larp.exe kaldırılsın mı? Bu özel klasördeki diğer dosyalar korunur.
+Launcher updates ||| Başlatıcı güncellemeleri
+Yes ||| Evet
+No ||| Hayır
 Folders ||| Klasörler
 soon ||| yakında
 Update Available ||| Güncelleme mevcut
@@ -999,7 +1077,7 @@ Pipeline / shared cache for Larpcity ||| Larpcity için pipeline / ortak önbell
 Pipeline / shared cache for Larp-AMD ||| Larp-AMD için pipeline / ortak önbellek
 Show your Americas Launcher status on Discord while the launcher is open. ||| Launcher açıkken Americas Launcher durumunu Discord'da göster.
 Show the active build name on Discord while a game is running. Turn this off to only show GTA VI. ||| Oyun çalışırken etkin derleme adını Discord'da göster. Yalnızca GTA VI göstermek için kapatın.
-The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually ||| The original CNF file is flagged as a virus due to a false positive. It is actually safe, but you need to remove the block in Windows Defender manually
+If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it. ||| Windows Güvenliği, Original CNF için uyarı verirse dosyanın engelini kaldırmayın. İndirme kaynağını kontrol edin ve çalıştırmadan önce geliştiricilerden uyarıyı incelemelerini isteyin.
 Mods for CNF may not work yet. This has not been tested. ||| CNF modları henüz çalışmayabilir. Test edilmedi.
 %LOCALAPPDATA%\CNF-Larp\mods. The launcher creates it if it is missing. The folder cannot be changed here. ||| %LOCALAPPDATA%\CNF-Larp\mods. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
 Found automatically: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulunur: %LOCALAPPDATA%\CNF-Larp\data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
@@ -1010,7 +1088,9 @@ Play Series X ||| Series X ile oyna
 The GitHub addresses of the runners are here. Click a runner to open its page in your browser. ||| Runner'ların GitHub adresleri burada. Sayfasını tarayıcıda açmak için bir runner'a tıklayın.
 Which runner's saves do you want to bring back? ||| Hangi runner'ın kayıtlarını geri getirmek istiyorsunuz?
 There is no saves.old backup to bring back yet. A backup is made the first time you press Install. ||| Henüz geri getirilecek bir saves.old yedeği yok. Yedek, ilk Install'a bastığınızda oluşturulur.
-Re-Save brings back the saves from before Install for: {0}. The current saves folder is deleted. Continue? ||| Re-Save, {0} için Install öncesi kayıtları geri getirir. Mevcut kayıt klasörü silinir. Devam edilsin mi?
+Restore the original saves for {0}? ||| {0} için ilk kayıtlar geri yüklensin mi?
+The oldest backup is from {0}. ||| En eski yedek {0} tarihinde oluşturuldu.
+Your current saves will move to saves.replaced and replace any previous copy there. ||| Mevcut kayıtlar saves.replaced klasörüne taşınacak ve varsa oradaki önceki kopyanın yerini alacak.
 Re-Saved: {0}. ||| Geri getirildi: {0}.
 Installed {0} into {1}. ||| {0}, {1} içine kuruldu.
 Start {0} once first, so its saves folder (data\<TITLE_ID>\saves) is created. Nothing was installed there. ||| Önce {0} bir kez açın; kayıt klasörü (data\<TITLE_ID>\saves) oluşsun. Oraya hiçbir şey kurulmadı.
@@ -1018,12 +1098,14 @@ Choose a save in the list first. ||| Önce listeden bir kayıt seçin.
 Loading saves... ||| Kayıtlar yükleniyor...
 No saves in the list yet. ||| Listede henüz kayıt yok.
 Wait until CNF has finished. ||| CNF bitene kadar bekleyin.
-Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Önce Ayarlar'dan Game Folder'ı belirleyin. game-dir.txt bununla yazılır.
+Set the Game Folder in Settings first. game-dir.txt is written with it. ||| Öncelikle Ayarlar'dan Oyun Klasörünü belirleyin. game-dir.txt dosyası bu bilgiyle birlikte yazılır.
 Install downloads larp.zip, extracts it and writes game-dir.txt with your Game Folder. Play runs series-s.cmd or series-x.cmd. ||| Install, larp.zip'i indirir, açar ve game-dir.txt'yi Game Folder'ınızla yazar. Play, series-s.cmd veya series-x.cmd'yi çalıştırır.
 Downloads the newest larp.zip. ||| En yeni larp.zip'i indirir.
+Different build ||| Farklı derleme
+Installed build: {0}. Use Install to switch to {1}. ||| Yüklü derleme: {0}. {1} sürümüne geçmek için Yükle’ye tıklayın.
 Install save ||| Kayıt kurulumu
 (applied) ||| (uygulandı)
-This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| victory.exe ve {0} klasörünün tamamı, ayarları, önbelleği ve kayıtlarıyla birlikte silinir. Devam edilsin mi?
+This deletes victory.exe and the whole folder {0}, including its settings, cache and saves. Continue? ||| Bu işlem, victory.exe dosyasını ve {0} klasörünün tamamını (ayarları, önbelleği ve kaydedilmiş verileri dahil) silecektir. Devam etmek istiyor musunuz?
 This deletes darner.exe and the whole folder {0}, including its settings, cache, NVIDIA files and any Darner saves. Continue? ||| darner.exe ve {0} klasörünün tamamı; ayarları, önbelleği, NVIDIA dosyaları ve tüm Darner kayıtlarıyla birlikte silinir. Devam edilsin mi?
 Delete ViceX-Darner (vicex.dll and the vicex folder) from: {0}? Other mods are not touched. ||| ViceX-Darner (vicex.dll ve vicex klasörü) şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
 Delete worldsmith.dll from: {0}? Other mods are not touched. ||| worldsmith.dll şuradan silinsin mi: {0}? Diğer modlara dokunulmaz.
@@ -1085,14 +1167,14 @@ Choose the victory.exe you added yourself ||| Kendiniz eklediğiniz victory.exe'
 Checking victory.exe against all releases... ||| victory.exe tüm sürümlerle karşılaştırılıyor...
 Choose a release of leila.exe to download: ||| İndirmek için bir leila.exe sürümü seçin:
 Choose the folder for leila.exe (Leila sets up its game folder on first start) ||| leila.exe için klasörü seçin (Leila, oyun klasörünü ilk açılışta ayarlar)
-Closest effort to playable ||| Oynanabilire en yakın çaba
+Closest effort to playable ||| Oynanabilirliğe en yakın proje
 CNF Mods Folder ||| CNF mod klasörü
 CNF Save folder ||| CNF kayıt klasörü
 Install "{0}" into: ||| "{0}" şuraya kurulsun:
 Top 10 of The race, from ||| The race için ilk 10, kaynak:
 The options of the game's F10 menu. Each change is written to settings.ini. ||| Oyunun F10 menüsündeki seçenekler. Her değişiklik settings.ini'ye yazılır.
 F9 shows the performance panel (frame rate and time, memory); F10 the settings menu: the upscaler (DLSS or FSR) with its mode and sharpening, frame generation (by DLSS or FSR) and Reflex, kept for the next launch. ||| F9 performans panelini (kare hızı ve süre, bellek) gösterir; F10 ayarlar menüsünü: upscaler'ı (DLSS veya FSR) modu ve keskinliğiyle, kare üretimini (DLSS veya FSR ile) ve Reflex'i gösterir; bir sonraki başlatma için saklanır.
-First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Yalnızca ilk açılışta: CNF gölgelendiricileri derler — onlarca dakika sürebilir (16 GB'lık bir kartta bildirilen yaklaşık 30–40 dk); yüklemeler yavaştır, kapatmayın. Derleme sonrası ekran gri/boşta kalırsa oyun penceresinde bir kez Enter'a basın.
+First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Yalnızca ilk başlatmada: CNF, gölgelendiricileri derler — bu işlem onlarca dakika sürebilir (16 GB’lık bir kartta yaklaşık 30–40 dakika sürdüğü bildirilmiştir); yükleme işlemi yavaştır, programı kapatmayın. Derleme işleminden sonra ekran gri/boşta kalırsa, oyun penceresinde bir kez Enter tuşuna basın.
 FSR 4 (experimental) ||| FSR 4 (deneysel)
 Frame rate ||| Kare hızı
 Graphical fidelity ||| Grafik kalitesi
@@ -1115,7 +1197,7 @@ Larpcity (Community) Mods Folder ||| Larpcity (Community) mod klasörü
 The mods folder inside the Community CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Community CNF-Larp klasörünün içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
 Larp-AMD Mods Folder ||| Larp-AMD mod klasörü
 The mods folder inside the Larp-AMD folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| Larp-AMD klasörünün içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
-Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| worldsmith.dll'i seçtiğiniz runner'lara yükler: Darner, VIctory Based Runners, Community CNF-Larp ve Larp-AMD. Original CNF dahil değildir.
+Installs worldsmith.dll into the runners you choose: Darner, VIctory Based Runners, Vodka, Community CNF-Larp and Larp-AMD. Original CNF is not included. ||| worldsmith.dll'i seçtiğiniz runner'lara yükler: Darner, VIctory Based Runners, Vodka, Community CNF-Larp ve Larp-AMD. Original CNF dahil değildir.
 Choose a World Smith Trainer VI version to download: ||| İndirmek için bir World Smith Trainer VI sürümü seçin:
 Install an older World Smith Trainer VI ||| Eski bir World Smith Trainer VI sürümünü kur
 Could not read the World Smith Trainer VI releases: {0} ||| World Smith Trainer VI sürümleri okunamadı: {0}
@@ -1125,6 +1207,21 @@ No World Smith Trainer VI release with a worldsmith.dll was found. ||| worldsmit
 •  Larp-AMD ||| •  Larp-AMD
 Original CNF save folder ||| Orijinal CNF kayıt klasörü
 Larpcity (Community) save folder ||| Topluluk CNF-Larp kayıt klasörü
+Phone photos ||| Telefon fotoğrafları
+Export PNG ||| PNG olarak aktar
+No phone photos found. Choose the game's storage folder. ||| Fotoğraf bulunamadı. Oyunun storage klasörünü seçin.
+Cannot read this folder. Choose the game's storage folder. ||| Klasör okunamıyor. Oyunun storage klasörünü seçin.
+Cannot read this photo. Try another file or refresh. ||| Fotoğraf okunamıyor. Başka bir dosya deneyin veya listeyi yenileyin.
+Could not export. Choose a new PNG file name. ||| Dışa aktarılamadı. Yeni bir PNG dosya adı seçin.
+The game may ignore files in the second saves folder. Back up both folders before making changes. ||| Oyun ikinci saves klasöründeki dosyaları görmeyebilir. Değişiklik yapmadan önce iki klasörü de yedekleyin.
+Gimzzy save folder ||| Gimzzy kayıt klasörü
+Not found yet. Start Gimzzy once so its data\TITLE_ID\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\TITLE_ID\saves klasörü oluşsun diye Gimzzy'i bir kez açın, sonra Refresh'e basın.
+Achievements ||| Başarımlar
+Only IDs and progress recorded on this PC are available. ||| Yalnızca bu bilgisayara kaydedilen kimlikler ve ilerleme bilgileri gösterilir.
+Recorded {0} · Completed {1} ||| Kaydedilen {0} · Tamamlanan {1}
+No local progress yet. LarpCity v1.3.1 and earlier do not record achievements. ||| Henüz yerel ilerleme yok. LarpCity v1.3.1 ve önceki sürümler başarımları kaydetmez.
+Some records could not be read. Check the data folder and refresh. ||| Bazı kayıtlar okunamadı. Veri klasörünü kontrol edin ve listeyi yenileyin.
+Choose data folder ||| Veri klasörünü seç
 Larp-AMD save folder ||| Larp-AMD kayıt klasörü
 Found automatically in the CNF-Larp-Community folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-Community klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.
 Found automatically in the CNF-Larp-AMD folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-AMD klasöründe otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör buradan değiştirilemez.
@@ -1157,5 +1254,339 @@ Preparing the move... ||| Taşıma hazırlanıyor...
 Moving CNF-Larp: {0}% ({1} of {2}) ||| CNF-Larp taşınıyor: %{0} ({1} / {2})
 Found automatically in the CNF-Larp folder: data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasörü içinde otomatik bulunur: data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Klasör burada değiştirilemez.
 The mods folder inside the CNF-Larp folder. The launcher creates it if it is missing. The folder cannot be changed here. ||| CNF-Larp klasörü içindeki mod klasörü. Eksikse launcher oluşturur. Klasör burada değiştirilemez.
+  by ReTerryDavis |||   ReTerryDavis tarafından
+  by TrustNo1-Coder |||   TrustNo1-Coder tarafından
+  by readmet3xt-lab |||   readmet3xt-lab tarafından
+  by recklessfish |||   recklessfish tarafından
+%LocalAppData%\darner\cache ||| %LocalAppData%\darner\cache
+Add local folder ||| Yerel klasör ekle
+CNF-Larp was copied to  ||| CNF-Larp şuraya kopyalandı: 
+Change Console ||| Konsolu Değiştir
+Choose the Game Folder and the Game Executable in Settings first. ||| Önce Ayarlar'dan Oyun Klasörünü ve Oyun Çalıştırılabilirini seçin.
+Cool Start failed:  ||| Cool Start başarısız oldu: 
+Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh? ||| Cool Start, yüklü tüm runner'ları (Victory / XCL), pipeline/shader önbelleğini siler ve Americas Launcher yerel dosyalarını sıfırlar.\n\nSıfırdan başlamak istediğinizden emin misiniz?
+Could not check the release page:  ||| Sürüm sayfası kontrol edilemedi: 
+Could not delete darner.exe:  ||| darner.exe silinemedi: 
+Could not delete everything about ReVIctory:  ||| ReVIctory ile ilgili her şey silinemedi: 
+Could not delete everything about darner:  ||| darner ile ilgili her şey silinemedi: 
+Could not delete everything:  ||| Her şey silinemedi: 
+Could not delete victory.exe:  ||| victory.exe silinemedi: 
+Could not install World Smith Trainer VI:  ||| World Smith Trainer VI yüklenemedi: 
+Could not load the other releases from the release page:  ||| Sürüm sayfasındaki diğer sürümler yüklenemedi: 
+Could not make the saves.old backup:  ||| saves.old yedeği oluşturulamadı: 
+Could not move CNF-Larp:  ||| CNF-Larp taşınamadı: 
+Could not move everything:  ||| Her şey taşınamadı: 
+Could not move the file:  ||| Dosya taşınamadı: 
+Could not open browser:  ||| Tarayıcı açılamadı: 
+Could not open the file:  ||| Dosya açılamadı: 
+Could not open the folder:  ||| Klasör açılamadı: 
+Could not read the World Smith Trainer VI release page:  ||| World Smith Trainer VI sürüm sayfası okunamadı: 
+Could not read the World Smith Trainer VI releases:  ||| World Smith Trainer VI sürümleri okunamadı: 
+Could not rename the folder to CNF-Larp:  ||| Klasör CNF-Larp olarak yeniden adlandırılamadı: 
+Could not start darner.exe:  ||| darner.exe başlatılamadı: 
+Data is fetched live from  ||| Veriler canlı olarak şuradan alınır: 
+Delete everything in the mods folder of  ||| Şunun mods klasöründeki her şeyi sil: 
+Delete worldsmith.dll from:  ||| worldsmith.dll dosyasını şuradan sil: 
+Export a save from this PC into a local zip, or import one back. ||| Bu PC'deki bir kaydı yerel bir zip'e aktarın veya geri içe aktarın.
+Export/Import ▾ ||| Dışa/İçe Aktar ▾
+Failed to delete Darner cache:  ||| Darner önbelleği silinemedi: 
+Failed to delete pipeline cache:  ||| Pipeline önbelleği silinemedi: 
+Found automatically in the CNF-Larp folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically in the CNF-Larp-AMD folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-AMD klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically in the CNF-Larp-Community folder: data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| CNF-Larp-Community klasöründe otomatik bulundu: data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulundu: %LOCALAPPDATA%\darner\data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Found automatically: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulundu: %LOCALAPPDATA%\victory\data\&lt;TITLE_ID&gt;\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden launcher onu sizin için bulur. Bu klasör burada değiştirilemez.
+Install failed:  ||| Kurulum başarısız oldu: 
+Launch Options ||| Başlatma Seçenekleri
+Move folder ||| Klasörü taşı
+New ||| Yeni
+Not found yet. Start CNF once so its data\\TITLE_ID\\saves folder is created, then press Refresh. ||| Henüz bulunamadı. data\\TITLE_ID\\saves klasörü oluşsun diye CNF'yi bir kez başlatın, ardından Yenile'ye basın.
+Open this runner's GitHub page in your browser. ||| Bu runner'ın GitHub sayfasını tarayıcınızda açın.
+Please select the required information from the log. ||| Lütfen günlükten gerekli bilgileri seçin.
+Re-Save brings back the saves from before Install for:  ||| Re-Save, şunun için Kurulumdan önceki kayıtları geri getirir: 
+Re-Save failed:  ||| Re-Save başarısız oldu: 
+Setup completed. ||| Kurulum tamamlandı.
+Some files could not be deleted:\n ||| Bazı dosyalar silinemedi:\n
+Start  ||| Başlat 
+Streamline folder (bin\\x64) ||| Streamline klasörü (bin\\x64)
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of Quick Play. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+The folder must be named \ ||| Klasör şu adla olmalı: \
+This deletes darner.exe and the whole folder  ||| Bu, darner.exe dosyasını ve tüm klasörü siler: 
+This deletes victory.exe and the whole folder  ||| Bu, victory.exe dosyasını ve tüm klasörü siler: 
+This folder does not look like CNF-Larp. Pick the folder that contains bin\\larp.exe, series-s.cmd or series-x.cmd. ||| Bu klasör CNF-Larp gibi görünmüyor. bin\\larp.exe, series-s.cmd veya series-x.cmd içeren klasörü seçin.
+Top 10 of The race, from  ||| Yarışın İlk 10'u, kaynak: 
+Wait until the CNF runner has finished, then delete it. ||| CNF runner'ı tamamlanana kadar bekleyin, sonra silin.
+Your current save was kept in a backup folder called saves.old, next to the saves folder, for:  ||| Mevcut kaydınız, saves klasörünün yanındaki saves.old adlı bir yedek klasöre alındı: 
+Your own extra arguments and environment variables for each runner. ||| Her runner için kendi ek argümanlarınız ve ortam değişkenleriniz.
+darner.exe must be downloaded into the folder where your game files and the game's exe are  ||| darner.exe, oyun dosyalarınızın ve oyunun exe dosyasının bulunduğu klasöre indirilmelidir 
+Adding OptiScaler will be available from the mod list. ||| OptiScaler ekleme, mod listesinden kullanılabilir olacak.
+Easier setup: a getting-started guide will be added so new users can get going faster. ||| Daha kolay kurulum: yeni kullanıcıların hızlı başlaması için bir başlangıç rehberi eklenecek.
+•  Larp-AMD in CNF ||| •  CNF içinde Larp-AMD
+•  Larpcity in CNF ||| •  CNF içinde Larpcity
+•  Original CNF in CNF ||| •  CNF içinde orijinal CNF
+Quick Play will be more useful and better looking. ||| Quick Play daha kullanışlı ve daha güzel olacak.
+The Mods section will be improved and its mod list expanded. ||| Mods bölümü geliştirilecek ve mod listesi genişletilecek.
+Vodka, Larp-dilih and Gimzzy runners will be added. ||| Vodka, Larp-dilih ve Gimzzy runner'ları eklenecek.
+Want a new language in the launcher? Send your language request through the questions and requests link in the bottom left. ||| Launcher'da yeni bir dil mi istiyorsunuz? Sol alttaki Sorular ve İstekler bağlantısından dil talebinizi gönderin.
+Add Custom Runner ||| Özel Runner ekle
+Add to favourites ||| Favorilere ekle
+Remove from favourites ||| Favorilerden çıkar
+Remove this custom runner? ||| Bu Özel Runner kaldırılsın mı?
+Open page ||| Sayfayı aç
+Installed ||| Kurulu
+Has its own page: Launch > {0} ||| Kendi sayfası var: Başlat > {0}
+Settings on its own page ||| Ayarlar kendi sayfasında
+Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
+Game Settings ||| Oyun ayarları
+The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+# Launcher 3.0 (Vodka, Gimzzy, Larp Based, interface size)
+Open Vodka's GitHub page in your browser. ||| Vodka'nın GitHub sayfasını tarayıcıda açar.
+Select Version ||| Sürüm seç
+Pick any GitHub release, pre-releases included. Its commit is downloaded and built. ||| Ön sürümler dahil herhangi bir GitHub sürümünü seçin. Commit'i indirilip derlenir.
+Checks whether a newer release or commit is available. ||| Daha yeni bir sürüm ya da commit olup olmadığını kontrol eder.
+New source is downloaded. Build it to get vodka.exe. ||| Yeni kaynak kod indirildi. vodka.exe'yi almak için derleyin.
+First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once. ||| Yalnızca ilk açılışta: Vodka shader'ları derler — bu onlarca dakika sürebilir (16 GB'lık bir kartta yaklaşık 30–40 dk bildirildi); yüklemeler yavaştır, kapatmayın. Derlemeden sonra ekran gri ya da hareketsiz kalırsa oyun penceresinde bir kez Enter'a basın.
+Larpcity in Larp Based ||| Larp Based içinde Larpcity
+Original CNF in Larp Based ||| Larp Based içinde orijinal CNF
+Larp-AMD in Larp Based ||| Larp Based içinde Larp-AMD
+Built from source (Stable or Select Version) ||| Kaynaktan derlenir (kararlı ya da seçilen sürüm)
+Gimzzy - Based Larp-CNF Runner ||| Gimzzy - Larp tabanlı Larp-CNF çalıştırıcısı
+Vodka Mods Folder ||| Vodka mod klasörü
+The mods folder inside the Vodka folder (%LOCALAPPDATA%\larp\mods by default). Vodka loads every .dll and .asi in it at the next start. It also loads the mods in the mods folder beside vodka.exe, which is not shown here. The folder cannot be changed here. ||| Vodka klasörünün içindeki mod klasörü (varsayılan %LOCALAPPDATA%\larp\mods). Vodka sonraki açılışta içindeki tüm .dll ve .asi dosyalarını yükler. vodka.exe'nin yanındaki mods klasöründeki modları da yükler; o klasör burada gösterilmez. Klasör burada değiştirilemez.
+Gimzzy Mods Folder ||| Gimzzy mod klasörü
+The mods folder inside the Gimzzy folder. The launcher does not create it. The folder cannot be changed here. ||| Gimzzy klasörünün içindeki mod klasörü. Başlatıcı onu oluşturmaz. Klasör burada değiştirilemez.
+Gimzzy does not load mods yet. Files in this folder have no effect. ||| Gimzzy henüz mod yüklemiyor. Bu klasördeki dosyaların etkisi yok.
+Pipeline / shared cache for Vodka ||| Vodka için pipeline / paylaşılan önbellek
+Interface size ||| Arayüz boyutu
+# Play time
+Play time ||| Oynama süresi
+No play time yet. It is counted from Play until the game closes. ||| Henüz oynama süresi yok. Oyna'dan oyun kapanana kadar sayılır.
+{n0} h {n1} min ||| {n0} sa {n1} dk
+{n0} h ||| {n0} sa
+{n0} min ||| {n0} dk
+less than a minute ||| bir dakikadan az
+Played: {0} ||| Oynandı: {0}
+In all: {0} ||| Toplam: {0}
+Running now ||| Şu an çalışıyor
+Last played {0} ||| Son oynama {0}
+Played {0} this time, {1} in all. ||| Bu sefer {0} oynandı, toplam {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Hızlı Oyna henüz ayarlanmadı. Önce Ana Sayfa'da ayarlayın.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} kurulu değil. Önce Larp Based sayfasından kurun.
+{0} is not installed. Install it in the launcher first. ||| {0} kurulu değil. Önce başlatıcıdan kurun.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| '{0}' adında bir çalıştırıcı yok. cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ya da bir çalıştırıcının id'sini (vodka, sandbar, ...) kullanın.
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| Destek için Discord sunucumuza katılın
+# Portwatch Mods
+Browse Portwatch mods ||| Portwatch modlarına göz at
+Portwatch Mods ||| Portwatch modları
+Search mods or creators ||| Mod veya geliştirici ara
+All categories ||| Tüm kategoriler
+Most liked ||| En çok beğenilenler
+Newest ||| En yeniler
+Mod menus ||| Mod menüleri
+Script hooks ||| Betik kancaları
+Graphics ||| Grafikler
+Fun ||| Eğlence
+Multiplayer ||| Çok oyunculu
+Launchers ||| Başlatıcılar
+Other ||| Diğer
+Choose a runner ||| Bir çalıştırıcı seçin
+No eligible runners ||| Uygun çalıştırıcı yok
+Only reported working ||| Yalnızca çalıştığı bildirilenler
+Creator’s page ↗ ||| Geliştiricinin sayfası ↗
+Compatibility ||| Uyumluluk
+Positive reports / total reports ||| Olumlu bildirimler / tüm bildirimler
+No compatibility reports yet. ||| Henüz uyumluluk bildirimi yok.
+Reported working ||| Çalıştığı bildirildi
+No reports for this runner. Check compatibility with the creator. ||| Bu çalıştırıcı için bildirim yok. Uyumluluğu geliştiriciye sorun.
+Compatibility is uncertain. Check the creator’s instructions. ||| Uyumluluk belirsiz. Geliştiricinin yönergelerine bakın.
+Choose a runner in the built-in installer. ||| Dahili yükleyicide bir çalıştırıcı seçin.
+Follow the creator’s setup instructions for this project. ||| Bu proje için geliştiricinin kurulum yönergelerini izleyin.
+Install a supported runner, then refresh. ||| Desteklenen bir çalıştırıcı yükleyip listeyi yenileyin.
+Choose a runner to review the install. ||| Kurulumu gözden geçirmek için bir çalıştırıcı seçin.
+Open installer ||| Yükleyiciyi aç
+Review install ||| Kurulumu incele
+View project ||| Projeyi görüntüle
+Review installation ||| Kurulumu incele
+Only install mods from creators you trust. Mods can run code when you start the runner. ||| Yalnızca güvendiğiniz geliştiricilerin modlarını yükleyin. Modlar, çalıştırıcı başlatıldığında kod yürütebilir.
+Files to add ||| Eklenecek dosyalar
+Existing files will not be replaced. ||| Mevcut dosyaların üzerine yazılmaz.
+VIctory runners share their mods folder. ||| VIctory çalıştırıcıları aynı mod klasörünü kullanır.
+No matching mods. Try a different search or filter. ||| Eşleşen mod yok. Aramayı veya filtreyi değiştirin.
+See the creator’s page for details. ||| Ayrıntılar için geliştiricinin sayfasına bakın.
+Loading Portwatch mods… ||| Portwatch modları yükleniyor…
+Live reports are unavailable. Showing Portwatch’s published catalog. ||| Canlı bildirimler alınamadı. Portwatch’ın yayımladığı katalog gösteriliyor.
+Could not load the Portwatch catalog. ||| Portwatch kataloğu yüklenemedi.
+Checking the latest release… ||| En son sürüm denetleniyor…
+Choose the release file for your runner. ||| Çalıştırıcınıza uygun sürüm dosyasını seçin.
+Downloading and checking files… ||| Dosyalar indiriliyor ve denetleniyor…
+Installing… ||| Yükleniyor…
+Cancelled. ||| İptal edildi.
+The request timed out. Try again. ||| İstek zaman aşımına uğradı. Yeniden deneyin.
+No published release was found. Open the creator’s page. ||| Yayımlanmış sürüm bulunamadı. Geliştiricinin sayfasını açın.
+No supported release file with a SHA-256 was found. Open the creator’s page. ||| SHA-256 değeri olan desteklenen bir dosya bulunamadı. Geliştiricinin sayfasını açın.
+This package needs a custom setup. Open the creator’s page for installation instructions. ||| Bu paket özel kurulum gerektiriyor. Geliştiricinin sayfasındaki kurulum yönergelerine bakın.
+The runner changed or is busy. Check the selection and try again. ||| Çalıştırıcı değişti veya meşgul. Seçiminizi kontrol edip yeniden deneyin.
+This file already exists. No existing files will be replaced. ||| Bu dosya zaten var. Mevcut dosyaların üzerine yazılmaz.
+Install VISE with the required plugins in this runner first. ||| Önce bu çalıştırıcıya VISE ve gerekli eklentileri yükleyin.
+This package needs ViceHook in the runner’s mods folder. ||| Bu paket, çalıştırıcının mod klasöründe ViceHook gerektiriyor.
+This ASI needs a single identifiable loader. Check the creator’s instructions for VISE or ViceHook. ||| Bu ASI için tek bir yükleyici algılanmalı. Geliştiricinin VISE veya ViceHook yönergelerine bakın.
+The download does not match GitHub’s SHA-256. No files were installed. ||| SHA-256 değeri GitHub’dakiyle eşleşmiyor. Hiçbir dosya yüklenmedi.
+GitHub is limiting requests. Try again later or open the creator’s page. ||| GitHub istekleri sınırlıyor. Daha sonra yeniden deneyin veya geliştiricinin sayfasını açın.
+This runner has no dedicated mods folder. Check its settings or use the creator’s instructions. ||| Bu çalıştırıcının özel bir mod klasörü yok. Ayarlarını veya geliştiricinin yönergelerini kontrol edin.
+Wait for the current operation or game to finish. ||| Geçerli işlemin veya oyunun bitmesini bekleyin.
+Adds one shortcut to Steam that opens the launcher. Steam must be closed while it is added. ||| Steam'e, başlatıcıyı açan bir kısayol ekler. Eklenirken Steam kapalı olmalıdır.
+Adds your own station to the radio wheel: local music, YouTube, Plex or Spotify. Install runs the author's installer for each chosen runner (VISE is installed too if it is missing). Delete keeps your music and settings. VISE is removed too when no other mod uses it. ||| Radyo çarkına kendi istasyonunuzu ekler: yerel müzik, YouTube, Plex veya Spotify. Kur, seçilen her runner için yazarın kurucusunu çalıştırır (VISE yoksa o da kurulur). Sil, müziğinizi ve ayarlarınızı korur. Başka hiçbir mod kullanmıyorsa VISE de kaldırılır.
+Allow Co-Op ||| Co-Op'a izin ver
+Before you start the game, press Runtime and download the required files. ||| Oyunu başlatmadan önce Çalışma zamanı'na basın ve gerekli dosyaları indirin.
+Direct3D Agility SDK is missing. Download it in Runtime to enable Play. ||| Direct3D Agility SDK eksik. Oynamayı etkinleştirmek için Çalışma zamanı'nda indirin.
+Download a ready-made build from the repository's GitHub releases. Nothing is built. ||| Depodaki GitHub sürümlerinden hazır bir derleme indirin. Hiçbir şey derlenmez.
+Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe. ||| Çalışma zamanı dosyalarını (DLSS, Streamline, FSR, ...) vodka.exe'nin yanına indirin.
+Download the runtime files MiniXS uses, into its folder. ||| MiniXS'in kullandığı çalışma zamanı dosyalarını klasörüne indirin.
+Downloads the newest release and runs its installer. ||| En yeni sürümü indirir ve kurucusunu çalıştırır.
+Downloads the newest stable MiniXS.exe. ||| En yeni kararlı MiniXS.exe'yi indirir.
+Drop a runner folder to use it ||| Kullanmak için bir runner klasörünü bırakın
+For Darner, enable mods when asked during install. You can also change Load mods under Game Settings → Other settings → Tools. Restart the game, then press F8. ||| Darner için kurulum sırasında sorulduğunda modları etkinleştirin. Ayrıca Oyun Ayarları → Diğer ayarlar → Araçlar altında Modları yükle'yi değiştirebilirsiniz. Oyunu yeniden başlatın, sonra F8'e basın.
+Found automatically: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. The title ID is different on every computer, so the launcher looks it up for you. The folder cannot be changed here. ||| Otomatik bulundu: %LOCALAPPDATA%\larp\data\<TITLE_ID>\saves. Başlık kimliği her bilgisayarda farklıdır, bu yüzden başlatıcı onu sizin için bulur. Klasör burada değiştirilemez.
+Game settings: to change the game's settings, press F10 in the game. ||| Oyun ayarları: oyunun ayarlarını değiştirmek için oyunda F10'a basın.
+Gameplay mod for VIctory, darner and the larp runners. Install asks which runner it is for. ||| VIctory, darner ve larp runner'ları için oynanış modu. Kurulum hangi runner için olduğunu sorar.
+Install Stable ||| Kararlıyı Kur
+Install latest release ||| En yeni sürümü kur
+Keyboard and mouse controls for Vodka, through the release's own installer. Install downloads the newest release and checks it. ||| Vodka için klavye ve fare kontrolleri, sürümün kendi kurucusu aracılığıyla. Kur, en yeni sürümü indirir ve denetler.
+More runners will be added in the future. ||| Gelecekte daha fazla runner eklenecek.
+Music folder ||| Müzik klasörü
+New Mods ||| Yeni Modlar
+Nothing is copied, moved or downloaded. ||| Hiçbir şey kopyalanmaz, taşınmaz veya indirilmez.
+Open the LarpCity error guide ||| LarpCity hata kılavuzunu aç
+Pick any release, pre-releases included. ||| Ön sürümler dahil herhangi bir sürümü seçin.
+Remove truekeys from Vodka ||| Vodka'dan truekeys'i kaldır
+Steam shows this name for the Americas Launcher shortcut. Click Add your runner to steam again after changing it. ||| Steam, Americas Launcher kısayolu için bu adı gösterir. Değiştirdikten sonra "Runner'ınızı Steam'e ekle"ye yeniden tıklayın.
+The commit of the latest GitHub release (recommended). ||| GitHub'ın en son sürümünün commit'i (önerilir).
+The newest release with a Windows zip or exe. ||| Windows zip veya exe içeren en yeni sürüm.
+Unlock notifications, a progress list and the 100% checklist. Installs Achievements.dll into the runners you choose: Vodka, Community CNF-Larp, Larp-AMD and MiniXS. Press F11 in the game to see the list. ||| Kilit açma bildirimleri, ilerleme listesi ve %100 kontrol listesi. Seçtiğiniz runner'lara Achievements.dll kurar: Vodka, Topluluk CNF-Larp, Larp-AMD ve MiniXS. Listeyi görmek için oyunda F11'e basın.
+custom3 ||| custom3
+dlaa ||| dlaa
+dlss ||| dlss
+fsr ||| fsr
+fsr4 ||| fsr4
+gimzzy ||| gimzzy
+https://buymeacoffee.com/americaslauncher ||| https://buymeacoffee.com/americaslauncher
+https://git.gtahub.st/recklessfish/CNF-Larp/ ||| https://git.gtahub.st/recklessfish/CNF-Larp/
+minixs ||| minixs
+new:game ||| new:game
+new:gimzzy ||| new:gimzzy
+new:larp ||| new:larp
+new:launch ||| new:launch
+new:mods ||| new:mods
+new:runtime ||| new:runtime
+new:savebackup ||| new:savebackup
+new:vodka ||| new:vodka
+original ||| Orijinal
+portwatch-vi.xyz ||| portwatch-vi.xyz
+runnerNew ||| runnerNew
+series-s ||| series-s
+series-x ||| series-x
+ultraperformance ||| ultraperformance
+vodka ||| vodka
+zh-Hans ||| zh-Hans
+zh-Hant ||| zh-Hant
+Changes are saved at once. The game reads most of them while it runs. ||| Değişiklikler hemen kaydedilir. Oyun çalışırken çoğunu okur.
+Choose a SumoNoir Achievements version to download: ||| İndirilecek bir SumoNoir Achievements sürümü seçin:
+Choose a Vice Mod + Custom Radio version to download: ||| İndirilecek bir Vice Mod + Custom Radio sürümü seçin:
+Choose the folder that has {0} ||| {0} içeren klasörü seçin
+Choose the parent folder of Vodka's data, cache or mods folder. ||| Vodka'nın veri, önbellek veya mod klasörünün üst klasörünü seçin.
+Close Steam first, then try again. Steam rewrites its shortcut file while it runs, so the change would be lost. ||| Önce Steam'i kapatın, sonra tekrar deneyin. Steam çalışırken kısayol dosyasını yeniden yazar, değişiklik kaybolur.
+Close the game first, then install or remove truekeys. ||| Önce oyunu kapatın, sonra truekeys'i kurun veya kaldırın.
+Close the game first. A save cannot be restored while a game is running. ||| Önce oyunu kapatın. Oyun çalışırken kayıt geri yüklenemez.
+Continue? ||| Devam edilsin mi?
+Contributions ||| Katkılar
+Cool Start ||| Temiz Başlangıç
+Cool Start finished. Your save exports, data, mods and custom folders were kept. ||| Temiz Başlangıç tamamlandı. Kayıt dışa aktarımlarınız, veriler, modlar ve özel klasörleriniz korundu.
+Could not download Kerosene:  ||| Kerosene indirilemedi: 
+Could not download Menyoo DX12:  ||| Menyoo DX12 indirilemedi: 
+Could not download Vice Mod + Custom Radio:  ||| Vice Mod + Custom Radio indirilemedi: 
+Could not get the Vice Mod + Custom Radio installer to remove it:  ||| Kaldırmak için Vice Mod + Custom Radio kurucusu alınamadı: 
+Could not install SumoNoir Achievements:  ||| SumoNoir Achievements kurulamadı: 
+Could not move the MiniXS folder:  ||| MiniXS klasörü taşınamadı: 
+Could not move the Vodka folder:  ||| Vodka klasörü taşınamadı: 
+Could not open the music folder:  ||| Müzik klasörü açılamadı: 
+Could not open truekeys.ini:  ||| truekeys.ini açılamadı: 
+Could not read the SumoNoir Achievements release page:  ||| SumoNoir Achievements sürüm sayfası okunamadı: 
+Could not read the SumoNoir Achievements releases:  ||| SumoNoir Achievements sürümleri okunamadı: 
+Could not read the Vice Mod + Custom Radio release page:  ||| Vice Mod + Custom Radio sürüm sayfası okunamadı: 
+Could not read the Vice Mod + Custom Radio releases:  ||| Vice Mod + Custom Radio sürümleri okunamadı: 
+Could not start the Kerosene script:  ||| Kerosene betiği başlatılamadı: 
+Could not start the Menyoo installer:  ||| Menyoo kurucusu başlatılamadı: 
+Could not start the Vice Mod + Custom Radio installer:  ||| Vice Mod + Custom Radio kurucusu başlatılamadı: 
+Delete Achievements.dll from:  ||| Achievements.dll şuradan silinsin: 
+Download the runtime files that Vodka uses. "Download all" puts every file next to vodka.exe. ||| Vodka'nın kullandığı çalışma zamanı dosyalarını indirin. "Tümünü indir" her dosyayı vodka.exe'nin yanına koyar.
+Enable mods for Darner? Darner will load every DLL in its mods folder the next time it starts. ||| Darner için modlar etkinleştirilsin mi? Darner, bir sonraki başlatılışında mod klasöründeki her DLL'i yükleyecek.
+Install Achievements.dll into: ||| Achievements.dll şuraya kurulsun:
+Install an older SumoNoir Achievements ||| Daha eski bir SumoNoir Achievements kur
+Install an older Vice Mod + Custom Radio ||| Daha eski bir Vice Mod + Custom Radio kur
+Install into the plugins folder of: ||| Şunun plugins klasörüne kurun:
+Installs on this PC ||| Bu PC'ye kurulur
+Kerosene is not installed for any runner. ||| Kerosene hiçbir runner için kurulu değil.
+Larp build (not recognised) ||| Larp derlemesi (tanınmadı)
+LarpCity ·  ||| LarpCity · 
+Move Vodka folder ||| Vodka klasörünü taşı
+No SumoNoir Achievements release with an Achievements.dll was found. ||| Achievements.dll içeren bir SumoNoir Achievements sürümü bulunamadı.
+No Vice Mod + Custom Radio release with  ||| Şunu içeren bir Vice Mod + Custom Radio sürümü bulunamadı: 
+No default builds or caches to remove. Custom folders are kept. ||| Silinecek varsayılan derleme veya önbellek yok. Özel klasörler korunur.
+No larp or Vodka runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Oyun exe'si olan bir larp veya Vodka runner'ı bulunamadı. Önce runner'ın klasörünü ayarlayın (Oyna düğmesinin altında).
+No releases with a Windows zip or exe were found. ||| Windows zip veya exe içeren sürüm bulunamadı.
+No runner has a saves folder yet. Start a runner once so its saves folder (data\TITLE_ID\saves) is created. ||| Henüz hiçbir runner'ın kayıt klasörü yok. Kayıt klasörü (data\TITLE_ID\saves) oluşsun diye bir runner'ı bir kez başlatın.
+No runner was found in that folder. Drop the folder that holds the runner's .exe. ||| Bu klasörde runner bulunamadı. Runner'ın .exe dosyasını içeren klasörü bırakın.
+No runner with its game exe was found. Install the runner first, then try again. ||| Oyun exe'si olan runner bulunamadı. Önce runner'ı kurun, sonra tekrar deneyin.
+No runner with its game exe was found. Set the runner's folder first (under its Play button). ||| Oyun exe'si olan runner bulunamadı. Önce runner'ın klasörünü ayarlayın (Oyna düğmesinin altında).
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID\saves, or the runner folder that holds data. ||| Bu klasörde kayıt bulunamadı. Bir kayıt klasörü, TITLE_ID\saves klasörünü içeren data klasörü veya data klasörünü içeren runner klasörü seçin.
+Nothing found. Drag the runner's folder onto the launcher instead. ||| Bir şey bulunamadı. Bunun yerine runner'ın klasörünü başlatıcının üzerine sürükleyin.
+Pick a place outside the Vodka folder. ||| Vodka klasörünün dışında bir yer seçin.
+Portable mode needs a writable folder. Move the launcher to a folder you can write to. ||| Taşınabilir mod, yazılabilir bir klasör gerektirir. Başlatıcıyı yazabileceğiniz bir klasöre taşıyın.
+Remove truekeys from the game folder? Its truekeys.ini (your key bindings) is deleted too. Copy that file first if you want to keep it. ||| Oyun klasöründeki truekeys kaldırılsın mı? truekeys.ini dosyanız (tuş atamalarınız) da silinir. Bu dosyayı tutmak istiyorsanız önce kopyalayın.
+Restore this save into  ||| Bu kaydı şuraya geri yükle 
+Search finished. ||| Arama tamamlandı.
+Set the game first (its folder and game.exe). truekeys goes into the game's folder. ||| Önce oyunu ayarlayın (klasörü ve game.exe). truekeys oyunun klasörüne gider.
+Several runners use this folder. Check the folder shown under each runner's Play button before deleting it. ||| Birkaç runner bu klasörü kullanıyor. Silmeden önce her runner'ın Oyna düğmesinin altında gösterilen klasöre bakın.
+Something went wrong. The launcher stays open; restart it if it does not behave as expected. The details are also in crash.log. ||| Bir sorun oluştu. Başlatıcı açık kalır; beklendiği gibi çalışmazsa yeniden başlatın. Ayrıntılar crash.log dosyasında da bulunur.
+That folder is gone. ||| Bu klasör yok.
+The Vodka folder was moved to:  ||| Vodka klasörü şuraya taşındı: 
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| Oradaki mevcut kayıt önce yedeklenir, sonra değiştirilir. Değiştirilen klasör de bir sonraki geri yükleme veya kurulumdan önce saves.replaced olarak tutulur.
+The game has not created its settings file yet. Start the game once (Launch Game), then open Game Settings again. ||| Oyun henüz ayar dosyasını oluşturmadı. Oyunu bir kez başlatın (Oyunu Başlat), sonra Oyun Ayarları'nı yeniden açın.
+The game is in more than one folder. Choose the one to play; you can change it in Settings. ||| Oyun birden fazla klasörde. Oynanacak olanı seçin; Ayarlar'dan değiştirebilirsiniz.
+The game was not found. Choose the Game Folder and Game Executable yourself. ||| Oyun bulunamadı. Oyun Klasörünü ve Oyun Çalıştırılabilirini kendiniz seçin.
+The launcher does not know this build. Choose the page that should run it. Install or Update on that page would replace its files, and the launcher asks before it does. ||| Başlatıcı bu derlemeyi tanımıyor. Bunu çalıştıracak sayfayı seçin. O sayfadaki Kur veya Güncelle dosyalarını değiştirir; başlatıcı işlemden önce sorar.
+The minixs folder in that location is not empty. Pick another folder. ||| Bu konumdaki minixs klasörü boş değil. Başka bir klasör seçin.
+The save folder is gone. Start Vodka once, then press Refresh. ||| Kayıt klasörü yok. Vodka'yı bir kez başlatın, sonra Yenile'ye basın.
+The save folder is gone. Start a Victory based runner once, then press Refresh. ||| Kayıt klasörü yok. Victory tabanlı bir runner'ı bir kez başlatın, sonra Yenile'ye basın.
+The save folder is gone. Start the runner once, then press Refresh. ||| Kayıt klasörü yok. Runner'ı bir kez başlatın, sonra Yenile'ye basın.
+The setup was not completed: configure did not finish. Check the log, then choose this CNF version in Quick Play again to run configure again. ||| Kurulum tamamlanmadı: yapılandırma bitmedi. Günlüğü kontrol edin, sonra bu CNF sürümünü Hızlı Oyun'da tekrar seçerek yapılandırmayı yeniden çalıştırın.
+This backup is locked. ||| Bu yedek kilitli.
+This replaces the runner files in a folder you chose yourself: ||| Bu, kendi seçtiğiniz bir klasördeki runner dosyalarının yerine geçer:
+This runs the program below with nvprofile. It changes the NVIDIA driver profile for vodka.exe and any other applications sharing it. The setting stays after uninstalling Vodka. ||| Bu, aşağıdaki programı nvprofile ile çalıştırır. vodka.exe ve bu profili paylaşan diğer uygulamalar için NVIDIA sürücü profilini değiştirir. Ayar, Vodka kaldırıldıktan sonra da kalır.
+This truekeys release has no SHA-256 list, so its download cannot be checked. Install it anyway? ||| Bu truekeys sürümünün SHA-256 listesi yok, indirmesi doğrulanamaz. Yine de kurulsun mu?
+This victory.exe does not say which runner it is. Choose the runner that should use it. ||| Bu victory.exe hangi runner olduğunu belirtmiyor. Bunu kullanacak runner'ı seçin.
+To add a CNF folder you downloaded yourself, click Choose folder under the Play button, or drop the folder onto the launcher. ||| Kendi indirdiğiniz bir CNF klasörü eklemek için Oyna düğmesinin altındaki Klasör seç'e tıklayın veya klasörü başlatıcının üzerine sürükleyin.
+Use this folder for {0}? ||| Bu klasör {0} için kullanılsın mı?
+VISE was not removed, because its installer could not be downloaded:  ||| VISE, kurucusu indirilemediği için kaldırılmadı: 
+VIctory build (not recognised) ||| VIctory derlemesi (tanınmadı)
+Vodka now uses  ||| Vodka artık şunu kullanıyor: 
+Wait for the current operation or game to finish before changing a Custom Runner. ||| Özel Runner'ı değiştirmeden önce geçerli işlemin veya oyunun bitmesini bekleyin.
+Wait for the current operation or game to finish before changing the folder. ||| Klasörü değiştirmeden önce geçerli işlemin veya oyunun bitmesini bekleyin.
+Wait for the current operation or game to finish before deleting files. ||| Dosyaları silmeden önce geçerli işlemin veya oyunun bitmesini bekleyin.
+Wait for the current operation or game to finish before resetting storage. ||| Depolamayı sıfırlamadan önce geçerli işlemin veya oyunun bitmesini bekleyin.
+Which CNF version should Quick Play use? ||| Hızlı Oyun hangi CNF sürümünü kullanmalı?
+Which copy of the game? ||| Oyunun hangi kopyası?
+Which runner is Kerosene for? ||| Kerosene hangi runner için?
+Which runner is Menyoo for? ||| Menyoo hangi runner için?
+Which runner is this? ||| Bu hangi runner?
+You can change it in Settings. ||| Bunu Ayarlar'dan değiştirebilirsiniz.
+You have ||| Elinizde
+Your game was found and selected: ||| Oyununuz bulundu ve seçildi:
+is ready to install ||| kurulmaya hazır
+truekeys is not installed in the game folder yet. ||| truekeys oyun klasöründe henüz kurulu değil.
+{0} is not in that folder. Pick the folder that holds its .exe. ||| {0} bu klasörde değil. Exe'sini içeren klasörü seçin.
 """;
 }

@@ -84,6 +84,9 @@ Click to cycle between Xbox Series X, Xbox Series S, and OFF for this runner. ||
 This runner has no console selection. ||| У этого раннера нет выбора консоли.
 Click to cycle the upscaler this runner offers: the game's own, AMD FSR, or Off. MetalFX is not offered by any Mac runner yet. ||| Нажмите, чтобы переключать апскейлер раннера: встроенный в игру, AMD FSR или выключен. MetalFX пока не предлагает ни один раннер для Mac.
 This runner has no upscaler choice. ||| У этого раннера нет выбора апскейлера.
+Memory: auto ({0}) ||| Память: авто ({0})
+Memory: {0} ||| Память: {0}
+Click to cycle the memory profile of this runner's recommended settings: auto (by this Mac's memory) or a Mac size. Smaller profiles cap textures and the window and keep the game's memory tighter. Picking a size also sets the Xbox profile its project pairs with it. ||| Нажмите, чтобы переключать профиль памяти рекомендуемых настроек этого раннера: авто (по памяти этого Mac) или размер Mac. Меньшие профили ограничивают текстуры и окно и держат память игры плотнее. Выбор размера также ставит профиль Xbox, с которым его сочетает проект раннера.
 Yellow: New source upstream (Update Source), or downloaded but not built yet (Build). ||| Жёлтый: в репозитории есть новые исходники («Обновить исходники») или они скачаны, но ещё не собраны («Собрать»).
 Yellow: Runner is installed, but an update is available. ||| Жёлтый: раннер установлен, но доступно обновление.
 Black: Runner is not built yet. ||| Чёрный: раннер ещё не собран.

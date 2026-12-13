@@ -68,7 +68,11 @@ public class SettingsTests
         var victory = w.VisibleRunners.First(p => p.Id == "baremetalvi");
         box.SelectedItem = victory;
         w.ShowPage("SettingsView");
-        Assert.Equal($"{victory.Name} — Apple Silicon", w.FindControl<TextBlock>("RecommendedTitleText")!.Text);
+        var key = MacMemory.PresetKey(MacMemory.PhysicalBytes);
+        Assert.Equal(victory.Recommended.ContainsKey(key)   // BareMetalVI has settings of its own for 16 GB Macs only
+                ? $"{victory.Name} — Apple Silicon, {MacMemory.ProfileLabel(key)}"
+                : $"{victory.Name} — Apple Silicon",
+            w.FindControl<TextBlock>("RecommendedTitleText")!.Text);
         Assert.StartsWith(MacMemory.PresetFor(victory)!.Summary, w.FindControl<TextBox>("RecommendedBodyText")!.Text);
         Assert.Contains("BAREMETAL_", w.FindControl<TextBox>("RecommendedBodyText")!.Text);
 
