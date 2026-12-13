@@ -129,16 +129,32 @@ public partial class MainWindow
             var cut = text.IndexOf('\n', text.Length - MaxLogChars / 2);
             text = cut >= 0 ? text[(cut + 1)..] : text[^(MaxLogChars / 2)..];
         }
+        // The log follows new lines only while it is scrolled to the end; reading further up, it stays put.
+        var follow = AtEnd(LogBox);
+        _runnerLogFollows = AtEnd(RunnerPageLog);
+        var keep = LogScroller(LogBox)?.Offset;
         LogBox.Text = text;
-        LogBox.CaretIndex = text.Length;   // keeps the newest line in view
+        if (follow) LogBox.CaretIndex = text.Length;
+        else if (keep is { } offset && LogScroller(LogBox) is { } sv) sv.Offset = offset;
     }
+
+    private bool _runnerLogFollows = true;
+
+    private static ScrollViewer? LogScroller(TextBox box) =>
+        Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(box).OfType<ScrollViewer>().FirstOrDefault();
+
+    /// <summary>True when the box shows its last line (or cannot scroll yet).</summary>
+    private static bool AtEnd(TextBox box) =>
+        LogScroller(box) is not { } sv || sv.Extent.Height <= sv.Viewport.Height + 1 || sv.Offset.Y >= sv.Extent.Height - sv.Viewport.Height - 24;
 
     // ---- State -----------------------------------------------------------------------------------------------
 
     private void SetStatus(string text, IBrush color)
     {
+        // The colour goes to the pill's dot; the words stay calm on the banner art.
         StatusText.Text = text;
-        StatusText.Foreground = color;
+        StatusDot.Fill = color;
+        StatusPill.IsVisible = !string.IsNullOrEmpty(text);
     }
 
     private void UpdateMissingPathsBanner()

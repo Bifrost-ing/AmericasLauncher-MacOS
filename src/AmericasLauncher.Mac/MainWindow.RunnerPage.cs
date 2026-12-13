@@ -31,7 +31,7 @@ public partial class MainWindow
             };
         RunnerPageLog.PropertyChanged += (_, e) =>
         {
-            if (e.Property == TextBox.TextProperty) RunnerPageLog.CaretIndex = RunnerPageLog.Text?.Length ?? 0;
+            if (e.Property == TextBox.TextProperty && _runnerLogFollows) RunnerPageLog.CaretIndex = RunnerPageLog.Text?.Length ?? 0;
         };
         RebuildRunnerNav();
     }
@@ -47,15 +47,17 @@ public partial class MainWindow
         RunnerNavPanel.Children.Clear();
         foreach (var p in installed)
         {
-            var line = new RadioButton { GroupName = "Nav", Tag = p.Id, Height = 30, FontSize = 13, Margin = new Avalonia.Thickness(8, 0, 0, 0) };
-            line.Classes.Add("nav-radio");
-            var content = new StackPanel { Orientation = Orientation.Horizontal };
-            var branch = new TextBlock { Text = "└──", FontFamily = new Avalonia.Media.FontFamily("Menlo"), FontSize = 11,
-                Foreground = Avalonia.Media.Brush.Parse("#64748B"), Margin = new Avalonia.Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center };
-            branch.Classes.Add("nav-icon");
-            content.Children.Add(branch);
-            content.Children.Add(new TextBlock { Text = p.Name, VerticalAlignment = VerticalAlignment.Center, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis });
+            var line = new RadioButton { GroupName = "Nav", Tag = p.Id };
+            line.Classes.AddRange(["nav-radio", "nav-sub"]);
+            ToolTip.SetTip(line, p.Name);
+            var content = new Grid();
+            var label = new TextBlock { Text = p.Name, VerticalAlignment = VerticalAlignment.Center, TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis };
+            label.Classes.Add("nav-label");
+            content.Children.Add(label);
+            content.Children.Add(new TextBlock { Text = Monogram(p.Name), FontSize = 11, FontWeight = Avalonia.Media.FontWeight.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center });
             line.Content = content;
+            StyleRunnerNavLine(line);
             line.IsCheckedChanged += Nav_Checked;
             RunnerNavPanel.Children.Add(line);
             if (p.Id == open) line.IsChecked = true;

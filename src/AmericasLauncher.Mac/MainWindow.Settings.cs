@@ -49,7 +49,6 @@ public partial class MainWindow
     {
         PickFolderPath = ShowFolderPickerAsync;
         PickFilePath = ShowFilePickerAsync;
-        SettingsView.SizeChanged += (_, e) => ApplySettingsLayout(e.NewSize.Width);
 
         RunnersDirectoryList.ItemsSource = _launchProfiles;
         foreach (var id in CustomIds)
@@ -234,7 +233,7 @@ public partial class MainWindow
             content.Children.Add(new TextBlock
             {
                 Text = MacLocalizer.T(section.Key), FontSize = 13, FontWeight = FontWeight.SemiBold,
-                Foreground = Brush.Parse("#F8FAFC"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8)
+                Foreground = Brush.Parse("#FFFFFF"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8)
             });
             var tiles = new WrapPanel();
             foreach (var entry in section) tiles.Children.Add(GameSettingTile(entry, values, path));
@@ -252,7 +251,7 @@ public partial class MainWindow
         tile.Children.Add(new TextBlock
         {
             Text = MacLocalizer.T(entry.Label).ToUpperInvariant(), FontSize = 11, FontWeight = FontWeight.SemiBold,
-            Foreground = Brush.Parse("#94A3B8"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4)
+            Foreground = Brush.Parse("#A3A3AD"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4)
         });
         var items = new List<string> { "default" };
         items.AddRange(entry.Choices);
@@ -282,7 +281,7 @@ public partial class MainWindow
         tile.Children.Add(new TextBlock
         {
             Text = MacLocalizer.T(entry.Now ? "Takes effect at once" : "Takes effect at the next start"), FontSize = 11,
-            Foreground = Brush.Parse(entry.Now ? "#4ADE80" : "#FACC15"), Margin = new Thickness(0, 3, 0, 0)
+            Foreground = Brush.Parse(entry.Now ? "#4ADE80" : "#F0C850"), Margin = new Thickness(0, 3, 0, 0)
         });
         return tile;
     }
@@ -326,27 +325,18 @@ public partial class MainWindow
         status.Text = string.IsNullOrWhiteSpace(url)
             ? "Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set."
             : $"Saved: {url}";
-        status.Foreground = string.IsNullOrWhiteSpace(url) ? Brushes.Orange : Brushes.LimeGreen;
+        status.Foreground = string.IsNullOrWhiteSpace(url) ? Brush.Parse("#F0C850") : Brush.Parse("#4ADE80");
 
         UpdateRunnerLegendAndButtons(Selected);
     }
 
     // ---- Runner builds ----------------------------------------------------------------------------------------
 
-    /// <summary>Below this width of the Settings page its right column goes under the rest.</summary>
-    internal const double SettingsTwoColumnMinWidth = 900;
-
-    /// <summary>Two columns when the page is wide enough, else one: the right column under the left, full width.</summary>
-    internal void ApplySettingsLayout(double width)
+    /// <summary>A jump link at the top of Settings: scrolls its group into view (v3.0.0, one grouped column).</summary>
+    private void SettingsJump_Click(object? sender, RoutedEventArgs e)
     {
-        var wide = width >= SettingsTwoColumnMinWidth;
-        Grid.SetRow(SettingsRightColumn, wide ? 0 : 1);
-        Grid.SetColumn(SettingsRightColumn, wide ? 2 : 0);
-        SettingsRightColumn.Width = wide ? 300 : double.NaN;
-        SettingsRightColumn.MaxWidth = wide ? double.PositiveInfinity : 820;
-        SettingsRightColumn.HorizontalAlignment = wide ? Avalonia.Layout.HorizontalAlignment.Left : Avalonia.Layout.HorizontalAlignment.Stretch;
-        SettingsRightColumn.Margin = wide ? new Avalonia.Thickness(0, 72, 12, 16) : new Avalonia.Thickness(0, 0, 0, 16);
-        SettingsDivider.IsVisible = wide;
+        if ((sender as Button)?.Tag is not string name || this.FindControl<Control>(name) is not { } group) return;
+        SettingsView.Offset = new Avalonia.Vector(0, Math.Max(0, group.TranslatePoint(new Avalonia.Point(0, 0), SettingsColumn)?.Y ?? 0));
     }
 
     /// <summary>Off: Launch starts the game without the "Before you launch" dialog.</summary>
@@ -422,7 +412,7 @@ public partial class MainWindow
             LaunchOptionsArgsBox.Text = "";
             _loadingLaunchOptions = false;
             UpdateEnvRowsEmptyText();
-            SetLaunchOptionsStatus("No runners are installed yet. Install one on the Launch page first.", Brushes.LightSlateGray);
+            SetLaunchOptionsStatus("No runners are installed yet. Install one on the Launch page first.", Brush.Parse("#A3A3AD"));
             return;
         }
 
@@ -444,9 +434,9 @@ public partial class MainWindow
 
         UpdateEnvRowsEmptyText();
         if (_launchStore.LoadProblem is { } problem)
-            SetLaunchOptionsStatus(problem, Brushes.Orange);
+            SetLaunchOptionsStatus(problem, Brush.Parse("#F0C850"));
         else
-            SetLaunchOptionsStatus(DescribeLaunchOptions(options), Brushes.LightSlateGray);
+            SetLaunchOptionsStatus(DescribeLaunchOptions(options), Brush.Parse("#A3A3AD"));
     }
 
     private void LaunchOptionsRunner_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -518,7 +508,7 @@ public partial class MainWindow
         var env = LaunchOptionsService.ParseEnv(text, out var errors);
         if (env.Count == 0)
         {
-            SetLaunchOptionsStatus("Nothing to paste: copy lines like NAME=value first.", Brushes.IndianRed);
+            SetLaunchOptionsStatus("Nothing to paste: copy lines like NAME=value first.", Brush.Parse("#F87171"));
             return;
         }
 
@@ -539,7 +529,7 @@ public partial class MainWindow
         UpdateEnvRowsEmptyText();
         FlushLaunchOptionsSave(force: true);
         if (errors.Count > 0)
-            SetLaunchOptionsStatus(LaunchOptionsStatusText.Text + $" Skipped {errors.Count} line(s). {errors[0]}", Brushes.Orange);
+            SetLaunchOptionsStatus(LaunchOptionsStatusText.Text + $" Skipped {errors.Count} line(s). {errors[0]}", Brush.Parse("#F0C850"));
     }
 
     /// <summary>Copies the variables as NAME=value lines (what Paste list reads), plus the extra arguments as a comment.</summary>
@@ -549,7 +539,7 @@ public partial class MainWindow
         var args = (LaunchOptionsArgsBox.Text ?? "").Trim();
         if (rows.Count == 0 && args == "")
         {
-            SetLaunchOptionsStatus("Nothing to copy yet.", Brushes.LightSlateGray);
+            SetLaunchOptionsStatus("Nothing to copy yet.", Brush.Parse("#A3A3AD"));
             return;
         }
 
@@ -561,11 +551,11 @@ public partial class MainWindow
         try
         {
             if (Clipboard is { } clipboard) await clipboard.SetTextAsync(sb.ToString());
-            SetLaunchOptionsStatus($"Copied {rows.Count} variable(s) to the clipboard.", Brushes.LimeGreen);
+            SetLaunchOptionsStatus($"Copied {rows.Count} variable(s) to the clipboard.", Brush.Parse("#4ADE80"));
         }
         catch (Exception ex)
         {
-            SetLaunchOptionsStatus("Could not copy: " + ex.Message, Brushes.IndianRed);
+            SetLaunchOptionsStatus("Could not copy: " + ex.Message, Brush.Parse("#F87171"));
         }
     }
 
@@ -622,17 +612,17 @@ public partial class MainWindow
         _launchStore.Set(profile.Id, options);
         if (_launchStore.Save() is { } saveError)
         {
-            SetLaunchOptionsStatus("Not saved: " + saveError, Brushes.IndianRed);
+            SetLaunchOptionsStatus("Not saved: " + saveError, Brush.Parse("#F87171"));
             return;
         }
 
         var saved = "Saved. " + DescribeLaunchOptions(options);
         if (_launchStore.TakeNotice() is { } notice)
-            SetLaunchOptionsStatus($"{saved} {notice}", Brushes.Orange);
+            SetLaunchOptionsStatus($"{saved} {notice}", Brush.Parse("#F0C850"));
         else if (problems > 0)
-            SetLaunchOptionsStatus($"{saved} {problems} row(s) skipped. {firstProblem}", Brushes.Orange);
+            SetLaunchOptionsStatus($"{saved} {problems} row(s) skipped. {firstProblem}", Brush.Parse("#F0C850"));
         else
-            SetLaunchOptionsStatus(saved, Brushes.LimeGreen);
+            SetLaunchOptionsStatus(saved, Brush.Parse("#4ADE80"));
     }
 
     private static string DescribeLaunchOptions(RunnerLaunchOptions? options)

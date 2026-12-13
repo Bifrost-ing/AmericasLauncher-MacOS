@@ -16,18 +16,18 @@ public class StyleTests
     }
 
     [AvaloniaFact]
-    public void PatriotBlueButton_HasPatriotBlueBackground()
+    public void PatriotBlueButton_IsATonalGreyButton()   // v3.0.0 theme, as the Windows launcher 3.0.0
     {
         var b = Styled(new Button { Content = "Install", Classes = { "patriot-blue-button" } });
-        Assert.Equal(Color.Parse("#1E40AF"), ((ISolidColorBrush)b.Background!).Color);
-        Assert.Equal(Color.Parse("#3B82F6"), ((ISolidColorBrush)b.BorderBrush!).Color);
+        Assert.Equal(Color.Parse("#2A2A30"), ((ISolidColorBrush)b.Background!).Color);
+        Assert.Equal(Colors.White, ((ISolidColorBrush)b.Foreground!).Color);
     }
 
     [AvaloniaFact]
-    public void PatriotRedButton_OverridesBlueBase()
+    public void PatriotRedButton_IsThePrimaryAccentButton()
     {
         var b = Styled(new Button { Content = "Launch", Classes = { "patriot-blue-button", "patriot-red-button" } });
-        Assert.Equal(Color.Parse("#B91C1C"), ((ISolidColorBrush)b.Background!).Color);
+        Assert.Equal(Color.Parse("#26BBFF"), ((ISolidColorBrush)b.Background!).Color);
     }
 
     [AvaloniaFact]
@@ -42,10 +42,10 @@ public class StyleTests
     }
 
     [AvaloniaFact]
-    public void FieldLabel_IsSmallBoldSlate()
+    public void FieldLabel_IsSmallSemiBoldMuted()
     {
         var l = Styled(new TextBlock { Text = "GAME FOLDER", Classes = { "field-label" } });
         Assert.Equal(11, l.FontSize);
-        Assert.Equal(FontWeight.Bold, l.FontWeight);
+        Assert.Equal(FontWeight.SemiBold, l.FontWeight);
     }
 }

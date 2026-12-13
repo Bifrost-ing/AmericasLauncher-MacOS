@@ -23,10 +23,9 @@ public class ScreenshotTests
         TestAppBuilder.ResetConfig();
         var w = new MainWindow();
         w.Show();
-        foreach (var page in new[] { "LaunchView", "HomeView", "PortStatusView", "RunnersView", "SettingsView" })
+        foreach (var page in new[] { "LaunchView", "HomeView", "ReleaseNotesView", "SaveView", "FoldersView", "PortStatusView", "RunnersView", "SettingsView" })
         {
             w.ShowPage(page);
-            if (page == "HomeView") w.FindControl<Expander>("ReleaseNotesExpander")!.IsExpanded = true;
             if (page == "PortStatusView")   // wait for its data (built-in in tests) before taking the picture
             {
                 var end = DateTime.UtcNow.AddSeconds(15);
@@ -42,28 +41,44 @@ public class ScreenshotTests
             w.CaptureRenderedFrame()!.Save(png);
 #pragma warning restore CS0618
         }
+        // The sidebar folded into its icon rail
+        w.ShowPage("LaunchView");
+        w.ApplySidebarCollapsed(true);
+        for (var i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
+        using (var rail = File.Create(Path.Combine(dir, "SidebarRail.png")))
+        {
+#pragma warning disable CS0618
+            w.CaptureRenderedFrame()!.Save(rail);
+#pragma warning restore CS0618
+        }
+        w.ApplySidebarCollapsed(false);
+
+        // WinMac's runner page: the runner counts as installed once its built file is there.
+        var catalog = AmericasLauncher.Mac.MacRunnerCatalog.Load();
+        var winmac = catalog.Profiles.First(p => p.Id == "winmac");
+        var built = Path.Combine(AmericasLauncher.Services.RunnerService.SourceDir(winmac), catalog.Extras(winmac).BuiltFile);
+        Directory.CreateDirectory(Path.GetDirectoryName(built)!);
+        File.WriteAllText(built, "");
         // The Game Settings card of WinMac, with the settings.ini a Mac run wrote (SCREENSHOT_SETTINGS_INI), each tab.
         var ini = Environment.GetEnvironmentVariable("SCREENSHOT_SETTINGS_INI");
-        if (!string.IsNullOrEmpty(ini) && File.Exists(ini))
+        var hasIni = !string.IsNullOrEmpty(ini) && File.Exists(ini);
+        if (hasIni)
         {
-            var catalog = AmericasLauncher.Mac.MacRunnerCatalog.Load();
-            var winmac = catalog.Profiles.First(p => p.Id == "winmac");
             var target = AmericasLauncher.Mac.MacGameSettings.FilePath(winmac, catalog.Extras(winmac))!;
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            File.Copy(ini, target, overwrite: true);
-            // WinMac's runner page: the runner counts as installed once its built file is there.
-            var built = Path.Combine(AmericasLauncher.Services.RunnerService.SourceDir(winmac), catalog.Extras(winmac).BuiltFile);
-            Directory.CreateDirectory(Path.GetDirectoryName(built)!);
-            File.WriteAllText(built, "");
-            w.RebuildRunnerNav();
-            w.ShowPage("RunnerView:winmac");
-            for (var i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
-            using (var page = File.Create(Path.Combine(dir, "RunnerView.png")))
-            {
+            File.Copy(ini!, target, overwrite: true);
+        }
+        w.RebuildRunnerNav();
+        w.ShowPage("RunnerView:winmac");
+        for (var i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
+        using (var runnerPage = File.Create(Path.Combine(dir, "RunnerView.png")))
+        {
 #pragma warning disable CS0618
-                w.CaptureRenderedFrame()!.Save(page);
+            w.CaptureRenderedFrame()!.Save(runnerPage);
 #pragma warning restore CS0618
-            }
+        }
+        if (hasIni)
+        {
             w.FindControl<Expander>("GameSettingsExpander")!.IsExpanded = true;
             var panel = w.FindControl<StackPanel>("GameSettingsPanel")!;
             var tabs = panel.GetLogicalDescendants().OfType<RadioButton>().Where(r => r.Classes.Contains("segment")).ToList();

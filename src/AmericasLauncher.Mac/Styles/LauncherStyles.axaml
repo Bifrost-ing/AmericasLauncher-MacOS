@@ -1,127 +1,319 @@
 <!--
     SPDX-License-Identifier: GPL-2.0-only
 
-    Port of MainWindow.xaml <Window.Resources> (WPF) to Avalonia style classes.
-    WPF x:Key                     Avalonia class (use as Classes="...")
-    NavRadioStyle                 RadioButton.nav-radio
-    PatriotBlueButton             Button.patriot-blue-button
-    PatriotRedButton              Button.patriot-blue-button + .patriot-red-button   (WPF BasedOn → both classes)
-    SecondaryButton               Button.patriot-blue-button + .secondary-button     (WPF BasedOn → both classes)
-    SwitchToggleStyle             ToggleButton.switch-toggle
-    ModernTextBox                 TextBox.modern-text-box
-    CardIconButton                Button.card-icon-button      (hide it with IsVisible when not installed)
-    EnvRowBox                     TextBox.modern-text-box + .env-row-box; add class "error" for the red border
-    FieldLabel                    TextBlock.field-label
-    ModernComboBox                ComboBox.modern-combo-box
-    RunnerListStyle               ListBox.runner-list
-    RunnerCardStyle               ListBox.runner-list > ListBoxItem   (applied to the runner list's items)
-    CaptionButtonStyle / CloseCaptionButtonStyle: not ported, macOS draws its own window buttons.
+    The launcher's shared theme (v3.0.0, as the Windows launcher 3.0.0's Themes/ModernTheme.xaml): the colour, type and
+    icon tokens plus the styles every page uses. A new page that sticks to these classes and resources gets the same look.
 
-    WPF triggers map to pseudo-classes: IsMouseOver → :pointerover, IsPressed → :pressed,
-    IsChecked → :checked, IsSelected → :selected, IsEnabled=False → :disabled.
-    Order matters: a later matching style wins, so :disabled comes last.
+    Tokens (from the Windows theme)
+      Surfaces: Window #101014 (flat, no wallpaper) - Sidebar #121216 - Card #1C1C21 - Raised #2A2A30 - Inset #16161A -
+        Input #141418 - Log #0C0C0F. Borderless: depth comes from surface steps, not outlines.
+      Text: Primary #FFFFFF - Secondary #C7C7CF - Muted #A3A3AD - Tertiary #9C9CA6
+      Accents: blue #26BBFF for the one primary action, focus rings, the nav indicator and progress (dark text on it);
+        control blue #0F7BD8 for switches and selection. Gold #F0C850 only for updates.
+      Status: success #4ADE80 - warning #F0C850 - danger #F87171 - info #71D6FF - idle #9C9CA6
+      Radius: 8 controls - 10 nav items - 16 cards. Spacing on a 4 pt grid. Type: 11 - 12 - 13 - 14 - 16 - 20 - 24 - 32.
+
+    Class map (WPF style key -> Avalonia class)
+      NavRadioStyle -> RadioButton.nav-radio, NavSubRadioStyle -> RadioButton.nav-sub, SidebarIconButton -> Button.sidebar-icon
+      PatriotRedButton (the primary) -> Button.patriot-blue-button.patriot-red-button
+      PatriotBlueButton / SecondaryButton (tonal grey) -> Button.patriot-blue-button (+ .secondary-button)
+      DangerButton -> Button.patriot-blue-button.danger-button, BannerButton -> Button.banner-button
+      SwitchToggleStyle -> ToggleButton.switch-toggle, ModernTextBox -> TextBox.modern-text-box,
+      ModernComboBox -> ComboBox.modern-combo-box, RunnerListStyle/RunnerCardStyle -> ListBox.runner-list
+      SettingsJumpPill -> Button.jump-pill, CountPill -> Border.count-pill, FolderDot -> Ellipse.status-dot
 -->
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Sidebar navigation -->
-    <!-- v2.1 (as the Windows launcher 2.6): compact items, the active marker at the right edge. -->
+    <Styles.Resources>
+        <!-- Surfaces -->
+        <SolidColorBrush x:Key="Surface.Window" Color="#101014"/>
+        <SolidColorBrush x:Key="Surface.Sidebar" Color="#121216"/>
+        <SolidColorBrush x:Key="Surface.Card" Color="#1C1C21"/>
+        <SolidColorBrush x:Key="Surface.CardAlt" Color="#202026"/>
+        <SolidColorBrush x:Key="Surface.Elevated" Color="#2A2A30"/>
+        <SolidColorBrush x:Key="Surface.Inset" Color="#16161A"/>
+        <SolidColorBrush x:Key="Surface.Input" Color="#141418"/>
+        <SolidColorBrush x:Key="Surface.Log" Color="#0C0C0F"/>
+        <SolidColorBrush x:Key="Surface.Hover" Color="#2E2E35"/>
+        <SolidColorBrush x:Key="Surface.Selected" Color="#34343C"/>
+        <SolidColorBrush x:Key="Surface.Glass" Color="#99101014"/>
+        <SolidColorBrush x:Key="Surface.BannerButton" Color="#D9303037"/>
+        <SolidColorBrush x:Key="Surface.Dialog" Color="#18181D"/>
+        <!-- Banner washes: the Home strip rises from the bottom; the runner banner darkens its text side -->
+        <LinearGradientBrush x:Key="Surface.HeroScrimBottom" StartPoint="0%,100%" EndPoint="0%,0%">
+            <GradientStop Color="#F2101014" Offset="0"/>
+            <GradientStop Color="#B3101014" Offset="0.3"/>
+            <GradientStop Color="#00101014" Offset="0.62"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Surface.BannerContent" StartPoint="0%,0%" EndPoint="100%,0%">
+            <GradientStop Color="#F2101014" Offset="0.000"/>
+            <GradientStop Color="#E8101014" Offset="0.113"/>
+            <GradientStop Color="#CC101014" Offset="0.225"/>
+            <GradientStop Color="#A5101014" Offset="0.338"/>
+            <GradientStop Color="#79101014" Offset="0.450"/>
+            <GradientStop Color="#4D101014" Offset="0.562"/>
+            <GradientStop Color="#26101014" Offset="0.675"/>
+            <GradientStop Color="#0A101014" Offset="0.787"/>
+            <GradientStop Color="#00101014" Offset="0.900"/>
+        </LinearGradientBrush>
+
+        <!-- Borders -->
+        <SolidColorBrush x:Key="Border.Subtle" Color="#2A2A30"/>
+        <SolidColorBrush x:Key="Border.Strong" Color="#34343B"/>
+        <SolidColorBrush x:Key="Border.Input" Color="#34343B"/>
+        <SolidColorBrush x:Key="Border.InputHover" Color="#46464F"/>
+        <SolidColorBrush x:Key="Border.Divider" Color="#222227"/>
+        <SolidColorBrush x:Key="Border.Card" Color="#26262C"/>
+
+        <!-- Text -->
+        <SolidColorBrush x:Key="Text.Heading" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Text.Body" Color="#E6E6EA"/>
+        <SolidColorBrush x:Key="Text.BodyMuted" Color="#C7C7CF"/>
+        <SolidColorBrush x:Key="Text.Muted" Color="#A3A3AD"/>
+        <SolidColorBrush x:Key="Text.Tertiary" Color="#9C9CA6"/>
+        <SolidColorBrush x:Key="Text.Link" Color="#26BBFF"/>
+        <SolidColorBrush x:Key="Text.OnHero" Color="#0B0B0E"/>
+
+        <!-- Accents -->
+        <SolidColorBrush x:Key="Accent.Light" Color="#26BBFF"/>
+        <SolidColorBrush x:Key="Accent.LightHover" Color="#52CAFF"/>
+        <SolidColorBrush x:Key="Accent.LightPressed" Color="#1AA5E6"/>
+        <SolidColorBrush x:Key="Accent.Blue" Color="#0F7BD8"/>
+        <SolidColorBrush x:Key="Accent.BlueSoft" Color="#12324A"/>
+        <SolidColorBrush x:Key="Accent.Tonal" Color="#2A2A30"/>
+        <SolidColorBrush x:Key="Accent.TonalHover" Color="#34343B"/>
+        <SolidColorBrush x:Key="Accent.TonalPressed" Color="#232328"/>
+        <SolidColorBrush x:Key="Accent.Gold" Color="#F0C850"/>
+        <SolidColorBrush x:Key="Accent.GoldSoft" Color="#33F0C850"/>
+
+        <!-- Status: one colour per meaning -->
+        <SolidColorBrush x:Key="Status.Success" Color="#4ADE80"/>
+        <SolidColorBrush x:Key="Status.Warning" Color="#F0C850"/>
+        <SolidColorBrush x:Key="Status.Danger" Color="#F87171"/>
+        <SolidColorBrush x:Key="Status.Info" Color="#71D6FF"/>
+        <SolidColorBrush x:Key="Status.Idle" Color="#9C9CA6"/>
+        <SolidColorBrush x:Key="Status.WarningSurface" Color="#3A3115"/>
+        <SolidColorBrush x:Key="Status.DangerSurface" Color="#3B1D1D"/>
+        <SolidColorBrush x:Key="Badge.InfoSurface" Color="#12324A"/>
+        <SolidColorBrush x:Key="Badge.InfoText" Color="#CDEEFF"/>
+
+        <!-- Icons: thin line icons on a 16 x 16 grid (macOS has no Segoe Fluent Icons), drawn with Path.icon -->
+        <StreamGeometry x:Key="Icon.Home">M2.5,7 L8,2.5 L13.5,7 V13.5 H10 V9.5 H6 V13.5 H2.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Notes">M4,1.5 H9.5 L12.5,4.5 V14.5 H4 Z M9.5,1.5 V4.5 H12.5 M6,8 H10.5 M6,11 H10.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Play">M5,2.5 L13,8 L5,13.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Save">M2.5,2.5 H11 L13.5,5 V13.5 H2.5 Z M5,2.5 V5.5 H10 V2.5 M5,13.5 V9.5 H11 V13.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Mods">M2.5,5 H5.5 A1.5,1.5 0 1 1 8.5,5 H11 V7.5 A1.5,1.5 0 1 1 11,10.5 V13.5 H2.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Folder">M1.5,4 A1,1 0 0 1 2.5,3 H6 L7.5,4.5 H13.5 A1,1 0 0 1 14.5,5.5 V12.5 A1,1 0 0 1 13.5,13.5 H2.5 A1,1 0 0 1 1.5,12.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.PortStatus">M3,13.5 V9.5 M6.5,13.5 V6 M10,13.5 V8 M13.5,13.5 V2.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Runners">M2,4.75 L8,2 L14,4.75 V11.25 L8,14 L2,11.25 Z M2,4.75 L8,7.5 L14,4.75 M8,7.5 V14</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Settings">M8,3.5 A4.5,4.5 0 1 1 8,12.5 A4.5,4.5 0 1 1 8,3.5 Z M8,6.2 A1.8,1.8 0 1 1 8,9.8 A1.8,1.8 0 1 1 8,6.2 Z M8,1.5 V3.5 M8,12.5 V14.5 M1.5,8 H3.5 M12.5,8 H14.5 M3.4,3.4 L4.8,4.8 M11.2,11.2 L12.6,12.6 M3.4,12.6 L4.8,11.2 M11.2,4.8 L12.6,3.4</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Coffee">M2.5,7 H11 V10 A3.5,3.5 0 0 1 7.5,13.5 H6 A3.5,3.5 0 0 1 2.5,10 Z M11,8 H12.25 A1.75,1.75 0 0 1 12.25,11.5 H10.6 M5.5,2.5 V4.5 M8,2.5 V4.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Chat">M2,3 H14 V11 H7 L3.5,14 V11 H2 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Power">M8,1.5 V8 M4.6,3.8 A5.5,5.5 0 1 0 11.4,3.8</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Menu">M2.5,4 H13.5 M2.5,8 H13.5 M2.5,12 H13.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.ChevronDown">M4,6 L8,10 L12,6</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Refresh">M13,8 A5,5 0 1 1 11.5,4.4 M13,2 V5 H10</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Check">M3,8.5 L6.5,12 L13,4.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Download">M8,2 V10.5 M4.5,7 L8,10.5 L11.5,7 M3,13.5 H13</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Sync">M2.5,8 A5.5,5.5 0 0 1 12.2,4.5 M13.5,8 A5.5,5.5 0 0 1 3.8,11.5 M12.5,1.8 V4.8 H9.5 M3.5,14.2 V11.2 H6.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Warning">M8,2 L14.5,13.5 H1.5 Z M8,6.5 V9.5 M8,11.5 V11.6</StreamGeometry>
+        <StreamGeometry x:Key="Icon.External">M9,2.5 H13.5 V7 M13.5,2.5 L7.5,8.5 M11.5,9.5 V13.5 H2.5 V4.5 H6.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Pencil">M10.5,2.5 L13.5,5.5 L5.5,13.5 H2.5 V10.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Info">M8,1.5 A6.5,6.5 0 1 1 8,14.5 A6.5,6.5 0 1 1 8,1.5 Z M8,7 V11 M8,4.8 V4.9</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Globe">M8,1.5 A6.5,6.5 0 1 1 8,14.5 A6.5,6.5 0 1 1 8,1.5 Z M1.5,8 H14.5 M8,1.5 C5,4.5 5,11.5 8,14.5 M8,1.5 C11,4.5 11,11.5 8,14.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Storage">M2.5,4 C2.5,2 13.5,2 13.5,4 V12 C13.5,14 2.5,14 2.5,12 Z M2.5,4 C2.5,6 13.5,6 13.5,4 M2.5,8 C2.5,10 13.5,10 13.5,8</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Game">M4,5 H12 A3,3 0 0 1 15,8 V10 A2,2 0 0 1 11.5,11.3 L10.5,10 H5.5 L4.5,11.3 A2,2 0 0 1 1,10 V8 A3,3 0 0 1 4,5 Z M4.5,7 V9 M3.5,8 H5.5 M11,7.5 V7.6 M12,8.7 V8.8</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Code">M5.5,4.5 L2,8 L5.5,11.5 M10.5,4.5 L14,8 L10.5,11.5</StreamGeometry>
+        <StreamGeometry x:Key="Icon.Toggle">M5,4.5 H11 A3.5,3.5 0 0 1 11,11.5 H5 A3.5,3.5 0 0 1 5,4.5 Z M11,6.3 A1.7,1.7 0 1 1 11,9.7 A1.7,1.7 0 1 1 11,6.3 Z</StreamGeometry>
+        <StreamGeometry x:Key="Icon.GitHub">M8,0 C3.58,0 0,3.58 0,8 C0,11.54 2.29,14.53 5.47,15.59 C5.87,15.66 6.02,15.42 6.02,15.21 C6.02,15.02 6.01,14.39 6.01,13.72 C4,14.09 3.48,13.23 3.32,12.78 C3.23,12.55 2.84,11.84 2.5,11.65 C2.22,11.5 1.82,11.13 2.49,11.12 C3.12,11.11 3.57,11.7 3.72,11.94 C4.44,13.15 5.59,12.81 6.05,12.6 C6.12,12.08 6.33,11.73 6.56,11.53 C4.78,11.33 2.92,10.64 2.92,7.58 C2.92,6.71 3.23,5.99 3.74,5.43 C3.66,5.23 3.38,4.41 3.82,3.31 C3.82,3.31 4.49,3.1 6.02,4.13 C6.66,3.95 7.34,3.86 8.02,3.86 C8.7,3.86 9.38,3.95 10.02,4.13 C11.55,3.09 12.22,3.31 12.22,3.31 C12.66,4.41 12.38,5.23 12.3,5.43 C12.81,5.99 13.12,6.7 13.12,7.58 C13.12,10.65 11.25,11.33 9.47,11.53 C9.76,11.78 10.01,12.26 10.01,13.01 C10.01,14.08 10,14.94 10,15.21 C10,15.42 10.15,15.67 10.55,15.59 A8.013,8.013 0 0 0 16,8 C16,3.58 12.42,0 8,0 Z</StreamGeometry>
+    </Styles.Resources>
+
+    <!-- ============================== Icons ============================== -->
+    <!-- A line icon takes the colour of the button (or text) it sits in. -->
+    <Style Selector="Path.icon">
+        <Setter Property="Width" Value="16"/>
+        <Setter Property="Height" Value="16"/>
+        <Setter Property="Stretch" Value="None"/>
+        <Setter Property="StrokeThickness" Value="1.4"/>
+        <Setter Property="StrokeLineCap" Value="Round"/>
+        <Setter Property="StrokeJoin" Value="Round"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Stroke" Value="{Binding $parent[TemplatedControl].Foreground}"/>
+    </Style>
+    <Style Selector="Path.icon.filled">
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="Fill" Value="{Binding $parent[TemplatedControl].Foreground}"/>
+    </Style>
+    <Style Selector="Path.icon.nav">
+        <Setter Property="Margin" Value="0,0,12,0"/>
+    </Style>
+
+    <!-- ============================== Sidebar ============================== -->
+    <Style Selector="TextBlock.nav-category">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Tertiary}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.nav-rule">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Background" Value="{StaticResource Border.Divider}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="10,1,0,0"/>
+    </Style>
+    <!-- The rule that stands in for a group's label while the sidebar is an icon rail -->
+    <Style Selector="Border.nav-line">
+        <Setter Property="Height" Value="1"/>
+        <Setter Property="Background" Value="{StaticResource Border.Divider}"/>
+        <Setter Property="Margin" Value="6,8"/>
+    </Style>
+
+    <!-- Sidebar page: icon and label; the open page gets a raised fill and a blue marker on its leading edge -->
     <Style Selector="RadioButton.nav-radio">
-        <Setter Property="Foreground" Value="#CBD5E1"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Height" Value="34"/>
+        <Setter Property="Height" Value="36"/>
         <Setter Property="Margin" Value="0,1"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="Root" Background="Transparent" CornerRadius="8"
-                        BorderThickness="1" BorderBrush="Transparent" Padding="6,0">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <ContentPresenter Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                <Border x:Name="Root" Background="Transparent" CornerRadius="10" BorderThickness="2"
+                        BorderBrush="Transparent" Padding="10,0">
+                    <Grid>
+                        <Border x:Name="Indicator" Width="3" Height="18" CornerRadius="2" Margin="-11,0,0,0"
+                                Background="Transparent" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                           Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                           Foreground="{TemplateBinding Foreground}"/>
-                        <Border x:Name="Indicator" Grid.Column="1" Width="4" Height="16" CornerRadius="2"
-                                Background="Transparent" VerticalAlignment="Center"/>
                     </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>
     </Style>
-    <!-- A sidebar line that acts instead of opening a page (Buy me a coffee, Quit). -->
-    <Style Selector="Button.sidebar-action">
-        <Setter Property="Foreground" Value="#CBD5E1"/>
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Height" Value="34"/>
-        <Setter Property="Margin" Value="0,1"/>
+    <Style Selector="RadioButton.nav-radio:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="#1F1F25"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:checked">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:checked /template/ Border#Root">
+        <Setter Property="Background" Value="#2A2A31"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:checked /template/ Border#Indicator">
+        <Setter Property="Background" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:focus-visible /template/ Border#Root">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="RadioButton.nav-radio:disabled">
+        <Setter Property="Foreground" Value="#6E6E78"/>
+    </Style>
+    <!-- Launch's runner pages: smaller lines whose labels sit under "Launch" -->
+    <Style Selector="RadioButton.nav-radio.nav-sub">
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Margin" Value="28,1,0,1"/>
+    </Style>
+
+    <!-- Small square icon button: sidebar header and footer, banner corners -->
+    <Style Selector="Button.sidebar-icon">
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="HorizontalAlignment" Value="Stretch"/>
-        <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="Root" Background="Transparent" CornerRadius="8" Padding="7,0">
-                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"
-                                      Content="{TemplateBinding Content}"
-                                      Foreground="{TemplateBinding Foreground}"/>
+                <Border x:Name="Bd" Background="Transparent" CornerRadius="8" BorderThickness="2" BorderBrush="Transparent">
+                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
                 </Border>
             </ControlTemplate>
         </Setter>
     </Style>
-    <Style Selector="Button.sidebar-action:pointerover">
-        <Setter Property="Foreground" Value="#FFFFFF"/>
+    <Style Selector="Button.sidebar-icon:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
     </Style>
-    <Style Selector="Button.sidebar-action:pointerover /template/ Border#Root">
-        <Setter Property="Background" Value="#212838"/>
+    <Style Selector="Button.sidebar-icon:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Surface.Hover}"/>
     </Style>
-    <!-- The lines between the sidebar's groups. -->
-    <Style Selector="Border.nav-line">
-        <Setter Property="Height" Value="1"/>
-        <Setter Property="Background" Value="#3B4659"/>
-        <Setter Property="Margin" Value="6,6"/>
+    <Style Selector="Button.sidebar-icon:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
     </Style>
-    <!-- The sidebar's emoji icons. Laid out with the emoji font's own line metrics: with the text font's, macOS
-         cut off the top of each glyph (Apple Color Emoji is taller than the text face). -->
-    <Style Selector="TextBlock.nav-icon">
-        <Setter Property="FontFamily" Value="Apple Color Emoji"/>
-        <Setter Property="FontSize" Value="15"/>
-        <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="Width" Value="22"/>
-        <Setter Property="TextAlignment" Value="Center"/>
-        <Setter Property="Margin" Value="0,0,8,0"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
+    <Style Selector="Button.sidebar-icon.danger:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Status.Danger}"/>
     </Style>
-    <Style Selector="RadioButton.nav-radio:pointerover">
-        <Setter Property="Foreground" Value="#FFFFFF"/>
-    </Style>
-    <Style Selector="RadioButton.nav-radio:pointerover /template/ Border#Root">
-        <Setter Property="Background" Value="#212838"/>
-    </Style>
-    <Style Selector="RadioButton.nav-radio:checked">
-        <Setter Property="Foreground" Value="#FFFFFF"/>
-    </Style>
-    <Style Selector="RadioButton.nav-radio:checked /template/ Border#Root">
-        <Setter Property="Background" Value="#252E42"/>
-    </Style>
-    <Style Selector="RadioButton.nav-radio:disabled /template/ Border#Root">
-        <Setter Property="Opacity" Value="0.45"/>
-    </Style>
-    <Style Selector="RadioButton.nav-radio:checked /template/ Border#Indicator">
-        <Setter Property="Background" Value="#DC2626"/>
+    <Style Selector="Button.sidebar-icon.danger:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Status.DangerSurface}"/>
     </Style>
 
-    <!-- Primary patriot-blue button; red and secondary variants add a second class -->
-    <Style Selector="Button.patriot-blue-button">
-        <Setter Property="Background" Value="#1E40AF"/>
-        <Setter Property="Foreground" Value="#FFFFFF"/>
-        <Setter Property="FontSize" Value="13.5"/>
+    <!-- Buy me a coffee: a compact gold-tinted line under the More group -->
+    <Style Selector="Button.sidebar-coffee">
+        <Setter Property="Foreground" Value="{StaticResource Accent.Gold}"/>
+        <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="18,10"/>
+        <Setter Property="Height" Value="36"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="#3B82F6"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="#1AF0C850" CornerRadius="10" Padding="10,0" BorderThickness="2" BorderBrush="Transparent">
+                    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"
+                                      Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.sidebar-coffee:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#33F0C850"/>
+    </Style>
+    <Style Selector="Button.sidebar-coffee:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+
+    <!-- Badges: "New", "Soon", the update arrow -->
+    <Style Selector="Border.badge">
+        <Setter Property="Background" Value="{StaticResource Badge.InfoSurface}"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="6,1"/>
+        <Setter Property="Margin" Value="8,0,4,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Badge.InfoText}"/>
+    </Style>
+    <Style Selector="Border.badge.muted">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="Border.badge.muted > TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+    </Style>
+    <Style Selector="Border.badge.attention">
+        <Setter Property="Background" Value="{StaticResource Status.WarningSurface}"/>
+        <Setter Property="Padding" Value="7,3"/>
+    </Style>
+
+    <!-- ============================== Buttons ============================== -->
+    <!-- Tonal grey: the everyday action. The primary (Play / Launch) adds patriot-red-button: one per screen. -->
+    <Style Selector="Button.patriot-blue-button">
+        <Setter Property="Background" Value="{StaticResource Accent.Tonal}"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="16,9"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="Template">
             <ControlTemplate>
                 <Border x:Name="Bd" Background="{TemplateBinding Background}"
@@ -137,65 +329,143 @@
         </Setter>
     </Style>
     <Style Selector="Button.patriot-blue-button:pointerover /template/ Border#Bd">
-        <Setter Property="Background" Value="#2563EB"/>
+        <Setter Property="Background" Value="{StaticResource Accent.TonalHover}"/>
     </Style>
     <Style Selector="Button.patriot-blue-button:pressed /template/ Border#Bd">
-        <Setter Property="Background" Value="#1D4ED8"/>
+        <Setter Property="Background" Value="{StaticResource Accent.TonalPressed}"/>
+    </Style>
+    <Style Selector="Button.patriot-blue-button:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
     </Style>
 
     <Style Selector="Button.patriot-red-button">
-        <Setter Property="Background" Value="#B91C1C"/>
-        <Setter Property="BorderBrush" Value="#EF4444"/>
+        <Setter Property="Background" Value="{StaticResource Accent.Light}"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.OnHero}"/>
     </Style>
     <Style Selector="Button.patriot-red-button:pointerover /template/ Border#Bd">
-        <Setter Property="Background" Value="#DC2626"/>
+        <Setter Property="Background" Value="{StaticResource Accent.LightHover}"/>
+    </Style>
+    <Style Selector="Button.patriot-red-button:pressed /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Accent.LightPressed}"/>
+    </Style>
+    <Style Selector="Button.patriot-red-button:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Text.Heading}"/>
     </Style>
 
     <Style Selector="Button.secondary-button">
-        <Setter Property="Background" Value="#232B3B"/>
-        <Setter Property="BorderBrush" Value="#3B4963"/>
-        <Setter Property="Foreground" Value="#F1F5F9"/>
-    </Style>
-    <Style Selector="Button.secondary-button:pointerover /template/ Border#Bd">
-        <Setter Property="Background" Value="#2D374D"/>
+        <Setter Property="Background" Value="{StaticResource Accent.Tonal}"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
     </Style>
 
-    <Style Selector="Button.patriot-blue-button:disabled /template/ Border#Bd">
+    <!-- Destructive actions (Delete, Reset): quiet red -->
+    <Style Selector="Button.danger-button">
+        <Setter Property="Background" Value="{StaticResource Status.DangerSurface}"/>
+        <Setter Property="Foreground" Value="{StaticResource Status.Danger}"/>
+    </Style>
+    <Style Selector="Button.danger-button:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#4A2222"/>
+    </Style>
+
+    <!-- On the banner art: glass buttons -->
+    <Style Selector="Button.banner-button">
+        <Setter Property="Background" Value="{StaticResource Surface.BannerButton}"/>
+    </Style>
+    <Style Selector="Button.banner-button:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="#E63A3A42"/>
+    </Style>
+    <Style Selector="Button.sidebar-icon.glass /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Surface.Glass}"/>
+    </Style>
+
+    <!-- Link-like action -->
+    <Style Selector="Button.link-action">
+        <Setter Property="Foreground" Value="{StaticResource Text.Link}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="Transparent" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.link-action:pointerover">
+        <Setter Property="Foreground" Value="#7FD6FF"/>
+    </Style>
+
+    <Style Selector="Button.patriot-blue-button:disabled /template/ Border#Bd,
+                     Button.link-action:disabled /template/ Border#Bd">
         <Setter Property="Opacity" Value="0.45"/>
     </Style>
 
-    <!-- On/off switch: OFF, ON when checked, N/A when disabled -->
+    <!-- Settings jump links: pills at the top of Settings -->
+    <Style Selector="Button.jump-pill">
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="{StaticResource Surface.Card}" CornerRadius="999" Padding="14,6"
+                        BorderThickness="2" BorderBrush="Transparent">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.jump-pill:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="Button.jump-pill:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="Button.jump-pill:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+
+    <!-- On/off switch: a track with a knob, then its text (code sets "...: ON" / "...: OFF"); N/A when disabled -->
     <Style Selector="ToggleButton.switch-toggle">
-        <Setter Property="Background" Value="#232B3B"/>
-        <Setter Property="Foreground" Value="#94A3B8"/>
-        <Setter Property="BorderBrush" Value="#3B4963"/>
-        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="Padding" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Content" Value="OFF"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="8" Padding="{TemplateBinding Padding}">
-                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                                      Content="{TemplateBinding Content}"
-                                      Foreground="{TemplateBinding Foreground}"/>
+                <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Padding="2" BorderThickness="2" BorderBrush="Transparent">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border x:Name="Track" Width="40" Height="22" CornerRadius="11" Background="#3A3A42" VerticalAlignment="Center">
+                            <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#C7C7CF" HorizontalAlignment="Left" Margin="3,0"/>
+                        </Border>
+                        <ContentPresenter VerticalAlignment="Center" Content="{TemplateBinding Content}"
+                                          Foreground="{TemplateBinding Foreground}"/>
+                    </StackPanel>
                 </Border>
             </ControlTemplate>
         </Setter>
     </Style>
     <Style Selector="ToggleButton.switch-toggle:checked">
-        <Setter Property="Background" Value="#1E3A8A"/>
-        <Setter Property="BorderBrush" Value="#3B82F6"/>
-        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
         <Setter Property="Content" Value="ON"/>
     </Style>
-    <Style Selector="ToggleButton.switch-toggle:pointerover /template/ Border#Bd">
+    <Style Selector="ToggleButton.switch-toggle:checked /template/ Border#Track">
+        <Setter Property="Background" Value="{StaticResource Accent.Blue}"/>
+    </Style>
+    <Style Selector="ToggleButton.switch-toggle:checked /template/ Ellipse#Knob">
+        <Setter Property="Fill" Value="#FFFFFF"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+    </Style>
+    <Style Selector="ToggleButton.switch-toggle:pointerover /template/ Border#Track">
         <Setter Property="Opacity" Value="0.9"/>
+    </Style>
+    <Style Selector="ToggleButton.switch-toggle:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
     </Style>
     <Style Selector="ToggleButton.switch-toggle:disabled">
         <Setter Property="Content" Value="N/A"/>
@@ -204,33 +474,38 @@
         <Setter Property="Opacity" Value="0.45"/>
     </Style>
 
-    <!-- Dark text box. Fluent's own template is kept (it handles the caret, selection and
-         placeholder); only its colors and corners are replaced, hover and focus included. -->
+    <!-- ============================== Inputs ============================== -->
+    <!-- Dark text box. Fluent's template is kept (caret, selection, placeholder); only colours and corners change. -->
     <Style Selector="TextBox.modern-text-box">
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="Foreground" Value="#E2E8F0"/>
-        <Setter Property="BorderBrush" Value="#2F3B52"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Input}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="Padding" Value="12,9"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="CornerRadius" Value="8"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="CaretBrush" Value="#E2E8F0"/>
-        <Setter Property="SelectionBrush" Value="#1E40AF"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Text.Body}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource Accent.Blue}"/>
     </Style>
-    <Style Selector="TextBox.modern-text-box:pointerover /template/ Border#PART_BorderElement,
-                     TextBox.modern-text-box:focus /template/ Border#PART_BorderElement">
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="BorderBrush" Value="#2F3B52"/>
+    <Style Selector="TextBox.modern-text-box:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.InputHover}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="TextBox.modern-text-box:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
     <Style Selector="TextBox.modern-text-box:pointerover, TextBox.modern-text-box:focus">
-        <Setter Property="Foreground" Value="#E2E8F0"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
     </Style>
 
-    <!-- Launch page log: borderless text on the dark console card (inline values in the WPF file) -->
+    <!-- The log: borderless monospaced text on the log well -->
     <Style Selector="TextBox.log-box, TextBox.log-box:pointerover, TextBox.log-box:focus">
-        <Setter Property="Foreground" Value="#E2E8F0"/>
+        <Setter Property="Foreground" Value="#D4D4DA"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource Accent.Blue}"/>
     </Style>
     <Style Selector="TextBox.log-box /template/ Border#PART_BorderElement,
                      TextBox.log-box:pointerover /template/ Border#PART_BorderElement,
@@ -240,14 +515,18 @@
     </Style>
     <!-- Box under the log for typing to the running game -->
     <Style Selector="TextBox.log-input, TextBox.log-input:pointerover, TextBox.log-input:focus">
-        <Setter Property="Foreground" Value="#F8FAFC"/>
-        <Setter Property="CaretBrush" Value="#F8FAFC"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Text.Body}"/>
     </Style>
     <Style Selector="TextBox.log-input /template/ Border#PART_BorderElement,
-                     TextBox.log-input:pointerover /template/ Border#PART_BorderElement,
-                     TextBox.log-input:focus /template/ Border#PART_BorderElement">
-        <Setter Property="Background" Value="#141822"/>
-        <Setter Property="BorderBrush" Value="#2E3A52"/>
+                     TextBox.log-input:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Input}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="TextBox.log-input:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
@@ -258,25 +537,50 @@
         <Setter Property="Padding" Value="10,4"/>
     </Style>
     <Style Selector="TextBox.env-row-box.error">
-        <Setter Property="BorderBrush" Value="#EF4444"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Status.Danger}"/>
     </Style>
     <Style Selector="TextBox.env-row-box.error:pointerover /template/ Border#PART_BorderElement,
                      TextBox.env-row-box.error:focus /template/ Border#PART_BorderElement">
-        <Setter Property="BorderBrush" Value="#EF4444"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Status.Danger}"/>
     </Style>
 
-    <!-- Small icon button on a runner card -->
+    <!-- Custom Runner URL boxes and the read-only Recommended Settings text -->
+    <Style Selector="TextBox.url-box, TextBox.url-box:pointerover, TextBox.url-box:focus">
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Text.Body}"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="TextBox.code-box, TextBox.code-box:pointerover, TextBox.code-box:focus">
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="TextBox.url-box /template/ Border#PART_BorderElement,
+                     TextBox.url-box:pointerover /template/ Border#PART_BorderElement,
+                     TextBox.code-box /template/ Border#PART_BorderElement,
+                     TextBox.code-box:pointerover /template/ Border#PART_BorderElement,
+                     TextBox.code-box:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Input}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="TextBox.url-box:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Small icon button on a runner row (launch options, rename) -->
     <Style Selector="Button.card-icon-button">
-        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
         <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Width" Value="20"/>
-        <Setter Property="Height" Value="20"/>
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="VerticalAlignment" Value="Bottom"/>
-        <Setter Property="Margin" Value="-6,0,0,-5"/>
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="Bd" Background="Transparent" CornerRadius="6">
+                <Border x:Name="Bd" Background="Transparent" CornerRadius="8">
                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                       Content="{TemplateBinding Content}"
                                       Foreground="{TemplateBinding Foreground}"/>
@@ -285,79 +589,83 @@
         </Setter>
     </Style>
     <Style Selector="Button.card-icon-button:pointerover">
-        <Setter Property="Foreground" Value="#FFFFFF"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
     </Style>
     <Style Selector="Button.card-icon-button:pointerover /template/ Border#Bd">
-        <Setter Property="Background" Value="#1E40AF"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Hover}"/>
     </Style>
 
-    <!-- Section label inside a settings card -->
+    <!-- Small upper-case label over a field -->
     <Style Selector="TextBlock.field-label">
         <Setter Property="FontSize" Value="11"/>
-        <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
         <Setter Property="Margin" Value="0,0,0,6"/>
     </Style>
 
-    <!-- Dark combo box, matching the text box; Fluent's template kept, colors replaced -->
-    <Style Selector="ComboBox.modern-combo-box">
-        <Setter Property="Foreground" Value="#E2E8F0"/>
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="BorderBrush" Value="#2F3B52"/>
+    <!-- Dark combo box, matching the text box; Fluent's template kept, colours replaced -->
+    <Style Selector="ComboBox.modern-combo-box, ComboBox#LanguageBox">
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Input}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Padding" Value="14,10,36,10"/>
+        <Setter Property="Padding" Value="12,8,32,8"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="MaxDropDownHeight" Value="320"/>
+    </Style>
+    <Style Selector="ComboBox.modern-combo-box">
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box /template/ Border#Background">
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="BorderBrush" Value="#2F3B52"/>
+    <Style Selector="ComboBox.modern-combo-box /template/ Border#Background, ComboBox#LanguageBox /template/ Border#Background">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Input}"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box:pointerover /template/ Border#Background">
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="BorderBrush" Value="#3B82F6"/>
+    <Style Selector="ComboBox.modern-combo-box:pointerover /template/ Border#Background, ComboBox#LanguageBox:pointerover /template/ Border#Background">
+        <Setter Property="Background" Value="{StaticResource Surface.Input}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.InputHover}"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box /template/ Border#PopupBorder">
-        <Setter Property="Background" Value="#141923"/>
-        <Setter Property="BorderBrush" Value="#2F3B52"/>
-        <Setter Property="CornerRadius" Value="8"/>
+    <Style Selector="ComboBox.modern-combo-box:focus-visible /template/ Border#Background, ComboBox#LanguageBox:focus-visible /template/ Border#Background">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="ComboBox.modern-combo-box /template/ Border#PopupBorder, ComboBox#LanguageBox /template/ Border#PopupBorder">
+        <Setter Property="Background" Value="{StaticResource Surface.Dialog}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Strong}"/>
+        <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="Margin" Value="0,4,0,0"/>
     </Style>
     <Style Selector="ComboBox.modern-combo-box:disabled">
         <Setter Property="Opacity" Value="0.45"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box ComboBoxItem">
-        <Setter Property="Foreground" Value="#E2E8F0"/>
+    <Style Selector="ComboBox.modern-combo-box ComboBoxItem, ComboBox#LanguageBox ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
         <Setter Property="CornerRadius" Value="6"/>
         <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="Margin" Value="4,1"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box ComboBoxItem:selected /template/ ContentPresenter">
-        <Setter Property="Background" Value="#1E293B"/>
+    <Style Selector="ComboBox.modern-combo-box ComboBoxItem:selected /template/ ContentPresenter, ComboBox#LanguageBox ComboBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Surface.Selected}"/>
     </Style>
-    <Style Selector="ComboBox.modern-combo-box ComboBoxItem:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="#1E3A8A"/>
+    <Style Selector="ComboBox.modern-combo-box ComboBoxItem:pointerover /template/ ContentPresenter, ComboBox#LanguageBox ComboBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Surface.Hover}"/>
     </Style>
 
-    <!-- Segmented tabs (the Game Settings card), like the Windows launcher's SettingsSegmentedPicker -->
+    <!-- Segmented tabs (Game settings), as the Windows launcher's SettingsSegmentedPicker -->
     <Style Selector="Border.segment-bar">
-        <Setter Property="Background" Value="#141A26"/>
-        <Setter Property="BorderBrush" Value="#2B364D"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Padding" Value="2"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Inset}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="3"/>
     </Style>
     <Style Selector="RadioButton.segment">
-        <Setter Property="Foreground" Value="#94A3B8"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
         <Setter Property="FontSize" Value="12.5"/>
-        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Margin" Value="1"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="Segment" Background="Transparent" CornerRadius="6" Padding="12,6"
-                        BorderThickness="1" BorderBrush="Transparent">
+                <Border x:Name="Segment" Background="Transparent" CornerRadius="8" Padding="12,6"
+                        BorderThickness="2" BorderBrush="Transparent">
                     <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
                                       VerticalAlignment="Center"/>
                 </Border>
@@ -365,79 +673,160 @@
         </Setter>
     </Style>
     <Style Selector="RadioButton.segment:pointerover /template/ Border#Segment">
-        <Setter Property="Background" Value="#1E293B"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Hover}"/>
     </Style>
     <Style Selector="RadioButton.segment:checked /template/ Border#Segment">
-        <Setter Property="Background" Value="#1E3A8A"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Selected}"/>
     </Style>
     <Style Selector="RadioButton.segment:checked">
-        <Setter Property="Foreground" Value="#BFDBFE"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style Selector="RadioButton.segment:focus-visible /template/ Border#Segment">
-        <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
     </Style>
 
-    <!-- Cards on the Settings page (inline values in the WPF file, repeated on every card there) -->
+    <!-- ============================== Surfaces ============================== -->
     <Style Selector="Border.settings-card">
-        <Setter Property="Background" Value="#212838"/>
-        <Setter Property="BorderBrush" Value="#2E3A52"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Card}"/>
+        <Setter Property="CornerRadius" Value="16"/>
     </Style>
     <Style Selector="Border.inner-card">
-        <Setter Property="Background" Value="#182030"/>
-        <Setter Property="BorderBrush" Value="#2B364D"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Inset}"/>
+        <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="Padding" Value="14,10"/>
     </Style>
+    <!-- The log well -->
+    <Style Selector="Border.console">
+        <Setter Property="Background" Value="{StaticResource Surface.Log}"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="Padding" Value="4"/>
+    </Style>
+    <!-- Notices: the yellow DMCA note and the red missing-paths note -->
+    <Style Selector="Border.notice">
+        <Setter Property="Background" Value="{StaticResource Status.WarningSurface}"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="14,10"/>
+    </Style>
+    <Style Selector="Border.notice > Grid > TextBlock">
+        <Setter Property="Foreground" Value="#F5DD94"/>
+    </Style>
+    <Style Selector="Border.notice.danger">
+        <Setter Property="Background" Value="{StaticResource Status.DangerSurface}"/>
+    </Style>
+    <Style Selector="Border.notice.danger > Grid > TextBlock">
+        <Setter Property="Foreground" Value="#FCA5A5"/>
+    </Style>
 
-    <!-- Custom Runner URL boxes and the read-only Recommended Settings text -->
-    <Style Selector="TextBox.url-box, TextBox.url-box:pointerover, TextBox.url-box:focus">
-        <Setter Property="Foreground" Value="#F8FAFC"/>
-        <Setter Property="CaretBrush" Value="#F8FAFC"/>
-        <Setter Property="Padding" Value="10,8"/>
-        <Setter Property="FontSize" Value="12.5"/>
+    <!-- Page header -->
+    <Style Selector="TextBlock.page-title">
+        <Setter Property="FontSize" Value="32"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
     </Style>
-    <Style Selector="TextBox.code-box, TextBox.code-box:pointerover, TextBox.code-box:focus">
-        <Setter Property="Foreground" Value="#CBD5E1"/>
+    <Style Selector="TextBlock.page-note">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,6,0,20"/>
     </Style>
-    <Style Selector="TextBox.url-box /template/ Border#PART_BorderElement,
-                     TextBox.url-box:pointerover /template/ Border#PART_BorderElement,
-                     TextBox.url-box:focus /template/ Border#PART_BorderElement,
-                     TextBox.code-box /template/ Border#PART_BorderElement,
-                     TextBox.code-box:pointerover /template/ Border#PART_BorderElement,
-                     TextBox.code-box:focus /template/ Border#PART_BorderElement">
-        <Setter Property="Background" Value="#131823"/>
-        <Setter Property="BorderBrush" Value="#2E3A52"/>
-        <Setter Property="BorderThickness" Value="1"/>
+    <Style Selector="TextBlock.section-label">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style Selector="TextBlock.card-title">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="TextBlock.card-note">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="Border.count-pill">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+        <Setter Property="CornerRadius" Value="999"/>
+        <Setter Property="Padding" Value="8,1"/>
+        <Setter Property="Margin" Value="10,0,0,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.count-pill > TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+    </Style>
+    <Style Selector="Ellipse.status-dot">
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    <!-- A runner row on the Runners page: the whole card is a button that opens its repository -->
+    <!-- Settings: a group's heading, its rows and the icon tile at a row's start -->
+    <Style Selector="TextBlock.settings-group">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="Margin" Value="0,12,0,12"/>
+    </Style>
+    <Style Selector="Border.icon-tile">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+        <Setter Property="Margin" Value="0,0,14,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+    </Style>
+    <Style Selector="Border.icon-tile > Path.icon">
+        <Setter Property="Stroke" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.icon-tile > Path.icon.filled">
+        <Setter Property="Fill" Value="{StaticResource Text.Heading}"/>
+    </Style>
+
+    <!-- Home: the chip of a recommended runner, the roadmap icon -->
+    <Style Selector="Border.home-chip">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="12,6"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+    </Style>
+    <Style Selector="Border.home-chip > TextBlock">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+    </Style>
+
+    <!-- A runner on the Runners page: the whole row opens its repository -->
     <Style Selector="Button.runner-link">
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-        <Setter Property="Background" Value="#212838"/>
-        <Setter Property="BorderBrush" Value="#2E3A52"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Card}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="CornerRadius" Value="12"/>
         <Setter Property="Padding" Value="16,12"/>
-        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
         <Setter Property="Cursor" Value="Hand"/>
     </Style>
     <Style Selector="Button.runner-link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="#273044"/>
-        <Setter Property="BorderBrush" Value="#475B80"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
     </Style>
     <Style Selector="Button.runner-link:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="#24304A"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Hover}"/>
+    </Style>
+    <Style Selector="Button.runner-link:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
     </Style>
 
-    <!-- Runner list: transparent, only dimmed (never turned white) while disabled -->
+    <!-- ============================== Runner list ============================== -->
     <Style Selector="ListBox.runner-list">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
     </Style>
     <Style Selector="ListBox.runner-list:disabled">
         <Setter Property="Opacity" Value="0.55"/>
@@ -445,18 +834,17 @@
     <Style Selector="ListBox.runner-list:disabled /template/ Border">
         <Setter Property="Background" Value="Transparent"/>
     </Style>
-
-    <!-- Runner card (each item of the runner list) -->
+    <!-- One runner: status tile, name and note; the selected one is raised with a blue marker -->
     <Style Selector="ListBox.runner-list > ListBoxItem">
-        <Setter Property="Margin" Value="4"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border x:Name="CardBorder" Background="#212838" BorderBrush="#2E3A52"
-                        BorderThickness="1.5" CornerRadius="10" Padding="10,8">
+                <Border x:Name="CardBorder" Background="Transparent" BorderBrush="Transparent"
+                        BorderThickness="2" CornerRadius="12" Padding="10,8">
                     <ContentPresenter Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -466,11 +854,69 @@
         </Setter>
     </Style>
     <Style Selector="ListBox.runner-list > ListBoxItem:pointerover /template/ Border#CardBorder">
-        <Setter Property="Background" Value="#273044"/>
-        <Setter Property="BorderBrush" Value="#475B80"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Card}"/>
     </Style>
     <Style Selector="ListBox.runner-list > ListBoxItem:selected /template/ Border#CardBorder">
-        <Setter Property="Background" Value="#24304A"/>
-        <Setter Property="BorderBrush" Value="#3B82F6"/>
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="ListBox.runner-list > ListBoxItem:focus-visible /template/ Border#CardBorder">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <!-- The row's actions show on the hovered or selected row -->
+    <Style Selector="ListBox.runner-list > ListBoxItem StackPanel.row-actions">
+        <Setter Property="Opacity" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.runner-list > ListBoxItem:pointerover StackPanel.row-actions,
+                     ListBox.runner-list > ListBoxItem:selected StackPanel.row-actions">
+        <Setter Property="Opacity" Value="1"/>
+    </Style>
+
+    <!-- Release Notes: the version timeline -->
+    <Style Selector="ListBox.timeline">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.timeline > ListBoxItem">
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+    </Style>
+    <Style Selector="ListBox.timeline > ListBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Surface.Card}"/>
+    </Style>
+    <Style Selector="ListBox.timeline > ListBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="ListBox.timeline > ListBoxItem:selected">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+
+    <!-- Scrollbars: thin, quiet thumbs -->
+    <Style Selector="ScrollBar /template/ Thumb">
+        <Setter Property="Background" Value="#3A3A42"/>
+    </Style>
+    <Style Selector="ScrollBar /template/ Thumb:pointerover">
+        <Setter Property="Background" Value="#62626C"/>
+    </Style>
+
+    <!-- Fluent's own expanders and menus on the launcher's surfaces -->
+    <Style Selector="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{StaticResource Surface.Dialog}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Strong}"/>
+        <Setter Property="CornerRadius" Value="10"/>
+    </Style>
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="#26262C"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Strong}"/>
+        <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="ProgressBar">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+        <Setter Property="Foreground" Value="{StaticResource Accent.Light}"/>
+        <Setter Property="BorderThickness" Value="0"/>
     </Style>
 </Styles>
