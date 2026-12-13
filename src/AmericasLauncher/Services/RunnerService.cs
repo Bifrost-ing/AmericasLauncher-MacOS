@@ -697,7 +697,12 @@ public sealed class RunnerService
             log("[!!] Invalid runner source folder. Check the runner ID and the runners folder in Settings.");
             return false;
         }
-        for (var part = new DirectoryInfo(Path.Combine(dir, ".git")); part != null; part = part.Parent)
+        // Only the folders the launcher made are checked: above the runners folder, a system link such as macOS's
+        // /tmp -> /private/tmp, or the user's own, is not a linked source folder.
+        var top = Path.TrimEndingDirectorySeparator(Path.GetFullPath(EffectiveRunnersRoot));
+        for (var part = new DirectoryInfo(Path.Combine(dir, ".git"));
+             part != null && !string.Equals(Path.TrimEndingDirectorySeparator(part.FullName), top, StringComparison.OrdinalIgnoreCase);
+             part = part.Parent)
         {
             if (part.LinkTarget == null && (!part.Exists || (part.Attributes & FileAttributes.ReparsePoint) == 0)) continue;
             log("[!!] Cannot update a linked source folder: " + part.FullName);
