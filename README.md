@@ -25,7 +25,8 @@ interface with [Avalonia](https://avaloniaui.net/) so it runs natively on Apple 
 
 | Stage | What | State |
 |---|---|---|
-| 1 | The full interface on macOS: Home, Launch, Port Status, Runners, Settings | ✅ Done |
+| 1 | The full interface on macOS: Home, Release Notes, Launch, Save, Folders, Port Status, Runners, Settings | ✅ Done |
+| 1 | The 3.0.0 interface of the Windows launcher: grouped sidebar that folds into an icon rail, banners, one grouped Settings column | ✅ Done (3.0.0) |
 | 2 | Installing, updating, starting and stopping Mac runners (MacBox GDK and its srt fork, WinMac, Palmera, BareMetalVI) through their own scripts | ✅ Done |
 | 2 | Port Status for Mac runners, from [MetalWatch-VI](https://metalwatch-vi.github.io/) | ✅ Done |
 | 2 | The interface in English, Ukrainian, Russian, French or Spanish | ✅ Done |
@@ -36,9 +37,15 @@ interface with [Avalonia](https://avaloniaui.net/) so it runs natively on Apple 
 
 What works on the Mac:
 
-- **Quick Play** on Home: pick a runner once (MacBox GDK is recommended and picked already) and its
-  settings, then it is just **Check Update**, **Build** and **Play**. The launcher opens on Home, with the
-  release notes beside Quick Play.
+- **The 3.0.0 interface**, as in the Windows launcher 3.0.0: a dark theme with one accent colour and a focus
+  ring on every control. The sidebar groups the pages (General, Play, Library, More) with an icon for each; its
+  menu button folds it into an icon rail and Launch's arrow folds the runner pages away (both are remembered).
+  GitHub, Questions & Requests and Quit (which asks first) are at the bottom, and the title bar names the open page.
+- **Quick Play** on Home: a banner over the game's own picture (`xbs_splash.png` from the Game Folder, else the
+  launcher's art). Pick a runner once (MacBox GDK is recommended and picked already) and its settings, then it is
+  just **Check Update**, **Build** and **Play**. Below it: the recommended runners for 16/18 GB and 24 GB Macs and
+  what is planned next.
+- **Release Notes:** every version on a timeline, the selected one in a reading pane.
 - **Install / Update** a Mac runner: the launcher first checks your Mac (Apple Silicon, macOS 15+, Rosetta 2,
   Xcode command line tools, Homebrew, Apple's Game Porting Toolkit `.dmg` in Downloads, 15 GB free) and tells you
   exactly what to install. Then it downloads the runner with git and runs its own setup, with the output in the
@@ -56,18 +63,19 @@ What works on the Mac:
   developers. A 16 GB M1 Pro measured 1.6 s a frame (0.62 fps) at about 1,800 draws.
 - **Game controllers:** Xbox pads work as they are. DualSense and DualShock 4 pads are set up to reach the game as
   Xbox pads (Wine's `DisableHidraw`), which the launcher does in the runner's Wine prefix before a launch.
-- **Runner pages:** every installed runner has its own line under Launch in the sidebar. Its page has
-  1. Get the runner (status, version, Install / Update, GitHub, Show in Finder), 2. Play (Launch, Xbox profile,
-  upscaler, launch options) and, for a runner with an F10 menu such as WinMac, 3. Game settings: the options of
-  that menu (resolution, frame-rate cap, upscaler, frame generation and more) in tabs, saved to the same
-  settings.ini.
+- **Runner pages:** every installed runner has its own line under Launch in the sidebar. Launch and the runner
+  pages share one layout: a banner with the runner's name, state and buttons (Launch, Update Source / Install,
+  Build, Xbox profile, upscaler; on a runner page also launch options, GitHub and Show in Finder) and a log that
+  follows new lines only while it is scrolled to the end. For a runner with an F10 menu such as WinMac, Game
+  settings holds the options of that menu (resolution, frame-rate cap, upscaler, frame generation and more) in
+  tabs, saved to the same settings.ini.
 - **Upscaler** per runner in Runner Settings: the game's own, AMD FSR (pick the folder with
   `amd_fidelityfx_upscaler_dx12.dll` in Settings), or Off. Palmera upscales with Apple's MetalFX by default (`PALMERA_FIDELITYFX_METALFX`, `PALMERA_METALFX_FG=0` turns frame generation off). MacBox GDK does its own upscaling with Apple's MetalFX:
   set `MACBOX_FIDELITYFX_METALFX` to `spatial` or `temporal` in its Launch Options (temporal resolves the
   dithered hair and glass that spatial leaves dotted).
 - **Language:** English, Ukrainian, Russian, French or Spanish, picked in Settings (logs and release notes stay
   in English).
-- **Port Status:** every public Apple Silicon effort as [MetalWatch-VI](https://metalwatch-vi.github.io/) ranks
+- **Port Status:** a leaderboard of every public Apple Silicon effort as [MetalWatch-VI](https://metalwatch-vi.github.io/) ranks
   it, from its JSON API (score, milestone, best fps, track, verification), with its changelog. When MetalWatch
   cannot be reached, [`data/mac-status.json`](data/mac-status.json) (kept by hand) is used.
   "What changed" shows that file's notes and each runner's latest commit from GitHub. Portwatch VI tracks only
@@ -75,20 +83,26 @@ What works on the Mac:
 - **Save:** pick a runner from the list and see its save folder in its Wine prefix (MacBox GDK, its srt fork,
   WinMac and the VIctory-based runners each keep their own), with a button to open it in Finder. **Mods** is not
   available yet: no Apple Silicon runner loads mods.
-- **Folders:** each runner's folder and build (branch and commit), with Add local folder (use a copy you already
+- **Folders:** one compact row per runner with a status dot: its folder and build (branch and commit), with Add local folder (use a copy you already
   have), Move folder (for example to another disk) and Open folder. Paths with spaces are refused, since Wine's
   build breaks on them.
 - **Launcher updates:** Settings > **Check for Updates** finds a newer Mac release here, and **Update Now**
   downloads it, checks its version and puts it in place of the old app, then opens it again. With **Auto Update**
   on, that happens as soon as the launcher opens.
-- **Settings:** game folder and executable, Custom Runner 1–3 (forks of Mac runners), launch options, storage.
+- **Settings:** one column of groups with jump links at the top: Launcher (updates, language, review before
+  build, pre-launch tips), Game (folder and executable), Runners (Custom Runner 1–3, forks of Mac runners),
+  Launch Options and Storage & Cache.
   Runners are installed in `~/AmericasLauncher/runners` (a path without spaces, which Wine needs); settings in
   `~/Library/Application Support/AmericasLauncher`.
 
 This fork leaves out what only makes sense on a Windows PC: the Windows runners, the Nvidia - VIctory page, the
 AMD / Nvidia graphics card choice, `winget`, Visual Studio Build Tools and the D3D12 Agility SDK.
 
+![A runner page](docs/images/mac/runnerpage.png)
+
 ![Settings](docs/images/mac/settings.png)
+
+![Release Notes](docs/images/mac/releasenotes.png)
 
 ## Mac runners
 
@@ -177,7 +191,7 @@ More in [src/AmericasLauncher.Mac/README.md](src/AmericasLauncher.Mac/README.md)
 | `src/AmericasLauncher.Mac/Mac` | Mac runner support: runner list, Mac checks, installer, launcher, Port Status data |
 | `data/mac-status.json` | Port Status' own notes ("What changed") and its runner list when MetalWatch-VI cannot be reached |
 | `tests/AmericasLauncher.Mac.Tests` | Tests for the Mac app (headless, no network; a fake runner stands in for the real one) |
-| `release-notes` | The Mac version's release notes, shown on the Home page |
+| `release-notes` | The Mac version's release notes, shown on the Release Notes page |
 
 ## Credits
 
