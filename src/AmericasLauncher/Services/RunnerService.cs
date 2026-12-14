@@ -437,7 +437,7 @@ public sealed class RunnerService
 
             var lines = new List<string>();
             var code = await ProcessRunner.RunAsync(
-                "git", $"ls-remote \"{p.GitUrl}\" HEAD", null,
+                "git", $"ls-remote \"{p.GitUrl}\" {(string.IsNullOrWhiteSpace(p.Branch) ? "HEAD" : "refs/heads/" + p.Branch.Trim())}", null,
                 s => { lock (lines) lines.Add(s); }, cts.Token);
             if (code != 0) return UpdateStatus.Unknown;
 
@@ -470,7 +470,7 @@ public sealed class RunnerService
 
             var lines = new List<string>();
             var code = await ProcessRunner.RunAsync(
-                "git", $"ls-remote \"{p.GitUrl}\" HEAD", null,
+                "git", $"ls-remote \"{p.GitUrl}\" {(string.IsNullOrWhiteSpace(p.Branch) ? "HEAD" : "refs/heads/" + p.Branch.Trim())}", null,
                 s => { lock (lines) lines.Add(s); }, cts.Token);
 
             if (code != 0)
@@ -806,9 +806,11 @@ public sealed class RunnerService
                 log("[!!] git fetch failed.");
                 return false;
             }
-            // Determine the upstream tracking branch (e.g. origin/main or origin/master)
-            var trackResult = await ProcessRunner.RunAndCaptureAsync("git", "rev-parse --abbrev-ref --symbolic-full-name @{u}", dir, ct);
-            var upstream = string.IsNullOrWhiteSpace(trackResult) ? "origin/HEAD" : trackResult.Trim();
+            var upstream = await UpstreamOfAsync(p, dir, log, ct);
+            if (upstream == null) return false;
+            // The launcher's own patches are uncommitted changes: take them off first, so a new
+            // upstream revision of the same files does not count as a conflicting local change.
+            await UnapplyPatchesAsync(p, dir, ct);
             if (!await SwitchSourceRevisionAsync(dir, upstream, log, ct)) return false;
         }
         else
@@ -844,6 +846,51 @@ public sealed class RunnerService
 
         if (reviewStep) log($"Review the source in {dir}, then click 'Build'.");
         return true;
+    }
+
+    /// <summary>
+    /// The remote revision the source is updated to: the runner's branch when it names one, else the
+    /// branch's upstream, else the remote's default branch. A local branch without an upstream, or a
+    /// clone without origin/HEAD (a single-branch clone), no longer stops the update.
+    /// </summary>
+    private static async Task<string?> UpstreamOfAsync(RunnerProfile p, string dir, Action<string> log, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(p.Branch))
+        {
+            var branch = p.Branch.Trim();
+            // A single-branch clone fetches only its own branch: make sure this one is fetched too.
+            if (await ProcessRunner.RunAsync("git", $"rev-parse --verify --quiet refs/remotes/origin/{branch}", dir, _ => { }, ct) != 0
+                && await ProcessRunner.RunAsync("git", $"fetch origin +refs/heads/{branch}:refs/remotes/origin/{branch}", dir, log, ct) != 0)
+            {
+                log($"[!!] Branch {branch} was not found in {p.GitUrl}.");
+                return null;
+            }
+            return $"origin/{branch}";
+        }
+        var tracked = (await ProcessRunner.RunAndCaptureAsync("git", "rev-parse --abbrev-ref --symbolic-full-name @{u}", dir, ct)).Trim();
+        if (tracked.StartsWith("origin/", StringComparison.Ordinal)) return tracked;
+        if (await ProcessRunner.RunAsync("git", "rev-parse --verify --quiet refs/remotes/origin/HEAD", dir, _ => { }, ct) == 0)
+            return "origin/HEAD";
+        // No origin/HEAD: ask the remote for its default branch.
+        if (await ProcessRunner.RunAsync("git", "remote set-head origin --auto", dir, log, ct) == 0
+            && await ProcessRunner.RunAsync("git", "rev-parse --verify --quiet refs/remotes/origin/HEAD", dir, _ => { }, ct) == 0)
+            return "origin/HEAD";
+        log("[!!] Could not find the remote branch to update from. Check the repository URL.");
+        return null;
+    }
+
+    /// <summary>Takes the launcher's patches back off the source, where they are applied.</summary>
+    private static async Task UnapplyPatchesAsync(RunnerProfile p, string dir, CancellationToken ct)
+    {
+        foreach (var name in Enumerable.Reverse(p.Patches))
+        {
+            var patch = Path.Combine(PatchesDir, name);
+            if (!File.Exists(patch)) continue;
+            // Only when the patch is applied in the working tree but not in the index (not committed).
+            if (await ProcessRunner.RunAsync("git", $"apply --check --reverse \"{patch}\"", dir, _ => { }, ct) == 0
+                && await ProcessRunner.RunAsync("git", $"apply --check --reverse --cached \"{patch}\"", dir, _ => { }, ct) != 0)
+                await ProcessRunner.RunAsync("git", $"apply --reverse --whitespace=nowarn \"{patch}\"", dir, _ => { }, ct);
+        }
     }
 
     /// <summary>Folder with the launcher's own runner patches (Data/patches next to the app).</summary>
