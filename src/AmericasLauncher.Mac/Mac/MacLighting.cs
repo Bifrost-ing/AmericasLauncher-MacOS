@@ -26,7 +26,7 @@ public static class MacLighting
         new("0", "No rays", "0",
             "Even fill light without ray tracing. Usually the fastest overall."),
         new("1", "Hardware rays", "1",
-            "The title's ray-traced lighting on the Mac GPU's ray-tracing hardware, with the bundled tracing pack. Needs M3 or newer."),
+            "The title's ray-traced lighting on the Mac GPU's ray-tracing hardware, with the bundled tracing pack. Needs M3 or newer. Keep the render scale at Balanced (58%): above it the GPU can stall in heavy foliage scenes (known issue on a 24 GB M5 Pro)."),
         new("compute", "Compute rays", "compute",
             "The title's own ray programs as translated compute. Slower, but works without ray-tracing hardware."),
         new("hybrid", "Hybrid (experimental)", "hybrid",
