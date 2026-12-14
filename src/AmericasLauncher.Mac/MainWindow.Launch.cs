@@ -72,7 +72,7 @@ public partial class MainWindow
         UpdateConsoleState();
         UpdateUpscalerState();
         UpdateMemoryState();
-        UpdateRayTracingState();
+        UpdateRayTracingState(); UpdateLightingState();
         UpdateBenchButton();
         UpdateRunnerLegendAndButtons(Selected);
         _ = RefreshVersionAsync();
@@ -89,7 +89,7 @@ public partial class MainWindow
             UpdateConsoleState();
             UpdateUpscalerState();
             UpdateMemoryState();
-            UpdateRayTracingState();
+            UpdateRayTracingState(); UpdateLightingState();
             UpdateBenchButton();
             UpdateRunnerLegendAndButtons(Selected);
             _ = RefreshVersionAsync();
@@ -216,7 +216,7 @@ public partial class MainWindow
         _macSettings.Save();
         UpdateUpscalerState();
         UpdateMemoryState();
-        UpdateRayTracingState();
+        UpdateRayTracingState(); UpdateLightingState();
         if (next == "fsr" && string.IsNullOrWhiteSpace(_macSettings.FidelityFxDir))
             Log("[!] FSR needs the folder with amd_fidelityfx_upscaler_dx12.dll (Settings > Custom Directories).");
     }
@@ -260,7 +260,7 @@ public partial class MainWindow
             UpdateConsoleState();
         }
         UpdateMemoryState();
-        UpdateRayTracingState();
+        UpdateRayTracingState(); UpdateLightingState();
         UpdateRecommendedText();
         if (!_config.UseRecommended)
             Log("[!] The memory profile is part of the recommended settings, which are off (Settings > Recommended Settings).");
@@ -287,7 +287,44 @@ public partial class MainWindow
         if (Selected is not { } profile || _catalog.Extras(profile).RayTracingEnv.Length == 0) return;
         if (!_macSettings.RayTracingOff.Remove(profile.Id)) _macSettings.RayTracingOff.Add(profile.Id);
         _macSettings.Save();
-        UpdateRayTracingState();
+        UpdateRayTracingState(); UpdateLightingState();
+    }
+
+    // ---- Lighting (WinMac, its RAYS switch) ----------------------------------------------------------------------
+
+    /// <summary>The Apple chip's brand string ("Apple M5 Pro"), read once.</summary>
+    private static readonly Lazy<string> ChipBrand = new(() => MacMemory.SysctlString("machdep.cpu.brand_string"));
+
+    /// <summary>The lighting environment for a start of <paramref name="p"/>: null for a runner without the choice.</summary>
+    private static IReadOnlyDictionary<string, string>? LightingEnvFor(RunnerProfile p) =>
+        !MacLighting.Supports(p) ? null : MacLighting.Env(MacSettings.Load().LightingChoiceFor(p), MacMemory.PhysicalBytes, ChipBrand.Value);
+
+    /// <summary>The Lighting button: shown for WinMac only. "auto" follows this Mac (hardware rays on an M3 or newer
+    /// with more than 20 GB, else no rays); the other choices are WinMac's own lighting modes. Applies at the next start.</summary>
+    private void UpdateLightingState()
+    {
+        var supported = Selected is { } p && MacLighting.Supports(p);
+        LightingButton.IsVisible = supported;
+        LightingButton.IsEnabled = supported;
+        if (!supported || Selected is not { } profile) return;
+        var choice = _macSettings.LightingChoiceFor(profile);
+        LightingButton.Content = $"Lighting: {MacLighting.LabelOf(choice, MacMemory.PhysicalBytes, ChipBrand.Value)}";
+        ToolTip.SetTip(LightingButton,
+            "Click to cycle WinMac's lighting: auto (by this Mac's chip and memory), No rays, Hardware rays, " +
+            "Compute rays or Hybrid (experimental). It sets RAYS at the next start; a RAYS in your Launch Options wins.");
+    }
+
+    private void Lighting_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || !MacLighting.Supports(profile)) return;
+        var choices = new List<string> { MacLighting.Auto };
+        choices.AddRange(MacLighting.Modes.Select(m => m.Key));
+        var current = _macSettings.LightingChoiceFor(profile);
+        var next = choices[(choices.IndexOf(current) + 1) % choices.Count];
+        if (next == MacLighting.Auto) _macSettings.Lighting.Remove(profile.Id);
+        else _macSettings.Lighting[profile.Id] = next;
+        _macSettings.Save();
+        UpdateLightingState();
     }
 
     private void Console_Click(object? sender, RoutedEventArgs e)

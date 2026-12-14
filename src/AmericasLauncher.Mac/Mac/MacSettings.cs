@@ -22,6 +22,10 @@ public sealed class MacSettings
     /// <summary>Runners whose ray tracing is turned off with the Ray tracing button (it is on for every other).</summary>
     public HashSet<string> RayTracingOff { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Runner id -> the WinMac lighting choice ("auto", "0", "1", "compute" or "hybrid"); a runner that is not
+    /// here follows this Mac ("auto").</summary>
+    public Dictionary<string, string> Lighting { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The folder with amd_fidelityfx_upscaler_dx12.dll, or "" when not set.</summary>
     public string FidelityFxDir { get; set; } = "";
 
@@ -45,6 +49,7 @@ public sealed class MacSettings
                 s.Upscaler = new Dictionary<string, string>(s.Upscaler ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.MemoryProfile = new Dictionary<string, string>(s.MemoryProfile ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.RayTracingOff = new HashSet<string>(s.RayTracingOff ?? new(), StringComparer.OrdinalIgnoreCase);
+                s.Lighting = new Dictionary<string, string>(s.Lighting ?? new(), StringComparer.OrdinalIgnoreCase);
                 s.FidelityFxDir ??= "";
                 s.ToolkitDmg ??= "";
                 return s;
@@ -72,6 +77,10 @@ public sealed class MacSettings
     /// <summary>The memory profile picked for <paramref name="p"/>: one it has settings for, else "auto".</summary>
     public string MemoryChoiceFor(RunnerProfile p) =>
         MemoryProfile.TryGetValue(p.Id, out var key) && MacMemory.ProfilesOf(p).Contains(key) ? key : "auto";
+
+    /// <summary>The lighting choice saved for <paramref name="p"/>: "auto" unless it picked one of WinMac's modes.</summary>
+    public string LightingChoiceFor(RunnerProfile p) =>
+        MacLighting.Normalize(Lighting.GetValueOrDefault(p.Id));
 
     /// <summary>The memory profile whose recommended settings <paramref name="p"/> starts with on a Mac with
     /// <paramref name="bytes"/>: the one picked, else the one for this Mac's memory.</summary>

@@ -23,7 +23,7 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         RunnerProfile p, string gameFolder, string gameExe, Action<string> log, Action? onExited,
         RunnerLaunchOptions? options, string consoleMode, string upscaler, string fidelityFxDir, bool useRecommended,
         Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null, string? memoryKey = null,
-        bool rayTracing = true)
+        bool rayTracing = true, IReadOnlyDictionary<string, string>? lightingEnv = null)
     {
         if (!catalog.IsInstalled(p)) throw new InvalidOperationException($"{p.Name} is not installed yet.");
         if (!Directory.Exists(gameFolder)) throw new InvalidOperationException("Game folder not found: " + gameFolder);
@@ -41,6 +41,9 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
             foreach (var e in preset.Env) merged.Env[e.Name] = e.Value;
             merged.ExtraArgs = preset.Args ?? "";
         }
+        // WinMac's lighting choice (RAYS): over the recommended preset, under the user's own Launch Options.
+        if (lightingEnv != null)
+            foreach (var (name, value) in lightingEnv) merged.Env[name] = value;
         if (options != null)
         {
             foreach (var (name, value) in options.Env) merged.Env[name] = value;
@@ -91,6 +94,8 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         if (options is { IsEmpty: false })
             log($"Your launch options for {p.Name}: {options.Env.Count} environment variable(s)" +
                 (string.IsNullOrWhiteSpace(options.ExtraArgs) ? "" : $", extra arguments: {options.ExtraArgs.Trim()}"));
+        if (lightingEnv != null && lightingEnv.TryGetValue("RAYS", out var rays))
+            log($"Lighting: RAYS={rays}");
         if (rtEnv.Length > 0)
             log(rayTracing ? "Ray tracing: ON" : $"Ray tracing: OFF ({rtEnv}=0)");
         if (catalog.SupportsConsole(p))

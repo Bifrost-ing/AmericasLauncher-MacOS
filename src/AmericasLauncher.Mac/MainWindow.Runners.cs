@@ -228,7 +228,8 @@ public partial class MainWindow
                 }),
                 extraEnv: benchEnv,
                 memoryKey: GpuKey,
-                rayTracing: !_macSettings.RayTracingOff.Contains(profile.Id));
+                rayTracing: !_macSettings.RayTracingOff.Contains(profile.Id),
+                lightingEnv: LightingEnvFor(profile));
 
             if (!ReferenceEquals(_launchCts, cts))   // Stop was clicked while it was starting
             {

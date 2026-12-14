@@ -340,6 +340,8 @@
                                                     Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Memory_Click"/>
                                             <Button x:Name="RayTracingButton" Classes="patriot-blue-button banner-button" Content="Ray tracing: ON"
                                                     Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="RayTracing_Click"/>
+                                            <Button x:Name="LightingButton" Classes="patriot-blue-button banner-button" Content="Lighting: auto"
+                                                    Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Lighting_Click"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Grid>
@@ -435,6 +437,10 @@
                                                 Content="{Binding #RayTracingButton.Content}"
                                                 IsVisible="{Binding #RayTracingButton.IsVisible}"
                                                 IsEnabled="{Binding #RayTracingButton.IsEnabled}" Click="RayTracing_Click"/>
+                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
+                                                Content="{Binding #LightingButton.Content}"
+                                                IsVisible="{Binding #LightingButton.IsVisible}"
+                                                IsEnabled="{Binding #LightingButton.IsEnabled}" Click="Lighting_Click"/>
                                         <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
                                                 Content="{Binding #BenchButton.Content}"
                                                 IsVisible="{Binding #BenchButton.IsVisible}"
