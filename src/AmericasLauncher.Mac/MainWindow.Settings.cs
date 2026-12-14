@@ -171,7 +171,7 @@ public partial class MainWindow
     // ---- Game settings (the runner's F10 menu) ----------------------------------------------------------------
 
     /// <summary>The tab of the Game Settings card last picked; kept while the runner changes.</summary>
-    private string _gameSettingsTab = "Picture";
+    private string _gameSettingsTab = "";
 
     /// <summary>The selected runner's F10 menu options, read from and written to its settings.ini: in tabs and
     /// sections like the Windows launcher's runner settings, a tile each (its name, its values, when it takes
@@ -181,12 +181,12 @@ public partial class MainWindow
     {
         GameSettingsPanel.Children.Clear();
         GameSettingsStatusText.Text = "";
-        GameSettingsCard.IsVisible = false;   // a runner page shows it only for a runner with the F10 menu
+        RunnerPageGameSettingsButton.IsVisible = false;   // a runner page shows it only for a runner with the F10 menu
         if (Selected is not { } profile) return;
         var known = MacGameSettings.For(profile);
         var path = MacGameSettings.FilePath(profile, _catalog.Extras(profile));
         if (known.Count == 0 || path is null) return;
-        GameSettingsCard.IsVisible = true;
+        RunnerPageGameSettingsButton.IsVisible = true;
         // Only the options tried on a Mac: the title's own [untested] ones could stop it or spoil the picture
         // (Vodka macOS shows them all, as its F10 menu does, under a heading that says they are untested).
         var untested = MacGameSettings.ShowsUntested(profile);
@@ -195,8 +195,10 @@ public partial class MainWindow
         if (entries.Count == 0)
             entries = known.Select(o => new GameSettingEntry("picture", o.Key, o.Label, "", o.Choices, true)).ToList();
         var values = MacGameSettings.Read(path);
-        var byTab = entries.GroupBy(e => MacGameSettings.Place(e).Tab).ToDictionary(g => g.Key, g => g.ToList());
-        var tabs = MacGameSettings.Tabs.Where(byTab.ContainsKey).Concat(byTab.Keys.Except(MacGameSettings.Tabs)).ToList();
+        var place = MacGameSettings.PlacerFor(profile);
+        var byTab = entries.GroupBy(e => place(e).Tab).ToDictionary(g => g.Key, g => g.ToList());
+        var order = MacGameSettings.TabsFor(profile);
+        var tabs = order.Where(byTab.ContainsKey).Concat(byTab.Keys.Except(order)).ToList();
         if (!tabs.Contains(_gameSettingsTab)) _gameSettingsTab = tabs[0];
 
         var bar = new WrapPanel();
@@ -212,14 +214,14 @@ public partial class MainWindow
             {
                 if (segment.IsChecked != true) return;
                 _gameSettingsTab = tab;
-                host.Content = GameSettingsTab(byTab[tab], values, path);
+                host.Content = GameSettingsTab(byTab[tab], values, path, place);
             };
             bar.Children.Add(segment);
         }
         var barBorder = new Border { Child = bar, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 6) };
         barBorder.Classes.Add("segment-bar");
         GameSettingsPanel.Children.Add(barBorder);
-        host.Content = GameSettingsTab(byTab[_gameSettingsTab], values, path);
+        host.Content = GameSettingsTab(byTab[_gameSettingsTab], values, path, place);
         GameSettingsPanel.Children.Add(host);
         GameSettingsStatusText.Text = File.Exists(path)
             ? MacLocalizer.T("File: " + path)
@@ -227,10 +229,11 @@ public partial class MainWindow
     }
 
     /// <summary>One tab of the Game Settings card: its sections, each a header over a row of tiles.</summary>
-    private Control GameSettingsTab(List<GameSettingEntry> entries, Dictionary<string, string> values, string path)
+    private Control GameSettingsTab(List<GameSettingEntry> entries, Dictionary<string, string> values, string path,
+        Func<GameSettingEntry, (string Tab, string Section)> place)
     {
         var content = new StackPanel();
-        foreach (var section in entries.GroupBy(e => MacGameSettings.Place(e).Section))
+        foreach (var section in entries.GroupBy(e => place(e).Section))
         {
             content.Children.Add(new TextBlock
             {

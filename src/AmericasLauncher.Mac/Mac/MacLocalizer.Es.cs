@@ -435,5 +435,29 @@ Where the game is ||| Dónde está el juego
 The runner for Quick Play (MacBox GDK is recommended) ||| El runner para Quick Play (se recomienda MacBox GDK)
 No game folder chosen yet. ||| Aún no se eligió la carpeta del juego.
 Game folder: {0} ||| Carpeta del juego: {0}
+# ---- game settings pop-up and larp tabs
+Game Settings ||| Ajustes del juego
+Close ||| Cerrar
+Display ||| Pantalla
+HUD and stats ||| HUD y estadísticas
+Memory ||| Memoria
+Quality ||| Calidad
+Shadows ||| Sombras
+Textures ||| Texturas
+Upscaler ||| Escalador
+Detail ||| Detalle
+Latency ||| Latencia
+HDR10 ||| HDR10
+Menu ||| Menú
+Other ||| Otros
+Mouse ||| Ratón
+Camera ||| Cámara
+Vehicle ||| Vehículo
+Controller ||| Mando
+On-screen indicators ||| Indicadores en pantalla
+Performance panels ||| Paneles de rendimiento
+Small panel ||| Panel pequeño
+Memory budgets ||| Presupuestos de memoria
+Pipeline cache ||| Caché de pipelines
 """;
 }

@@ -59,6 +59,18 @@ public class MacRunnerUninstallTests : IDisposable
     public void Nothing_To_Remove_Without_A_Source_Folder() => Assert.False(MacRunnerUninstall.CanUninstall(_p));
 
     [Fact]
+    public void Larp_Settings_Follow_The_Windows_Tabs()
+    {
+        var shown = new GameSettingEntry("picture", "upscaler_mode", "Upscaler mode", "", ["quality"], true);
+        Assert.Equal(("Upscaling", "Upscaler"), MacGameSettings.PlaceLarp(shown));
+        Assert.Equal(("Frames", "Latency"), MacGameSettings.PlaceLarp(shown with { Key = "reflex" }));
+        Assert.Equal(("Shadows", MacGameSettings.Untested), MacGameSettings.PlaceLarp(shown with { Section = "untested", Key = "local_shadow_quality" }));
+        Assert.Equal(("Display", "Other"), MacGameSettings.PlaceLarp(shown with { Key = "something_new" }));
+        Assert.Equal("Display", MacGameSettings.LarpTabs[0]);
+        Assert.Equal("Water and volumetrics", MacGameSettings.LarpTabs[^1]);
+    }
+
+    [Fact]
     public void Console_Is_Series_S_Unless_The_Ini_Says_Series_X()
     {
         const string ini = "config/macos.ini";

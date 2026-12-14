@@ -117,7 +117,10 @@ public class FoldersAndSidebarTests
         var w = Open();
         Assert.False(w.SidebarCollapsed);
         w.ApplySidebarCollapsed(true);
-        Assert.True(w.FindControl<Border>("SidebarPanel")!.Width < 100);
+        // The width animates (0.18 s, as in the Windows launcher), so the test checks the state and the transition
+        // rather than the width of the first frame.
+        Assert.True(w.SidebarCollapsed);
+        Assert.Contains(w.FindControl<Border>("SidebarPanel")!.Transitions!, t => t is Avalonia.Animation.DoubleTransition { Property.Name: "Width" });
         var label = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(w.FindControl<RadioButton>("HomeNavButton")!)
             .OfType<TextBlock>().First(t => t.Classes.Contains("nav-label"));
         Assert.False(label.IsVisible);

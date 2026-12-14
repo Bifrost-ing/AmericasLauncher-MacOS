@@ -216,6 +216,65 @@ public static class MacGameSettings
         return ("Lighting and effects", Untested);
     }
 
+    // ---- The larp family's layout: the Windows launcher's tabs for LarpCity runners (Controls/LarpCitySettingsTabs.cs) ----
+
+    private static readonly (string Tab, string Section, string Keys)[] LarpLayout =
+    [
+        ("Display", "Output", "monitor console display_mode resolution frame_rate sync_interval stretch"),
+        ("Display", "Picture", "gamma exposure"),
+        ("Display", "HDR10", "hdr"),
+        ("Display", "Language", "language"),
+        ("Display", "Menu", "style see text"),
+        ("Display", "Other", ""),
+        ("Controls", "Mouse", "enabled sensitivity mouse_sensitivity ads_sensitivity invert_y wheel_invert lmb_melee stick_drag_range walk_scale"),
+        ("Controls", "Camera", "first_person vehicle_auto_center"),
+        ("Controls", "Vehicle", "keyboard_driving flight_mouse"),
+        ("Controls", "Controller", "controls prompts ds_triggers ds_trigger_strength ds_lightbar ds_haptics haptics_gain"),
+        ("HUD and stats", "On-screen indicators", "advisor"),
+        ("HUD and stats", "Performance panels", "perf_overlay panel_corner panel_scale panel_opacity panel_color"),
+        ("HUD and stats", "Small panel", "panel_small_detail"),
+        ("Memory", "Memory budgets", "stream_budget card_budget shader_heap nvapi_cvv"),
+        ("Memory", "Pipeline cache", ""),
+        ("Upscaling", "Upscaler", "upscaler scaling_mode upscaler_mode upscaler_sharpening"),
+        ("Upscaling", "Detail", "taa texture_detail"),
+        ("Frames", "Frame generation", "frame_generation frame_generator fg_backend"),
+        ("Frames", "Latency", "reflex"),
+        ("Frames", "Motion blur", "motion_blur motion_blur_limit motion_blur_scale"),
+        ("Quality", "", ""), ("Shadows", "", ""), ("Textures", "", ""), ("Water and volumetrics", "", ""),
+    ];
+
+    /// <summary>The tabs of the larp family (Vodka macOS), in the Windows launcher's order.</summary>
+    public static readonly string[] LarpTabs = LarpLayout.Select(r => r.Tab).Distinct().ToArray();
+
+    /// <summary>Where an option goes for a larp-family runner: the Windows launcher's tab and section.</summary>
+    public static (string Tab, string Section) PlaceLarp(GameSettingEntry e)
+    {
+        var k = e.Key.ToLowerInvariant();
+        if (e.Section == "untested")
+        {
+            if (k.Contains("shadow") || k.StartsWith("rt_", StringComparison.Ordinal) || k == "bvh_quality") return ("Shadows", Untested);
+            if (k.StartsWith("water", StringComparison.Ordinal) || k.StartsWith("volumetrics", StringComparison.Ordinal))
+                return ("Water and volumetrics", Untested);
+            if (k.StartsWith("tex", StringComparison.Ordinal) || k.Contains("lod") || k.Contains("texture") || k.Contains("mip")
+                || k.Contains("cull") || k.Contains("decoration") || k == "object_detail_distance")
+                return ("Textures", Untested);
+            return ("Quality", Untested);
+        }
+        if (e.Section == "layer") return ("Memory", "Pipeline cache");
+        foreach (var (tab, section, keys) in LarpLayout)
+            if (keys.Length > 0 && keys.Split(' ').Contains(k)) return (tab, section);
+        return ("Display", "Other");
+    }
+
+    /// <summary>The placement and tab order for a runner: the larp family's, or the MacBox/WinMac one.</summary>
+    public static Func<GameSettingEntry, (string Tab, string Section)> PlacerFor(RunnerProfile p) =>
+        UsesLarpLayout(p) ? PlaceLarp : Place;
+
+    public static IReadOnlyList<string> TabsFor(RunnerProfile p) => UsesLarpLayout(p) ? LarpTabs : Tabs;
+
+    /// <summary>Vodka macOS is the larp family: its tabs follow the Windows launcher's LarpCity runner settings.</summary>
+    public static bool UsesLarpLayout(RunnerProfile p) => DataName(p) == "vodka-macos";
+
     /// <summary>The section title of the options the runner has not checked.</summary>
     public const string Untested = "Untested: the title reads these, their effect on a Mac is not known yet";
 

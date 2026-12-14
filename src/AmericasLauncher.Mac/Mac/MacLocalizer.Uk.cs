@@ -435,5 +435,29 @@ Where the game is ||| Де гра
 The runner for Quick Play (MacBox GDK is recommended) ||| Раннер для швидкої гри (рекомендовано MacBox GDK)
 No game folder chosen yet. ||| Папку з грою ще не обрано.
 Game folder: {0} ||| Папка з грою: {0}
+# ---- game settings pop-up and larp tabs
+Game Settings ||| Налаштування гри
+Close ||| Закрити
+Display ||| Екран
+HUD and stats ||| HUD і статистика
+Memory ||| Пам'ять
+Quality ||| Якість
+Shadows ||| Тіні
+Textures ||| Текстури
+Upscaler ||| Апскейлер
+Detail ||| Деталізація
+Latency ||| Затримка
+HDR10 ||| HDR10
+Menu ||| Меню
+Other ||| Інше
+Mouse ||| Миша
+Camera ||| Камера
+Vehicle ||| Транспорт
+Controller ||| Контролер
+On-screen indicators ||| Індикатори на екрані
+Performance panels ||| Панелі продуктивності
+Small panel ||| Мала панель
+Memory budgets ||| Ліміти пам'яті
+Pipeline cache ||| Кеш конвеєрів
 """;
 }

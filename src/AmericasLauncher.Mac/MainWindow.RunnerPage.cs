@@ -149,4 +149,28 @@ public partial class MainWindow
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log("[!!] " + ex.Message); }
         UpdateConsoleCard(profile);
     }
+
+    // ---- Game Settings pop-up (as in the Windows launcher: the settings move into a window and back) -------------
+
+    private async void RunnerPageGameSettings_Click(object? sender, RoutedEventArgs e)
+    {
+        UpdateGameSettings();   // read the file again: the game or its menu may have written it since
+        var host = (Border)GameSettingsCard;
+        if (GameSettingsBody.Parent != host) return;   // already in a pop-up
+        host.Child = null;
+        var win = NewDialog(MacLocalizer.T("Game Settings"), 860, 700);
+        GameSettingsBody.Margin = new Avalonia.Thickness(4, 0, 12, 0);
+        var close = DialogButton(MacLocalizer.T("Close"), primary: true);
+        close.Click += (_, _) => win.Close();
+        var scroll = new ScrollViewer { Content = GameSettingsBody, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
+        win.Content = DialogLayout([scroll], close);
+        try { await win.ShowDialog(this); }
+        finally
+        {
+            scroll.Content = null;   // let go of the body before it goes back to its host
+            win.Content = null;
+            GameSettingsBody.Margin = default;
+            host.Child = GameSettingsBody;
+        }
+    }
 }
