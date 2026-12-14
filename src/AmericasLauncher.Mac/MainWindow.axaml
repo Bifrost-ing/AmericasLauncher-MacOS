@@ -382,7 +382,7 @@
 
                 <!-- VIEW: RUNNER (a sub-page of Launch). The same banner as Launch, then the runner's hints and game
                      settings, then the log. Its buttons are the Launch page's, mirrored by binding. -->
-                <Grid x:Name="RunnerView" IsVisible="False" Margin="28,24,28,24" RowDefinitions="Auto,*,Auto">
+                <Grid x:Name="RunnerView" IsVisible="False" Margin="28,24,28,24" RowDefinitions="Auto,*">
                     <Border x:Name="RunnerBanner" Grid.Row="0" CornerRadius="16" Height="290" ClipToBounds="True"
                             Background="{StaticResource Surface.Card}">
                         <Grid>
@@ -423,7 +423,21 @@
                                         <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
                                                 Content="{Binding #InstallButton.Content}"
                                                 IsEnabled="{Binding #InstallButton.IsEnabled}" Click="Install_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
+                                        <Grid x:Name="RunnerPageConsoleCard" Width="200" Height="44" Margin="0,0,8,8" IsVisible="False"
+                                              ToolTip.Tip="The console the game sees. Series S runs fastest; Series X is more demanding (more CPU and memory). Takes effect at the next start.">
+                                            <Border CornerRadius="22" Background="{StaticResource Surface.Input}" BorderBrush="{StaticResource Border.Input}" BorderThickness="1"/>
+                                            <Border x:Name="RunnerPageSeriesThumb" CornerRadius="18" Width="96" Height="36" Margin="3,0" HorizontalAlignment="Left"
+                                                    Background="{StaticResource Accent.Light}" IsHitTestVisible="False"/>
+                                            <Grid ColumnDefinitions="*,*">
+                                                <Button x:Name="RunnerPageSeriesS" Grid.Column="0" Background="Transparent" BorderThickness="0" Padding="0"
+                                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                        Foreground="{StaticResource Text.OnHero}" FontWeight="SemiBold" Content="Series S" Tag="series-s" Click="RunnerPageConsole_Click"/>
+                                                <Button x:Name="RunnerPageSeriesX" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="0"
+                                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                        Foreground="{StaticResource Text.OnHero}" FontWeight="SemiBold" Content="Series X" Tag="series-x" Click="RunnerPageConsole_Click"/>
+                                            </Grid>
+                                        </Grid>
+                                        <Button x:Name="RunnerPageConsoleButton" Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
                                                 Content="{Binding #ConsoleButton.Content}"
                                                 IsEnabled="{Binding #ConsoleButton.IsEnabled}" Click="Console_Click"/>
                                         <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
@@ -445,6 +459,9 @@
                                                 Content="{Binding #BenchButton.Content}"
                                                 IsVisible="{Binding #BenchButton.IsVisible}"
                                                 IsEnabled="{Binding #BenchButton.IsEnabled}" Click="Bench_Click"/>
+                                        <Button x:Name="RunnerPageUninstallButton" Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
+                                                Content="Uninstall" IsVisible="False" Click="RunnerPageUninstall_Click"
+                                                ToolTip.Tip="Removes this runner's source and build. Your saves, data and settings stay; a copy you added yourself is never touched."/>
                                     </WrapPanel>
                                 </StackPanel>
                                 <!-- Top right: the runner's links -->
@@ -502,16 +519,16 @@
                                     </StackPanel>
                                 </Expander>
                             </Border>
+
+                        <!-- The log: the Launch page's, mirrored -->
+                        <Border Height="200" Classes="console" Margin="0,12,0,0">
+                            <TextBox x:Name="RunnerPageLog" Classes="log-box" IsReadOnly="True" TextWrapping="Wrap"
+                                     AcceptsReturn="True" Text="{Binding #LogBox.Text}"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     FontFamily="Menlo" FontSize="12.5" Padding="12,10"/>
+                        </Border>
                         </StackPanel>
                     </ScrollViewer>
-
-                    <!-- The log: the Launch page's, mirrored -->
-                    <Border Grid.Row="2" Height="200" Classes="console" Margin="0,12,0,0">
-                        <TextBox x:Name="RunnerPageLog" Classes="log-box" IsReadOnly="True" TextWrapping="Wrap"
-                                 AcceptsReturn="True" Text="{Binding #LogBox.Text}"
-                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 FontFamily="Menlo" FontSize="12.5" Padding="12,10"/>
-                    </Border>
                 </Grid>
 
                 <!-- VIEW: HOME. A banner with Quick Play over the game's picture, then the recommended runners and what

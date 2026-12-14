@@ -43,6 +43,7 @@ public partial class MainWindow : Window
         InitLauncherUpdates();
         UpdateOneClickState();
         InitLanguage();
+        InitWelcome();
         UpdateTitleSection(HomeNavButton);
         InitSidebar();
         UpdateBannerArt();

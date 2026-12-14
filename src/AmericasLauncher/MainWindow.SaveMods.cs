@@ -123,7 +123,6 @@ public partial class MainWindow
         RefreshAchievementsPanel();
         RefreshRadioPanel();
         RefreshTrueKeysPanel();
-        RefreshMfgPanel();
         // The mods folder is never created here: it appears only when the runner makes it (or on install).
         _modsFolder = Path.Combine(VictoryHome(), "mods");
         ModsPathBox.Text = _modsFolder;
@@ -175,7 +174,7 @@ public partial class MainWindow
     private void ModsCommunityRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
 
     private void ModsCommunityClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity); _config.AchievementsInstalled.Remove("Community"); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyCommunity); });
+        ClearModsFolder(CnfCommunityModsPath, "Larpcity (Community)", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyCommunity); _config.AchievementsInstalled.Remove("Community"); });
 
     private void ModsAmdOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -185,7 +184,7 @@ public partial class MainWindow
     private void ModsAmdRefresh_Click(object sender, RoutedEventArgs e) => RefreshCnfModsBoxes();
 
     private void ModsAmdClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd); _config.AchievementsInstalled.Remove("AMD"); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyAmd); });
+        ClearModsFolder(CnfAmdModsPath, "Larp-AMD", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyAmd); _config.AchievementsInstalled.Remove("AMD"); });
 
     private void ModsGimzzyOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -200,7 +199,7 @@ public partial class MainWindow
     private void ModsRefresh_Click(object sender, RoutedEventArgs e) => RefreshModsPage();
 
     private void ModsClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_modsFolder, "Darner", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyDarner); });
+        ClearModsFolder(_modsFolder, "Darner", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyDarner); });
 
     private void ModsVodkaOpen_Click(object sender, RoutedEventArgs e)
     {
@@ -211,7 +210,7 @@ public partial class MainWindow
         ClearModsFolder(RunnerService.VodkaModsDirectory, "Vodka", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVodka); _config.AchievementsInstalled.Remove("Vodka"); });
 
     private void ModsVicClear_Click(object sender, RoutedEventArgs e) =>
-        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory); _config.MfgUnlockerInstalled.Remove(WorldSmithKeyVictory); });
+        ClearModsFolder(_vicModsFolder, "VIctory Based Runners", () => { _config.WorldSmithInstalled.Remove(WorldSmithKeyVictory); });
 
     // Check the live paths again after the dialog. A folder chosen for one runner can contain
     // another runner, a custom data location or even the game itself.
@@ -311,7 +310,7 @@ public partial class MainWindow
                 if (value.Contains("{file:", StringComparison.Ordinal)) return null;
                 if (value.Contains("{gameFolder}", StringComparison.Ordinal) && string.IsNullOrEmpty(_config.GameFolder))
                     return null;
-                value = LaunchOptionsService.ExpandValue(value, RunnerService.SourceDir(profile),
+                value = LaunchOptionsService.ExpandValue(value, RunnerService.RunDir(profile),
                     _config.GameFolder, _config.GameExe, out var problem);
                 if (problem != null) return null;
             }
@@ -333,13 +332,38 @@ public partial class MainWindow
         var data = VodkaOption(profile, "LARP_DATA_DIR");
         if (data == null)
         {
-            if (!string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) return normal;
+            if (Paths.IsPortable || !string.IsNullOrWhiteSpace(RunnerService.VodkaRoot)) return normal;
             if (Environment.GetEnvironmentVariable("LARP_DATA_DIR") is { Length: > 0 } inherited)
                 return VodkaOptionPath(profile, inherited, expand: false);
         }
         else if (data.Length > 0) return VodkaOptionPath(profile, data);
 
-        // Clearing LARP_DATA_DIR makes Vodka fall back to the child process's LocalAppData.
+        // With LARP_DATA_DIR unset, Vodka prefers an existing data folder beside its exe
+        // outside a source checkout (larp-core/src/config.rs) before using LocalAppData.
+        var beside = VodkaOptionPath(profile, "data", expand: false);
+        if (Directory.Exists(beside))
+        {
+            try
+            {
+                // Check each directory on the way up. A junction at data or any parent
+                // can point into a checkout, or lead out of one.
+                var dir = new DirectoryInfo(beside);
+                while (dir != null)
+                {
+                    if ((dir.Attributes & FileAttributes.ReparsePoint) != 0
+                        && dir.ResolveLinkTarget(true) is DirectoryInfo target)
+                        dir = target;
+                    if (File.Exists(Path.Combine(dir.FullName, ".larp-root"))) break;
+                    dir = dir.Parent;
+                }
+                if (dir == null) return beside;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+
         var local = VodkaOption(profile, "LOCALAPPDATA");
         var home = local == null ? Environment.GetEnvironmentVariable("LOCALAPPDATA") : VodkaOptionPath(profile, local);
         return string.IsNullOrWhiteSpace(home) ? null : Path.Combine(home, "larp", "data");

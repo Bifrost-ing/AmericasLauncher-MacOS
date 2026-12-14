@@ -418,5 +418,22 @@ Quit Americas Launcher? ||| Quitter Americas Launcher ?
 Choose the Game Folder in Settings and the game's own picture shows here. ||| Choisissez le dossier du jeu dans les Paramètres et l'image du jeu s'affichera ici.
 xbs_splash.png was not found in the Game Folder. ||| xbs_splash.png est introuvable dans le dossier du jeu.
 Open GitHub ||| Ouvrir GitHub
+# ---- uninstall
+Uninstall ||| Désinstaller
+Removes this runner's source and build from the launcher's folder. Your saves, data and settings stay. A copy you added yourself is never touched. ||| Supprime la source et la compilation de ce runner du dossier du lanceur. Vos sauvegardes, données et réglages restent. Une copie que vous avez ajoutée vous-même n'est jamais touchée.
+Remove {0} from the launcher's folder?\nYour saves, data and settings stay. ||| Supprimer {0} du dossier du lanceur ?\nVos sauvegardes, données et réglages restent.
+{0} was uninstalled. Your saves and settings were kept. ||| {0} a été désinstallé. Vos sauvegardes et réglages ont été conservés.
+The console the game sees. Series S runs fastest; Series X is more demanding (more CPU and memory). Takes effect at the next start. ||| La console que voit le jeu. La Series S est la plus rapide ; la Series X est plus exigeante (plus de processeur et de mémoire). Pris en compte au prochain démarrage.
+# ---- welcome
+Choose the game folder ||| Choisir le dossier du jeu
+Recommended ||| Recommandé
+Set up this runner ||| Configurer ce runner
+Skip ||| Passer
+Three quick steps. Every one can be skipped, and everything can be changed later in Settings. ||| Trois étapes rapides. Chacune peut être passée, et tout se change plus tard dans les Réglages.
+Your language ||| Votre langue
+Where the game is ||| Où est le jeu
+The runner for Quick Play (MacBox GDK is recommended) ||| Le runner pour Quick Play (MacBox GDK est recommandé)
+No game folder chosen yet. ||| Aucun dossier de jeu choisi.
+Game folder: {0} ||| Dossier du jeu : {0}
 """;
 }

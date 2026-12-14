@@ -418,5 +418,22 @@ Quit Americas Launcher? ||| Вийти з Americas Launcher?
 Choose the Game Folder in Settings and the game's own picture shows here. ||| Виберіть папку гри в налаштуваннях, і тут з'явиться власне зображення гри.
 xbs_splash.png was not found in the Game Folder. ||| xbs_splash.png не знайдено в папці гри.
 Open GitHub ||| Відкрити GitHub
+# ---- uninstall
+Uninstall ||| Видалити
+Removes this runner's source and build from the launcher's folder. Your saves, data and settings stay. A copy you added yourself is never touched. ||| Видаляє джерело та збірку цього раннера з папки лаунчера. Ваші сейви, дані та налаштування залишаються. Копія, яку ви додали самі, не чіпається.
+Remove {0} from the launcher's folder?\nYour saves, data and settings stay. ||| Видалити {0} з папки лаунчера?\nВаші сейви, дані та налаштування залишаться.
+{0} was uninstalled. Your saves and settings were kept. ||| {0} видалено. Сейви та налаштування збережено.
+The console the game sees. Series S runs fastest; Series X is more demanding (more CPU and memory). Takes effect at the next start. ||| Консоль, яку бачить гра. Series S працює найшвидше; Series X вимогливіша (більше процесора та пам'яті). Діє з наступного запуску.
+# ---- welcome
+Choose the game folder ||| Обрати папку з грою
+Recommended ||| Рекомендовано
+Set up this runner ||| Налаштувати цей раннер
+Skip ||| Пропустити
+Three quick steps. Every one can be skipped, and everything can be changed later in Settings. ||| Три швидкі кроки. Кожен можна пропустити, а все можна змінити пізніше в Налаштуваннях.
+Your language ||| Ваша мова
+Where the game is ||| Де гра
+The runner for Quick Play (MacBox GDK is recommended) ||| Раннер для швидкої гри (рекомендовано MacBox GDK)
+No game folder chosen yet. ||| Папку з грою ще не обрано.
+Game folder: {0} ||| Папка з грою: {0}
 """;
 }

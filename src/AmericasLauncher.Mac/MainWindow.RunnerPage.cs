@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Threading;
+using AmericasLauncher.Dialogs;
 using AmericasLauncher.Mac;
 using AmericasLauncher.Models;
 using AmericasLauncher.Services;
@@ -74,6 +76,9 @@ public partial class MainWindow
         RunnerPageDescription.Text = MacLocalizer.T(profile.Notes ?? "");
         RunnerPageGitHubButton.IsVisible = !string.IsNullOrWhiteSpace(profile.GitUrl);
         RunnerPageF10Hint.IsVisible = MacGameSettings.For(profile).Count > 0;
+        UpdateConsoleCard(profile);
+        RunnerPageUninstallButton.IsVisible = MacRunnerUninstall.CanUninstall(profile);
+        RunnerPageUninstallButton.IsEnabled = _installCts == null && _launchCts == null;
         RunnerPageLog.CaretIndex = RunnerPageLog.Text?.Length ?? 0;
     }
 
@@ -90,5 +95,58 @@ public partial class MainWindow
     private void RunnerPageLaunchOptions_Click(object? sender, RoutedEventArgs e)
     {
         if (Selected is { } p) OpenRunnerSettings_Click(new Button { Tag = p }, e);
+    }
+
+    /// <summary>Asks the player to remove a runner's copy (false = Cancel). A seam for tests.</summary>
+    internal Func<RunnerProfile, Task<bool>>? ConfirmUninstallAsync { get; set; }
+
+    private async void RunnerPageUninstall_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _installCts != null || _launchCts != null) return;
+        if (!MacRunnerUninstall.CanUninstall(profile)) return;
+        var ok = ConfirmUninstallAsync is { } ask
+            ? await ask(profile)
+            : await MessageDialog.ShowAsync(this, MacLocalizer.T("Uninstall") + " " + profile.Name,
+                MacLocalizer.T($"Remove {profile.Name} from the launcher's folder?\nYour saves, data and settings stay."), yesNo: true);
+        if (!ok) return;
+        try
+        {
+            MacRunnerUninstall.Uninstall(profile);
+            Log(MacLocalizer.T($"{profile.Name} was uninstalled. Your saves and settings were kept."));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Log("[!!] " + ex.Message);
+        }
+        profile.HealthState = _catalog.IsInstalled(profile) ? RunnerHealthState.UpToDate : RunnerHealthState.NotInstalled;
+        UpdateRunnerLegendAndButtons(Selected);
+        await RefreshVersionAsync();
+        await CheckAllRunnersHealthAsync();
+        OpenRunnerPage(profile.Id);
+    }
+
+    // ---- Xbox Series S / X (the `console` of the runner's macos.ini) ---------------------------------------------
+
+    private void UpdateConsoleCard(RunnerProfile profile)
+    {
+        var ini = _catalog.Extras(profile).GameDirIni;
+        RunnerPageConsoleCard.IsVisible = ini != "";
+        RunnerPageConsoleButton.IsVisible = ini == ""; // the card replaces the banner chip, which is N/A for these runners
+        if (ini == "") return;
+        var console = MacGameDirIni.ConsoleOf(profile, ini);
+        RunnerPageSeriesThumb.HorizontalAlignment = console == "series-s"
+            ? Avalonia.Layout.HorizontalAlignment.Left : Avalonia.Layout.HorizontalAlignment.Right;
+        var on = (Avalonia.Media.IBrush)this.FindResource("Text.OnHero")!;
+        var off = (Avalonia.Media.IBrush)this.FindResource("Text.Heading")!;
+        RunnerPageSeriesS.Foreground = console == "series-s" ? on : off;
+        RunnerPageSeriesX.Foreground = console == "series-x" ? on : off;
+    }
+
+    private void RunnerPageConsole_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || sender is not Button { Tag: string console }) return;
+        try { MacGameDirIni.SetConsole(profile, _catalog.Extras(profile).GameDirIni, console); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log("[!!] " + ex.Message); }
+        UpdateConsoleCard(profile);
     }
 }

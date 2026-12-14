@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -33,6 +34,19 @@ public partial class MainWindow
         new("XeSS", "Intel XeSS SDK 3.0.2", @"xess\libxess.dll"),
     ];
 
+    /// <summary>Files changed on this PC block a source update: ask before they are replaced.</summary>
+    private bool AskReplaceLocalChanges(string runner, IReadOnlyList<string> files) => Dispatcher.Invoke(() =>
+    {
+        const int shown = 8;
+        var list = string.Join("\n", files.Take(shown)) + (files.Count > shown ? $"\n… (+{files.Count - shown})" : "");
+        var owner = Application.Current.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? this;
+        return LocBox.Show(owner,
+            Localizer.T("Some files in this runner's source were changed on this PC, and the update changes them too:")
+            + "\n\n" + list + "\n\n"
+            + Localizer.T("Replace them with the new version? A copy of your files is saved first."),
+            runner, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+    });
+
     private static bool IsVodka(RunnerProfile? profile) => profile?.Id == "vodka";
 
     /// <summary>
@@ -45,8 +59,7 @@ public partial class MainWindow
         UpdateRuntimeButtonColor(profile);
         if (IsVodka(profile))
         {
-            VodkaSeriesSButton.IsChecked = ConsoleModeFor(profile!) != "x";
-            VodkaSeriesXButton.IsChecked = ConsoleModeFor(profile!) == "x";
+            ApplyVodkaConsoleThumb(ConsoleModeFor(profile!) != "x");
             RuntimeButton.Visibility = Visibility.Visible;
             VodkaNoteBorder.Visibility = Visibility.Collapsed;
             VodkaFirstLaunchCard.Visibility = Visibility.Visible;
@@ -251,12 +264,25 @@ public partial class MainWindow
     private string ResolutionFor(RunnerProfile profile) =>
         IsVodka(profile) ? _config.Resolution.GetValueOrDefault("vodka", "default") : "default";
 
+    /// <summary>Slides the Series S / Series X thumb to the console Vodka starts with (same travel as the MiniXS switch).</summary>
+    private void ApplyVodkaConsoleThumb(bool seriesS)
+    {
+        double target = seriesS ? 0 : 101;
+        if (Math.Abs(VodkaConsoleThumbOffset.X - target) < 0.5) return;
+        var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
+        {
+            EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
+        };
+        VodkaConsoleThumbOffset.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
+    }
+
     /// <summary>Remembers the console Vodka starts with. Series S is the default.</summary>
     private void VodkaConsole_Click(object sender, RoutedEventArgs e)
     {
         var mode = ReferenceEquals(sender, VodkaSeriesXButton) ? "x" : "s";
         _config.ConsoleMode["vodka"] = mode;
         _configService.Save(_config);
+        ApplyVodkaConsoleThumb(mode == "s");
         Log($"Vodka console: {(mode == "x" ? "Xbox Series X" : "Xbox Series S")}. It applies from the next launch.");
     }
 
@@ -356,6 +382,28 @@ public partial class MainWindow
         return VodkaProfileResult(code);
     }
 
+    /// <summary>Ultimate Edition Upgrade and Vice City Pack store ids, read by Vodka's xstore module from LARP_OWNED.</summary>
+    private const string VodkaOwnedIds = "9PN4LLBR8RCH,9PLVSSH8849X";
+
+    /// <summary>
+    /// Adds LARP_OWNED with both store ids to Vodka's launch options, keeping the other variables and arguments.
+    /// The launch options editor reads the same store, so the change shows there too.
+    /// </summary>
+    private void AddVodkaOwnedDurables(RunnerProfile profile)
+    {
+        var options = _launchStore.Get(profile.Id);
+        var env = new Dictionary<string, string>(options?.Env ?? new(), StringComparer.OrdinalIgnoreCase);
+        env["LARP_OWNED"] = VodkaOwnedIds;
+        _launchStore.Set(profile.Id, new RunnerLaunchOptions { Env = env, ExtraArgs = options?.ExtraArgs ?? "" });
+        if (_launchStore.Save() is { } saveError)
+        {
+            LocBox.Show("Not saved: " + saveError, "Vodka", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        LocBox.Show("Ultimate Edition and Vice City Pack added in your game.", "Vodka",
+            MessageBoxButton.OK, MessageBoxImage.Information);
+    }
+
     private void ShowVodkaRuntimeDialog(RunnerProfile profile)
     {
         var win = NewDialog("Runtime - Vodka", 580, 600);
@@ -369,6 +417,14 @@ public partial class MainWindow
             Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(8, 0, 0, 12),
             ToolTip = "After building Vodka, apply its NVIDIA shader heap setting."
         };
+
+        var ownedDurables = new Button
+        {
+            Content = "Ultimate Edition", Style = (Style)FindResource("SecondaryButton"),
+            Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(8, 0, 0, 12),
+            ToolTip = "Adds the Ultimate Edition and Vice City Pack store ids to Vodka's launch options (LARP_OWNED)."
+        };
+        ownedDurables.Click += (_, _) => AddVodkaOwnedDurables(profile);
 
         var downloadAll = new Button
         {
@@ -477,7 +533,7 @@ public partial class MainWindow
         {
             Txt("Download the runtime files that Vodka uses. \"Download all\" puts every file next to vodka.exe. " +
                 "Each file is checked against its SHA-256 before it is kept.", 13, "Text.Heading"),
-            new WrapPanel { Children = { downloadAll, driver } },
+            new WrapPanel { Children = { downloadAll, driver, ownedDurables } },
             new ScrollViewer { Content = rows, Height = 310, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
             status
         }, close);
@@ -532,12 +588,35 @@ public partial class MainWindow
     {
         var source = RunnerService.RunDir(profile);
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
-        if (!File.Exists(script))
+        if (File.Exists(script)) return await RunRuntimeScriptAsync(profile, script, source, keys, log, destination);
+
+        // Only Vodka itself has no destination, and it needs its source anyway.
+        if (destination == null)
         {
             log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
         }
+        var folder = Path.Combine(Path.GetTempPath(), "AmericasLauncher-runtime-script-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            log("Vodka is not installed. Getting its runtime download script...");
+            try { script = await VodkaSource.DownloadRuntimeScriptAsync(profile.GitUrl, folder); }
+            catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or OperationCanceledException)
+            {
+                log("[!!] Could not download the runtime script: " + ex.Message);
+                return false;
+            }
+            return await RunRuntimeScriptAsync(profile, script, folder, keys, log, destination);
+        }
+        finally
+        {
+            try { Directory.Delete(folder, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+    }
 
+    private async Task<bool> RunRuntimeScriptAsync(RunnerProfile profile, string script, string workingDirectory, string[] keys,
+        Action<string> log, string? destination)
+    {
         var dir = destination ?? VodkaOutputDir(profile);
         if (dir == null)
         {
@@ -563,7 +642,7 @@ public partial class MainWindow
         // every file. Without it, powershell.exe uses its own default module folders.
         var env = new Dictionary<string, string?> { ["CURL_HOME"] = curlHome, ["PSModulePath"] = null };
 
-        var code = await ProcessRunner.RunAsync("powershell.exe", args, source,
+        var code = await ProcessRunner.RunAsync("powershell.exe", args, workingDirectory,
             line => { Log(line); log(line); }, CancellationToken.None, env);
         if (code != 0)
         {
