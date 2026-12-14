@@ -32,7 +32,9 @@
     "name": "MacBox GDK (srt fork)",
     "gitUrl": "https://github.com/srt54558/macbox-gdk",
     "dependencies": [],
-    "patches": ["macbox-srt-16gb-memory.patch"],
+    "patches": [
+      "macbox-srt-16gb-memory.patch"
+    ],
     "buildCommands": [
       "./setup.sh"
     ],
@@ -344,6 +346,52 @@
       "upscalers": [],
       "winePrefix": "target/wineprefix-play",
       "console": "off"
+    }
+  },
+  {
+    "id": "larp-macos",
+    "name": "larp-macos",
+    "gitUrl": "https://github.com/zzoko/larp-macos",
+    "dependencies": [],
+    "buildCommands": [
+      "bash engine/macos/setup.sh --yes"
+    ],
+    "exe": "engine/macos/run.sh",
+    "launchArgs": "",
+    "notes": "The official larp with macOS fixes, run through CrossOver Preview (D3DMetal) and Rosetta 2. Needs an Apple M3 or newer, 24 GB or more, macOS 27 and CrossOver Preview 27.0.0.41428 or newer; setup refuses anything below that (not for an M1 or M2 Mac, or a 16 GB one). Reported at about 23 fps on an M5 Air.",
+    "mac": {
+      "builtFile": "engine/macos/larp-mac.exe",
+      "checks": [
+        "arm64",
+        "rosetta"
+      ],
+      "upscalers": [],
+      "winePrefix": "",
+      "console": "off",
+      "gameDirIni": "config/macos.ini"
+    }
+  },
+  {
+    "id": "vodka-macos",
+    "name": "Vodka macOS",
+    "gitUrl": "https://github.com/JzM1ckey/vodka-macos",
+    "dependencies": [],
+    "buildCommands": [
+      "bash tools/macos/setup.sh --yes"
+    ],
+    "exe": "tools/macos/run.sh",
+    "launchArgs": "",
+    "notes": "Experimental. Vodka with the macOS fixes of larp-macos ported to it, run through CrossOver Preview and Rosetta 2. Its source is a frozen copy of Vodka (0585b40, 2026-12-14) with the port, so it does not change under you. Install the larp-macos runner first: its CrossOver layer (bottle, shader compiler, runtime files) is what this one runs in. Same requirements as larp-macos: Apple M3 or newer, 24 GB or more, macOS 27, CrossOver Preview 27.0.0.41428 or newer. Not tested on the game yet.",
+    "mac": {
+      "builtFile": "target/macos-layer/ready",
+      "checks": [
+        "arm64",
+        "rosetta"
+      ],
+      "upscalers": [],
+      "winePrefix": "",
+      "console": "off",
+      "gameDirIni": "target/macos-layer/config/macos.ini"
     }
   },
   {

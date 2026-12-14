@@ -21,7 +21,7 @@ public class MacRunnerCatalogTests
     public void Catalog_Lists_The_Runners_First_And_The_Custom_Slots_Last()
     {
         var catalog = MacRunnerCatalog.Load();
-        Assert.Equal(["macbox", "macbox-srt", "winmac", "palmera", "baremetalvi", "custom", "custom2", "custom3"], catalog.Profiles.Select(p => p.Id));
+        Assert.Equal(["macbox", "macbox-srt", "winmac", "larp-macos", "vodka-macos", "palmera", "baremetalvi", "custom", "custom2", "custom3"], catalog.Profiles.Select(p => p.Id));
         var victory = catalog.Profiles.Single(p => p.Id == "custom");   // a Custom Runner is set up as a VIctory build
         Assert.Equal("", victory.GitUrl);
         Assert.Equal(["./setup.sh"], victory.BuildCommands);
@@ -102,5 +102,38 @@ public class MacRunnerCatalogTests
         w.Show();
         Assert.Equal(MacRunnerCatalog.Load().Profiles.Select(p => p.Id), w.VisibleRunners.Select(p => p.Id));
         w.Close();
+    }
+
+    [AvaloniaFact]
+    public void Larp_Macos_Reads_Its_Game_Folder_From_Its_Ini()
+    {
+        var catalog = MacRunnerCatalog.Load();
+        var p = catalog.Profiles.Single(p => p.Id == "larp-macos");
+        Assert.Equal("https://github.com/zzoko/larp-macos", p.GitUrl);
+        Assert.Equal("engine/macos/run.sh", p.Exe);
+        Assert.Equal("config/macos.ini", catalog.Extras(p).GameDirIni);
+        Assert.False(catalog.SupportsConsole(p));
+    }
+
+    [Fact]
+    public void Game_Dir_Line_Is_Replaced_Or_Added_And_The_Rest_Kept()
+    {
+        Assert.Equal("game_dir = /g\n", MacGameDirIni.WithGameDir("", "/g"));
+        Assert.Equal("; note\ngame_dir = /new path\nconsole=series-x\n",
+            MacGameDirIni.WithGameDir("; note\r\ngame_dir=/old\r\nconsole=series-x\r\n", "/new path"));
+        Assert.Equal("; game_dir = /x\ngame_dir = /g\n", MacGameDirIni.WithGameDir("; game_dir = /x\n", "/g"));
+    }
+
+    [AvaloniaFact]
+    public void Vodka_Macos_Is_Its_Own_Frozen_Repository_With_The_Layers_Config()
+    {
+        var catalog = MacRunnerCatalog.Load();
+        var p = catalog.Profiles.Single(p => p.Id == "vodka-macos");
+        Assert.Equal("Vodka macOS", p.Name);
+        Assert.Equal("https://github.com/JzM1ckey/vodka-macos", p.GitUrl);
+        Assert.Empty(p.Patches);
+        Assert.Equal("tools/macos/run.sh", p.Exe);
+        Assert.Equal("target/macos-layer/config/macos.ini", catalog.Extras(p).GameDirIni);
+        Assert.False(catalog.IsInstalled(p));   // only the setup's ready mark counts
     }
 }

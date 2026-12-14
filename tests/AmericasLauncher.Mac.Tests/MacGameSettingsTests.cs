@@ -62,4 +62,17 @@ public class MacGameSettingsTests
             File.Delete(file);
         }
     }
+
+    [Fact]
+    public void Vodka_Macos_Settings_Are_The_Layers_And_Show_The_Untested_Too()
+    {
+        var catalog = MacRunnerCatalog.Load();
+        var p = catalog.Profiles.First(x => x.Id == "vodka-macos");
+        var path = MacGameSettings.FilePath(p, catalog.Extras(p))!;
+        Assert.EndsWith(Path.Combine("target", "macos-layer", "user", "data", "7952987A", "settings.ini"), path);
+        Assert.Contains(MacGameSettings.For(p), o => o.Key == "texture_detail");
+        Assert.True(MacGameSettings.ShowsUntested(p));
+        var winmac = catalog.Profiles.First(x => x.Id == "winmac");
+        Assert.False(MacGameSettings.ShowsUntested(winmac));
+    }
 }

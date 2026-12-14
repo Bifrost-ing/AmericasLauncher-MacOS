@@ -105,6 +105,8 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         if (catalog.Extras(p).WinePrefix is { Length: > 0 } winePrefix)
             MacWinePrefix.EnsureSonyPadsAsXbox(Path.Combine(sourceDir, winePrefix), log);
 
+        MacGameDirIni.Write(p, catalog.Extras(p).GameDirIni, gameFolder, log);
+
         var gameLog = LaunchService.GameLogPath;
         Directory.CreateDirectory(Path.GetDirectoryName(gameLog)!);
         File.WriteAllText(gameLog, "");

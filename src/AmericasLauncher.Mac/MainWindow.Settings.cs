@@ -187,9 +187,11 @@ public partial class MainWindow
         var path = MacGameSettings.FilePath(profile, _catalog.Extras(profile));
         if (known.Count == 0 || path is null) return;
         GameSettingsCard.IsVisible = true;
-        // Only the options tried on a Mac: the title's own [untested] ones could stop it or spoil the picture.
+        // Only the options tried on a Mac: the title's own [untested] ones could stop it or spoil the picture
+        // (Vodka macOS shows them all, as its F10 menu does, under a heading that says they are untested).
+        var untested = MacGameSettings.ShowsUntested(profile);
         IReadOnlyList<GameSettingEntry> entries = MacGameSettings.ReadDescribed(path)
-            .Where(e => !e.Section.Equals("untested", StringComparison.OrdinalIgnoreCase)).ToList();
+            .Where(e => untested || !e.Section.Equals("untested", StringComparison.OrdinalIgnoreCase)).ToList();
         if (entries.Count == 0)
             entries = known.Select(o => new GameSettingEntry("picture", o.Key, o.Label, "", o.Choices, true)).ToList();
         var values = MacGameSettings.Read(path);

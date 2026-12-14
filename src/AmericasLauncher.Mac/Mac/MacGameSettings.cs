@@ -48,22 +48,39 @@ public static class MacGameSettings
         new("frame_counter", "Frame-rate counter", Switch),
     ];
 
+    private static readonly GameSetting[] VodkaMacos =
+    [
+        new("frame_rate", "Frame-rate cap", ["20", "30", "40", "60"]),
+        new("upscaler", "Upscaler", ["off", "fsr"]),
+        new("upscaler_mode", "Upscaler mode", ["quality", "balanced", "performance", "ultra performance"]),
+        new("frame_generation", "Frame generation", ["off", "2x"]),
+        new("texture_detail", "Texture detail", ["full", "1 level down", "2 levels down"]),
+    ];
+
     /// <summary>The runner's data folder name under AppData/Local, or null when it has no F10 menu.</summary>
     private static string? DataName(RunnerProfile p) =>
         p.Id.StartsWith("winmac", StringComparison.OrdinalIgnoreCase) ? "winmac"
+        : p.Id.Equals("vodka-macos", StringComparison.OrdinalIgnoreCase) ? "vodka-macos"
         : null;
+
+    /// <summary>Whether the launcher also shows the options the title reads but nobody has checked on a Mac (the
+    /// file's [untested] section: textures, shadows, water...). Vodka macOS does: its F10 menu has them all.</summary>
+    public static bool ShowsUntested(RunnerProfile p) => DataName(p) == "vodka-macos";
 
     /// <summary>The options the launcher shows for this runner; empty for a runner without the menu.</summary>
     public static IReadOnlyList<GameSetting> For(RunnerProfile p) => DataName(p) switch
     {
         "winmac" => WinMac,
         "macbox" => MacBox,
+        "vodka-macos" => VodkaMacos,
         _ => [],
     };
 
     /// <summary>The runner's settings.ini: the one that exists, else where the runner will write it.</summary>
     public static string? FilePath(RunnerProfile p, MacRunnerExtras extras)
     {
+        if (DataName(p) == "vodka-macos")   // the layer's folder (outside the source, linked as target/macos-layer)
+            return Path.Combine(RunnerService.SourceDir(p), "target", "macos-layer", "user", "data", TitleId, "settings.ini");
         if (DataName(p) is not { } name || extras.WinePrefix == "") return null;
         var prefix = Path.IsPathRooted(extras.WinePrefix)
             ? extras.WinePrefix

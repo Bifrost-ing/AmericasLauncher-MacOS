@@ -51,6 +51,7 @@ public sealed class MacRunnerInstaller(
         if (!catalog.IsInstalled(p))
             log("First setup builds Wine and takes about an hour. Later updates are much faster.");
         log($"=== {p.Name}: running setup ===");
+        MacGameDirIni.Write(p, catalog.Extras(p).GameDirIni, config.GameFolder, log);
 
         try
         {

@@ -11,7 +11,8 @@ namespace AmericasLauncher.Mac;
 /// before its other arguments (a native runner's script stops reading options at the game folder).
 /// ShaderConverterEnv: the variable that gets the path of Apple's Metal Shader Converter, for setup and launch.
 /// RayTracingEnv: the runner's switch for the game's ray tracing (MacBox's MACBOX_BVH_BUILDER, on by default); the
-/// Ray tracing button sets it to 0.</summary>
+/// Ray tracing button sets it to 0. GameDirIni: an ini file (relative to the source folder) whose game_dir line the
+/// runner reads instead of an argument (larp-macos's config/macos.ini); the launcher writes the game folder there.</summary>
 public sealed record MacRunnerExtras(
     string BuiltFile,
     IReadOnlyList<string> Checks,
@@ -20,7 +21,8 @@ public sealed record MacRunnerExtras(
     string Console = "x",
     bool ConsoleFirst = false,
     string ShaderConverterEnv = "",
-    string RayTracingEnv = "")
+    string RayTracingEnv = "",
+    string GameDirIni = "")
 {
     public static readonly MacRunnerExtras None = new("", [], [], "");
 }
@@ -80,7 +82,8 @@ public sealed class MacRunnerCatalog
                 Str(mac, "console") is "s" or "off" ? Str(mac, "console") : "x",
                 mac.TryGetProperty("consoleFirst", out var first) && first.ValueKind == JsonValueKind.True,
                 Str(mac, "shaderConverterEnv"),
-                Str(mac, "rayTracingEnv"));
+                Str(mac, "rayTracingEnv"),
+                Str(mac, "gameDirIni"));
         }
     }
 
