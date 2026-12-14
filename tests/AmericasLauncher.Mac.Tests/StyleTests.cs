@@ -16,18 +16,20 @@ public class StyleTests
     }
 
     [AvaloniaFact]
-    public void PatriotBlueButton_IsATonalGreyButton()   // v3.0.0 theme, as the Windows launcher 3.0.0
+    public void PatriotBlueButton_IsAClearGlassButton()   // Liquid Glass: a translucent white gradient, not a solid grey
     {
         var b = Styled(new Button { Content = "Install", Classes = { "patriot-blue-button" } });
-        Assert.Equal(Color.Parse("#2A2A30"), ((ISolidColorBrush)b.Background!).Color);
+        var glass = Assert.IsAssignableFrom<IGradientBrush>(b.Background);
+        Assert.All(glass.GradientStops, g => Assert.InRange(g.Color.A, 1, 254));
         Assert.Equal(Colors.White, ((ISolidColorBrush)b.Foreground!).Color);
     }
 
     [AvaloniaFact]
-    public void PatriotRedButton_IsThePrimaryAccentButton()
+    public void PatriotRedButton_IsThePrimaryTintedGlassButton()
     {
         var b = Styled(new Button { Content = "Launch", Classes = { "patriot-blue-button", "patriot-red-button" } });
-        Assert.Equal(Color.Parse("#26BBFF"), ((ISolidColorBrush)b.Background!).Color);
+        var glass = Assert.IsAssignableFrom<IGradientBrush>(b.Background);
+        Assert.Equal(Color.Parse("#5CCBFF").B, glass.GradientStops[0].Color.B);
     }
 
     [AvaloniaFact]
