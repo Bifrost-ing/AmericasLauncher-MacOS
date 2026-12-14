@@ -40,7 +40,10 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+        <!-- The window's body: the launcher (sidebar and pages), the game screen over it while a game runs, and the
+             Now playing bar under it when the player went back to the launcher during a game (3.4.0). -->
+        <Grid Grid.Row="1" RowDefinitions="*,Auto">
+        <Grid x:Name="MainArea" ColumnDefinitions="Auto,*">
 
             <!-- LEFT SIDEBAR: General, Play (Launch and its runner pages), Library, and More kept at the bottom, then a
                  footer with GitHub, Questions & Requests and Quit. The menu button folds it into an icon rail. -->
@@ -589,7 +592,7 @@
                         </Border>
 
                         <!-- Below the banner: the runners to try by the Mac's memory, and what is coming next -->
-                        <Grid Margin="0,28,0,0" ColumnDefinitions="*,16,*" RowDefinitions="Auto,*">
+                        <Grid Margin="0,28,0,0" ColumnDefinitions="*,16,*" RowDefinitions="Auto,*,Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0" Classes="section-label" Text="Recommended Runners for now"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Classes="section-label" Text="Planned / Future Updates"/>
                             <Border x:Name="HomeRecommended" Grid.Row="1" Grid.Column="0" Classes="settings-card" Padding="20" VerticalAlignment="Top">
@@ -600,6 +603,7 @@
                                             <TextBlock Text="16 or 18 GB" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
                                         </StackPanel>
                                         <WrapPanel Grid.Column="1">
+                                            <Border Classes="home-chip"><TextBlock Text="WinMac 16 GB"/></Border>
                                             <Border Classes="home-chip"><TextBlock Text="WinMac"/></Border>
                                             <Border Classes="home-chip"><TextBlock Text="MacBox GDK (srt fork)"/></Border>
                                             <Border Classes="home-chip"><TextBlock Text="Palmera (experimental)"/></Border>
@@ -642,6 +646,19 @@
                             <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Bottom" Margin="0,16,0,0"
                                        Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="12" Foreground="{StaticResource Text.Muted}" TextWrapping="Wrap"/>
+
+                            <!-- Play time (3.4.0): how long each runner has run, the most played first (MainWindow.PlayTime.cs) -->
+                            <DockPanel Grid.Row="2" Grid.Column="0" Margin="0,28,0,0">
+                                <TextBlock x:Name="PlayTimeTotalText" DockPanel.Dock="Right" Classes="stat-label" VerticalAlignment="Bottom" Margin="0,0,0,10"/>
+                                <TextBlock Classes="section-label" Text="Play time"/>
+                            </DockPanel>
+                            <Border x:Name="HomePlayTime" Grid.Row="3" Grid.Column="0" Classes="settings-card" Padding="20,10,20,16" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock x:Name="PlayTimeEmptyText" Classes="card-note" Margin="0,6,0,0" TextWrapping="Wrap"
+                                               Text="Nothing played yet. The time each runner runs shows here."/>
+                                    <StackPanel x:Name="PlayTimeList"/>
+                                </StackPanel>
+                            </Border>
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>
@@ -678,56 +695,138 @@
                     </Grid>
                 </Grid>
 
-                <!-- VIEW: SAVE. The chosen runner's save folder in its Wine prefix, shown and opened, never changed. One
-                     full-height panel. -->
-                <Grid x:Name="SaveView" IsVisible="False" Margin="28,24,28,24" RowDefinitions="Auto,*">
+                <!-- VIEW: SAVE (3.4.0, the Windows launcher's layout): Backups (automatic and by hand, with Restore, Lock and
+                     Delete), Library (ready-made saves from GitHub and the saves made on this Mac) and Folders (the chosen
+                     runner's save folder in its Wine prefix). -->
+                <Grid x:Name="SaveView" IsVisible="False" Margin="28,24,28,24" RowDefinitions="Auto,Auto,*">
                     <StackPanel Grid.Row="0">
                         <TextBlock Classes="page-title" Text="Save"/>
-                        <TextBlock Classes="page-note" Text="The save folder of each runner, found in its Wine prefix. Each runner keeps its own saves."/>
+                        <TextBlock Classes="page-note" Text="Back up your progress, install saves and open the save folders."/>
                     </StackPanel>
-                    <Border Grid.Row="1" Classes="settings-card" Padding="24,20">
-                        <StackPanel>
-                            <Grid ColumnDefinitions="*,Auto">
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                    <TextBlock Text="Save folder" Classes="card-title"/>
-                                    <TextBlock x:Name="SaveRunnerText" Classes="card-note" Margin="0,2,0,0"/>
-                                </StackPanel>
-                                <ComboBox x:Name="SaveRunnerBox" Grid.Column="1" Classes="modern-combo-box" Width="260"
-                                          AutomationProperties.Name="Runner" SelectionChanged="SaveRunner_SelectionChanged">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding Name}"/>
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                            </Grid>
-                            <Border Height="1" Background="{StaticResource Border.Divider}" Margin="0,16"/>
-                            <TextBlock Text="Found automatically in the runner's Wine prefix: drive_c/users/&lt;user&gt;/AppData/Local/&lt;runner&gt;/data/&lt;TITLE_ID&gt;/saves (victory, macbox or winmac, by runner). Each runner keeps its own saves. The folder cannot be changed here."
-                                       Classes="card-note" Margin="0,0,0,12"/>
-                            <Border Classes="inner-card" Margin="0,0,0,12">
-                                <Grid ColumnDefinitions="Auto,*">
-                                    <Ellipse x:Name="SaveDot" Classes="status-dot" Margin="0,0,12,0" Fill="{StaticResource Status.Idle}"/>
-                                    <TextBox x:Name="SavePathBox" Grid.Column="1" Classes="code-box" IsReadOnly="True"
-                                             FontFamily="Menlo" FontSize="12" Padding="10,8"/>
-                                </Grid>
-                            </Border>
-                            <TextBlock x:Name="SaveInfoText" Classes="card-note" Margin="0,0,0,12" IsVisible="False"/>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button x:Name="SaveOpenButton" Classes="patriot-blue-button" Padding="16,9" Click="SaveOpen_Click">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Classes="icon" Data="{StaticResource Icon.Folder}" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Open save folder" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
-                                <Button Classes="patriot-blue-button" Padding="16,9" Click="SaveRefresh_Click">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Classes="icon" Data="{StaticResource Icon.Refresh}" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Refresh" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
+                    <Border Grid.Row="1" BorderBrush="{StaticResource Border.Divider}" BorderThickness="0,0,0,1" Margin="0,0,0,18">
+                        <StackPanel Orientation="Horizontal" Spacing="24">
+                            <RadioButton x:Name="SaveBackupsTab" Classes="page-tab" GroupName="SaveTabs" Content="Backups" IsChecked="True" IsCheckedChanged="SaveTab_Checked"/>
+                            <RadioButton x:Name="SaveLibraryTab" Classes="page-tab" GroupName="SaveTabs" Content="Library" IsCheckedChanged="SaveTab_Checked"/>
+                            <RadioButton x:Name="SaveFoldersTab" Classes="page-tab" GroupName="SaveTabs" Content="Folders" IsCheckedChanged="SaveTab_Checked"/>
                         </StackPanel>
                     </Border>
+
+                    <!-- Backups: the automatic backup on top, the history on the left, where saves were found on the right -->
+                    <ScrollViewer x:Name="SaveBackupsPanel" Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Border x:Name="SaveAutoCardHost"/>
+                            <Grid ColumnDefinitions="*,16,*" Margin="0,16,0,0">
+                                <Border x:Name="SaveHistoryHost" Grid.Column="0" VerticalAlignment="Top"/>
+                                <Border x:Name="SaveSourcesHost" Grid.Column="2" VerticalAlignment="Top"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Library: the list with a search on the left, the chosen save and what to do with it on the right -->
+                    <Grid x:Name="SaveLibraryPanel" Grid.Row="2" IsVisible="False" ColumnDefinitions="*,16,320">
+                        <Border Classes="settings-card" Padding="14">
+                            <Grid RowDefinitions="Auto,*">
+                                <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,10">
+                                    <TextBox x:Name="SaveLibrarySearch" Classes="modern-text-box" PlaceholderText="Search saves"
+                                             AutomationProperties.Name="Search saves" TextChanged="SaveLibrarySearch_Changed"/>
+                                    <Border Grid.Column="1" Classes="count-pill" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="SaveLibraryCount" Text="0"/>
+                                    </Border>
+                                    <Button Grid.Column="2" Classes="sidebar-icon" Margin="6,0,0,0" ToolTip.Tip="Refresh"
+                                            AutomationProperties.Name="Refresh" Click="SaveLibraryRefresh_Click">
+                                        <Path Classes="icon" Data="{StaticResource Icon.Refresh}"/>
+                                    </Button>
+                                </Grid>
+                                <ListBox x:Name="SaveLibraryList" Grid.Row="1" Classes="save-list" SelectionChanged="SaveLibraryList_SelectionChanged">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <Border Classes="icon-tile" Width="30" Height="30" Margin="0,0,12,0">
+                                                    <Path Classes="icon" Data="{StaticResource Icon.Save}"/>
+                                                </Border>
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Origin}" Classes="card-note" VerticalAlignment="Center" Margin="12,0,4,0"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="2" Classes="settings-card" Padding="20">
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Selected save" Classes="stat-label"/>
+                                    <TextBlock x:Name="SaveLibraryTitle" Text="Pick a save from the list" FontSize="20" FontWeight="Bold"
+                                               Foreground="{StaticResource Text.Heading}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="SaveLibraryOrigin" Classes="card-note" Margin="0,2,0,0"/>
+                                    <Button x:Name="SaveLibraryInstallButton" Classes="patriot-blue-button patriot-red-button" IsEnabled="False"
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="16,11" Margin="0,16,0,0"
+                                            Click="SaveLibraryInstall_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Classes="icon" Data="{StaticResource Icon.Download}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Install" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="-8,12,0,0">
+                                        <Button Classes="row-action" Content="Export" ToolTip.Tip="Keep a runner's saves on this Mac as a save in this list" Click="SaveLibraryExport_Click"/>
+                                        <Button Classes="row-action" Content="Import" ToolTip.Tip="Add a saves folder from anywhere (a backup, another Mac or PC) to this list" Click="SaveLibraryImport_Click"/>
+                                        <Button x:Name="SaveLibraryDeleteButton" Classes="row-action" Content="Delete" IsEnabled="False"
+                                                ToolTip.Tip="Only saves made on this Mac can be deleted" Click="SaveLibraryDelete_Click"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="SaveLibraryStatusText" Classes="card-note" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                                </StackPanel>
+                                <TextBlock Grid.Row="2" Classes="card-note" TextWrapping="Wrap"
+                                           Text="Saves from the saves folder of the launcher's GitHub repository, and the ones made on this Mac. Install puts the chosen save into a runner's saves folder; every VIctory based runner supports it."/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Folders: the chosen runner's save folder, found in its Wine prefix and never changed here -->
+                    <ScrollViewer x:Name="SaveFoldersPanel" Grid.Row="2" IsVisible="False" VerticalScrollBarVisibility="Auto">
+                        <Border Classes="settings-card" Padding="24,20" VerticalAlignment="Top">
+                            <StackPanel>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                        <TextBlock Text="Save folder" Classes="card-title"/>
+                                        <TextBlock x:Name="SaveRunnerText" Classes="card-note" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <ComboBox x:Name="SaveRunnerBox" Grid.Column="1" Classes="modern-combo-box" Width="260"
+                                              AutomationProperties.Name="Runner" SelectionChanged="SaveRunner_SelectionChanged">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}"/>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource Border.Divider}" Margin="0,16"/>
+                                <TextBlock Text="Found automatically in the runner's Wine prefix: drive_c/users/&lt;user&gt;/AppData/Local/&lt;runner&gt;/data/&lt;TITLE_ID&gt;/saves (victory, macbox or winmac, by runner). Each runner keeps its own saves. The folder cannot be changed here."
+                                           Classes="card-note" Margin="0,0,0,12"/>
+                                <Border Classes="inner-card" Margin="0,0,0,12">
+                                    <Grid ColumnDefinitions="Auto,*">
+                                        <Ellipse x:Name="SaveDot" Classes="status-dot" Margin="0,0,12,0" Fill="{StaticResource Status.Idle}"/>
+                                        <TextBox x:Name="SavePathBox" Grid.Column="1" Classes="code-box" IsReadOnly="True"
+                                                 FontFamily="Menlo" FontSize="12" Padding="10,8"/>
+                                    </Grid>
+                                </Border>
+                                <TextBlock x:Name="SaveInfoText" Classes="card-note" Margin="0,0,0,12" IsVisible="False"/>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="SaveOpenButton" Classes="patriot-blue-button" Padding="16,9" Click="SaveOpen_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Classes="icon" Data="{StaticResource Icon.Folder}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Open save folder" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Classes="patriot-blue-button" Padding="16,9" Click="SaveRefresh_Click">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Classes="icon" Data="{StaticResource Icon.Refresh}" Margin="0,0,8,0"/>
+                                            <TextBlock Text="Refresh" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
                 </Grid>
 
                 <!-- VIEW: FOLDERS: one compact row per runner, a dot for its state -->
@@ -974,26 +1073,40 @@
                     </ScrollViewer>
                 </Grid>
 
-                <!-- VIEW: SETTINGS. One column of groups (Launcher, Game, Runners, Launch Options, Storage) with jump links
-                     at the top. -->
-                <ScrollViewer x:Name="SettingsView" IsVisible="False" VerticalScrollBarVisibility="Auto">
-                    <StackPanel x:Name="SettingsColumn" MaxWidth="920" HorizontalAlignment="Stretch" Margin="28,24,28,28">
-                        <TextBlock Classes="page-title" Text="Settings"/>
-                        <TextBlock Classes="page-note" Margin="0,6,0,16" Text="Configure your game directory, executable path, storage, and launcher updates."/>
-                        <WrapPanel x:Name="SettingsJumpLinks" Margin="0,0,0,8">
-                            <Button Classes="jump-pill" Content="Launcher" Tag="SettingsLauncherGroup" Click="SettingsJump_Click"/>
-                            <Button Classes="jump-pill" Content="Game" Tag="SettingsGameGroup" Click="SettingsJump_Click"/>
-                            <Button Classes="jump-pill" Content="Runners" Tag="SettingsRunnersGroup" Click="SettingsJump_Click"/>
-                            <Button Classes="jump-pill" Content="Launch Options" Tag="SettingsLaunchOptionsGroup" Click="SettingsJump_Click"/>
-                            <Button Classes="jump-pill" Content="Storage &amp; Cache" Tag="SettingsStorageGroup" Click="SettingsJump_Click"/>
-                        </WrapPanel>
+                <!-- VIEW: SETTINGS (3.4.0, the Windows launcher's layout): a list of categories on the left, one page each:
+                     Launcher updates, Game, Runners, Launch Options, Storage & Cache and General. -->
+                <Grid x:Name="SettingsView" IsVisible="False" Margin="28,24,0,0" RowDefinitions="Auto,*">
+                    <TextBlock Classes="page-title" Text="Settings" Margin="0,0,0,18"/>
+                    <Grid Grid.Row="1" ColumnDefinitions="210,40,*">
+                    <StackPanel x:Name="SettingsCategories" Spacing="4">
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsUpdatesGroup" IsChecked="True" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Sync}"/><TextBlock Text="Launcher updates"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsGameGroup" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Game}"/><TextBlock Text="Game"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsRunnersGroup" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Runners}"/><TextBlock Text="Runners"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsLaunchOptionsGroup" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Play}"/><TextBlock Text="Launch Options"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsStorageGroup" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Storage}"/><TextBlock Text="Storage &amp; Cache"/></StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="settings-cat" GroupName="SettingsCats" Tag="SettingsLauncherGroup" IsCheckedChanged="SettingsCategory_Checked">
+                            <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Settings}"/><TextBlock Text="General"/></StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                    <ScrollViewer x:Name="SettingsScroll" Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="SettingsColumn" MaxWidth="980" HorizontalAlignment="Stretch" Margin="0,0,28,28">
 
-                        <!-- LAUNCHER: updates, language and the launcher's switches -->
-                        <StackPanel x:Name="SettingsLauncherGroup">
-                            <TextBlock Classes="settings-group" Text="Launcher"/>
+                        <!-- LAUNCHER UPDATES: the Mac releases of JzM1ckey/AmericasLauncher-MacOS -->
+                        <StackPanel x:Name="SettingsUpdatesGroup">
+                            <TextBlock Classes="settings-group" Text="Launcher updates"/>
+                            <TextBlock Classes="page-note" Margin="0,0,0,12" Text="The version you have, and when the launcher looks for a new one."/>
                             <Border Classes="settings-card" Padding="20,6">
                                 <StackPanel>
-                                    <!-- Launcher updates: the Mac releases of JzM1ckey/AmericasLauncher-MacOS -->
                                     <Grid ColumnDefinitions="Auto,*" Margin="0,14">
                                         <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Download}"/></Border>
                                         <StackPanel Grid.Column="1">
@@ -1010,7 +1123,24 @@
                                             </WrapPanel>
                                         </StackPanel>
                                     </Grid>
-                                    <Border Height="1" Background="{StaticResource Border.Divider}"/>
+                                    <!-- A red warning when this launcher is two or more releases behind (LauncherAge) -->
+                                    <Border x:Name="LauncherVeryOldNotice" Classes="notice danger" Margin="0,0,0,14" IsVisible="False">
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Path Classes="icon" Data="{StaticResource Icon.Warning}" Stroke="{StaticResource Status.Danger}"
+                                                  Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                            <TextBlock Grid.Column="1" TextWrapping="Wrap"
+                                                       Text="This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them."/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- GENERAL: language and the launcher's switches -->
+                        <StackPanel x:Name="SettingsLauncherGroup" IsVisible="False">
+                            <TextBlock Classes="settings-group" Text="General"/>
+                            <Border Classes="settings-card" Padding="20,6">
+                                <StackPanel>
                                     <!-- Launcher language: English, Ukrainian, Russian, French or Spanish (Mac/MacLocalizer.cs) -->
                                     <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,14">
                                         <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Globe}"/></Border>
@@ -1050,7 +1180,7 @@
                         </StackPanel>
 
                         <!-- GAME: folder and executable -->
-                        <StackPanel x:Name="SettingsGameGroup" Margin="0,16,0,0">
+                        <StackPanel x:Name="SettingsGameGroup" IsVisible="False">
                             <TextBlock Classes="settings-group" Text="Game"/>
                             <Border Classes="settings-card" Padding="20,6">
                                 <StackPanel>
@@ -1082,7 +1212,7 @@
                         </StackPanel>
 
                         <!-- RUNNERS: the Custom Runners and the recommended settings -->
-                        <StackPanel x:Name="SettingsRunnersGroup" Margin="0,16,0,0">
+                        <StackPanel x:Name="SettingsRunnersGroup" IsVisible="False">
                             <TextBlock Classes="settings-group" Text="Runners"/>
                             <!-- Custom Runners 1-3: GitHub URL without .git -->
                             <Border x:Name="CustomRunnerCard" Classes="settings-card" Margin="0,0,0,12">
@@ -1139,7 +1269,7 @@
                         </StackPanel>
 
                         <!-- LAUNCH OPTIONS: per-runner environment variables and extra arguments, saved automatically -->
-                        <StackPanel x:Name="SettingsLaunchOptionsGroup" Margin="0,16,0,0">
+                        <StackPanel x:Name="SettingsLaunchOptionsGroup" IsVisible="False">
                             <TextBlock Classes="settings-group" Text="Launch Options"/>
                             <Border x:Name="LaunchOptionsCard" Classes="settings-card">
                                 <StackPanel Margin="20,18,20,20">
@@ -1215,7 +1345,7 @@
                         </StackPanel>
 
                         <!-- STORAGE: runners and pipeline cache -->
-                        <StackPanel x:Name="SettingsStorageGroup" Margin="0,16,0,0">
+                        <StackPanel x:Name="SettingsStorageGroup" IsVisible="False">
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBlock Classes="settings-group" Text="Storage &amp; Cache"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -1315,8 +1445,160 @@
                             </Border>
                         </StackPanel>
                     </StackPanel>
-                </ScrollViewer>
+                    </ScrollViewer>
+                    </Grid>
+                </Grid>
             </Grid>
+        </Grid>
+
+        <!-- GAME SCREEN (3.4.0, MainWindow.Session.cs): covers the launcher while a game runs. The game's art with its name
+             and the two things to do with it, the session's numbers, then shortcuts, details and the live log. -->
+        <Grid x:Name="SessionView" IsVisible="False" Margin="24,20,24,24" RowDefinitions="10*,Auto,17*">
+            <Border CornerRadius="16" ClipToBounds="True" Background="{StaticResource Surface.Card}" MinHeight="176" MaxHeight="264">
+                <Grid>
+                    <Image x:Name="SessionArt" Stretch="UniformToFill" HorizontalAlignment="Right" IsHitTestVisible="False"
+                           RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                                <GradientStop Color="#FA0E0E12" Offset="0"/>
+                                <GradientStop Color="#E00E0E12" Offset="0.45"/>
+                                <GradientStop Color="#550E0E12" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Grid Margin="28,20,24,22" ColumnDefinitions="*,Auto">
+                        <StackPanel VerticalAlignment="Bottom">
+                            <Border Classes="now-playing-pill" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource Status.Success}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Now playing" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Status.Success}"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock x:Name="SessionNameText" FontSize="40" FontWeight="Bold" Foreground="White" Margin="0,10,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="SessionInfoText" FontSize="13" Foreground="#C7C7CF" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="10" Margin="16,0,0,0">
+                            <Button x:Name="SessionLeaveButton" Classes="patriot-blue-button banner-button" Content="Back to launcher"
+                                    Padding="20,12" Click="SessionLeave_Click"/>
+                            <Button x:Name="SessionStopButton" Classes="patriot-blue-button danger-button" Content="Stop game"
+                                    Padding="20,12" MinWidth="148" HorizontalContentAlignment="Center" Click="SessionStop_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- The numbers of this session -->
+            <Border Grid.Row="1" Classes="settings-card" Margin="0,14,0,0" Padding="4,14">
+                <UniformGrid Rows="1">
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="This session" Classes="stat-label"/>
+                        <TextBlock x:Name="SessionElapsedText" Classes="stat-value"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Total play time" Classes="stat-label"/>
+                        <TextBlock x:Name="SessionTotalText" Classes="stat-value"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Started" Classes="stat-label"/>
+                        <TextBlock x:Name="SessionStartedText" Classes="stat-value"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Last save backup" Classes="stat-label"/>
+                        <TextBlock x:Name="SessionBackupText" Classes="stat-value"/>
+                    </StackPanel>
+                </UniformGrid>
+            </Border>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0" ColumnDefinitions="232,14,2*,14,3*">
+                <!-- Everything needed during a game: only the shortcuts this runner has -->
+                <Border Classes="settings-card" Padding="8,14,8,8">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Shortcuts" Classes="card-heading" Margin="10,0,0,8"/>
+                            <Button x:Name="SessionSettingsTile" Classes="session-row" Click="SessionSettings_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Settings}"/><TextBlock Text="Game settings"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SessionBackupTile" Classes="session-row" Click="SessionBackup_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Save}"/><TextBlock Text="Back up saves"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SessionSavesTile" Classes="session-row" Click="SessionSaves_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Folder}"/><TextBlock Text="Saves folder"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SessionRunnerTile" Classes="session-row" Click="SessionRunnerFolder_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Folder}"/><TextBlock Text="Runner folder"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SessionGameTile" Classes="session-row" Click="SessionGameFolder_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Game}"/><TextBlock Text="Game folder"/></StackPanel>
+                            </Button>
+                            <Button x:Name="SessionExportTile" Classes="session-row" Click="SessionExport_Click">
+                                <StackPanel Orientation="Horizontal"><Path Classes="icon" Data="{StaticResource Icon.Notes}"/><TextBlock Text="Copy or save log"/></StackPanel>
+                            </Button>
+                            <TextBlock x:Name="SessionStatusText" Classes="card-note" Margin="10,8,4,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- What is running, spelled out -->
+                <Border Grid.Column="2" Classes="settings-card" Padding="18,14">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Session details" Classes="card-heading" Margin="0,0,0,4"/>
+                            <StackPanel x:Name="SessionDetailsPanel"/>
+                            <Border Background="{StaticResource Surface.Inset}" CornerRadius="10" Padding="12,10" Margin="0,14,0,0">
+                                <TextBlock x:Name="SessionTipText" Classes="card-note" TextWrapping="Wrap"/>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- The log (the Launch page's, mirrored) and the input to the runner -->
+                <Border Grid.Column="4" Classes="settings-card" Padding="18,14">
+                    <Grid RowDefinitions="Auto,*,Auto">
+                        <TextBlock Text="Live log" Classes="card-heading" Margin="0,0,0,10"/>
+                        <Border Grid.Row="1" Classes="console">
+                            <TextBox x:Name="SessionLogBox" Classes="log-box" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                                     Text="{Binding #LogBox.Text}" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     FontFamily="Menlo" FontSize="12" Padding="12,10"/>
+                        </Border>
+                        <Grid Grid.Row="2" Margin="0,10,0,0" ColumnDefinitions="*,Auto">
+                            <TextBox x:Name="SessionInputBox" Classes="log-input" FontFamily="Menlo" FontSize="12.5" Padding="10,8"
+                                     ToolTip.Tip="Type here to answer a question from the runner, then press Return."
+                                     AutomationProperties.Name="Input to the runner" KeyDown="SessionInput_KeyDown"/>
+                            <Button Grid.Column="1" Classes="patriot-blue-button" Content="Send" Padding="18,8" Margin="8,0,0,0"
+                                    Click="SessionSend_Click"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- While a game runs and the player is elsewhere in the launcher: what is running, and why Play is locked -->
+        <Border x:Name="NowPlayingBar" Grid.Row="1" IsVisible="False" Height="68" Background="{StaticResource Surface.CardAlt}"
+                BorderBrush="{StaticResource Border.Strong}" BorderThickness="0,1,0,0">
+            <DockPanel Margin="20,0">
+                <Button x:Name="NowPlayingStopButton" DockPanel.Dock="Right" Classes="patriot-blue-button danger-button" Content="Stop game"
+                        Padding="18,9" MinWidth="120" HorizontalContentAlignment="Center" VerticalAlignment="Center" Click="SessionStop_Click"/>
+                <Button x:Name="SessionReturnButton" DockPanel.Dock="Right" Classes="patriot-blue-button" Content="Open game screen"
+                        Padding="18,9" Margin="0,0,10,0" VerticalAlignment="Center" Click="SessionReturn_Click"/>
+                <Border DockPanel.Dock="Left" Width="76" Height="44" CornerRadius="8" ClipToBounds="True" Margin="0,0,14,0"
+                        Background="{StaticResource Surface.Card}" VerticalAlignment="Center">
+                    <Image x:Name="NowPlayingArt" Stretch="UniformToFill"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="8" Height="8" Fill="{StaticResource Status.Success}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="NowPlayingNameText" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="  ·  " FontSize="14" Foreground="{StaticResource Text.Muted}"/>
+                        <TextBlock x:Name="NowPlayingTimeText" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
+                                  />
+                    </StackPanel>
+                    <TextBlock Text="Play is locked until this game is closed." Classes="stat-label" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
         </Grid>
 
         <!-- Auto Update: shown while a new version downloads and installs -->

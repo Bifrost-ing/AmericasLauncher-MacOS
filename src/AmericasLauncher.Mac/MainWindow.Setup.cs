@@ -307,7 +307,7 @@ public partial class MainWindow
 
     private void OneClickBuild_Click(object? sender, RoutedEventArgs e)
     {
-        if (OneClickProfile is not { } p) return;
+        if (OneClickProfile is not { } p || _launchCts != null) return;   // Play is locked while a game runs
         RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
         LaunchNavButton.IsChecked = true;
         Install_Click(this, new RoutedEventArgs());   // Build with Review Before Build on, else download and build
@@ -315,7 +315,7 @@ public partial class MainWindow
 
     private void OneClickPlay_Click(object? sender, RoutedEventArgs e)
     {
-        if (OneClickProfile is not { } p) return;
+        if (OneClickProfile is not { } p || _launchCts != null) return;   // Play is locked while a game runs
         RunnerBox.SelectedItem = _launchProfiles.FirstOrDefault(x => x.Id == p.Id);
         LaunchNavButton.IsChecked = true;
         Launch_Click(this, new RoutedEventArgs());

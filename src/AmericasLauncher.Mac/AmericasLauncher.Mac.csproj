@@ -10,7 +10,7 @@
     <AssemblyName>AmericasLauncher</AssemblyName>
     <RootNamespace>AmericasLauncher</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>3.2.1</Version>
+    <Version>3.4.0</Version>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
 
@@ -36,6 +36,8 @@
     <Compile Remove="..\AmericasLauncher\Services\GamepadService.cs" />
     <Compile Remove="..\AmericasLauncher\Services\DiscordRpcService.cs" />
     <Compile Remove="..\AmericasLauncher\Services\LarpCityDisplay.cs" />
+    <!-- Windows only (3.4.0): a running game read through Win32 process handles. The Mac knows its own game's Process. -->
+    <Compile Remove="..\AmericasLauncher\Services\RunningProcess.cs" />
     <!-- Windows only (from the Windows launcher 2.7-3.2): Win32 file APIs, WPF dialogs, brushes and pictures. -->
     <Compile Remove="..\AmericasLauncher\Services\FolderTransfer.cs" />
     <Compile Remove="..\AmericasLauncher\Services\LocalSaveArchive.cs" />

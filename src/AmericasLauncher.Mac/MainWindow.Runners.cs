@@ -43,17 +43,26 @@ public partial class MainWindow
     private Task<bool> AskBeforeLaunchAsync() =>
         !_config.ShowPreLaunchTips
             ? Task.FromResult(true)   // turned off in Settings
-            : MessageDialog.ShowAsync(this, "Before you launch", BeforeLaunchText(Selected, MacMemory.PhysicalBytes), yesNo: true);
+            : MessageDialog.ShowAsync(this, "Before you launch", BeforeLaunchText(Selected, MacMemory.PhysicalBytes, ChipBrand.Value), yesNo: true);
 
-    /// <summary>The text of the dialog before a launch; on a 16 GB Mac it warns about runners that run out of memory.</summary>
-    internal static string BeforeLaunchText(RunnerProfile? profile, long memoryBytes) =>
+    /// <summary>The text of the dialog before a launch; on a 16 GB Mac it warns about runners that run out of memory,
+    /// and on a Mac below larp-macos's own (M3, 24 GB) about larp-macos and Vodka macOS, which start there anyway.</summary>
+    internal static string BeforeLaunchText(RunnerProfile? profile, long memoryBytes, string chipBrand = "") =>
         "Before the game starts:\n\n" +
         (profile != null && MacMemory.WarnsOnSmallMac(profile, memoryBytes) ? MacMemory.SmallMacWarning + "\n\n" : "") +
+        (profile != null && BelowLarpMac(profile, memoryBytes, chipBrand) ? LarpUnsupportedWarning + "\n\n" : "") +
         "• The first start compiles the game's shaders and can take several minutes. Later starts are faster.\n\n" +
-        "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
-        "try the other Xbox Series version.\n\n" +
         "• Using each runner's recommended settings is advised. You can see them and what they do in Settings.\n\n" +
         "Start the game now?";
+
+    internal const string LarpUnsupportedWarning =
+        "• Warning: this runner is made for an Apple M3 or newer with 24 GB or more. On this Mac it starts anyway, " +
+        "untested: it may crash, show a black screen or run very slowly.";
+
+    /// <summary>True for larp-macos and Vodka macOS on a Mac below what they are made for (M3 or newer, 24 GB).</summary>
+    internal static bool BelowLarpMac(RunnerProfile p, long memoryBytes, string chipBrand) =>
+        p.Id is "larp-macos" or "vodka-macos" &&
+        (memoryBytes < 24L << 30 || MacLighting.ChipGeneration(chipBrand) is not { } gen || gen < 3);
 
     // ---- Install / Update Source / Build -----------------------------------------------------------------------
 
@@ -247,8 +256,11 @@ public partial class MainWindow
                 }
                 catch { /* the game has exited */ }
             };
-            LogInputBox.Focus();
             Log("Started.");
+            _sessionConsole = _catalog.SupportsConsole(profile) ? SelectedConsoleMode : null;
+            int? pid = null;
+            try { pid = process.Id; } catch { /* no id: the Mac may sleep as usual */ }
+            PlayTimeStart(profile.Id, profile.Name, pid);   // opens the game screen (MainWindow.Session.cs)
         }
         catch (Exception ex)
         {
@@ -279,23 +291,31 @@ public partial class MainWindow
     }
 
     /// <summary>Switches the Launch button between "Launch Game" and "Stop Game" and locks the rest of the page.</summary>
+    /// <summary>
+    /// Switches the Launch button between "Launch Game" and "Stop Game" and locks what must not change while a game
+    /// runs. Since 3.4.0 the other runners can be looked through while a game runs: on the running runner the button
+    /// is its Stop, on any other one Play is locked until the game closes.
+    /// </summary>
     private void SetLaunchUi(bool active)
     {
         var isBroken = Selected?.HealthState == RunnerHealthState.Broken;
         var missingCustom = IsMissingCustomUrl(Selected);
-        LaunchButton.Content = active ? "■  Stop Game" : "▶  Launch Game";
-        LaunchButton.IsEnabled = active || !missingCustom;
+        var own = active && (_launchProfile == null || ReferenceEquals(_launchProfile, Selected));
+        LaunchButton.Content = own ? "■  Stop Game" : "▶  Launch Game";
+        LaunchButton.IsEnabled = own || (!active && !missingCustom);
+        ToolTip.SetTip(LaunchButton, active && !own ? "Stop the running game before starting another one." : null);
         BenchButton.IsEnabled = !active && !missingCustom;
         UpdateSourceButton.IsEnabled = !active && !isBroken && !missingCustom;
         InstallButton.IsEnabled = !active && !isBroken && !missingCustom;
-        RunnerBox.IsEnabled = !active;
         Progress.IsIndeterminate = active;
+        UpdatePlayLocks();
     }
 
     private void EndLaunch(CancellationTokenSource cts)
     {
         if (!ReferenceEquals(_launchCts, cts)) return;   // already ended
         _launchCts = null;
+        if (_launchProfile is { } ended && PlayTimeStop(ended.Id) is { } played) Log(played);
         _launchProfile = null;
         _runningProcess = null;
         _sendLogInput = null;

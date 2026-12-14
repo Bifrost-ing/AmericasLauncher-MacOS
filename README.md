@@ -27,7 +27,7 @@ interface with [Avalonia](https://avaloniaui.net/) so it runs natively on Apple 
 |---|---|---|
 | 1 | The full interface on macOS: Home, Release Notes, Launch, Save, Folders, Port Status, Runners, Settings | ✅ Done |
 | 1 | The 3.0.0 interface of the Windows launcher: grouped sidebar that folds into an icon rail, banners, one grouped Settings column | ✅ Done (3.0.0) |
-| 2 | Installing, updating, starting and stopping Mac runners (MacBox GDK and its srt fork, WinMac, Palmera, BareMetalVI) through their own scripts | ✅ Done |
+| 2 | Installing, updating, starting and stopping Mac runners (MacBox GDK and its srt fork, WinMac and its 16 GB fork, Palmera, BareMetalVI) through their own scripts | ✅ Done |
 | 2 | Port Status for Mac runners, from [MetalWatch-VI](https://metalwatch-vi.github.io/) | ✅ Done |
 | 2 | The interface in English, Ukrainian, Russian, French or Spanish | ✅ Done |
 | 2 | Quick Play, runner pages, the Save and Folders pages, Game Settings (F10 menu) | ✅ Done |
@@ -113,6 +113,7 @@ and draw straight to Metal. All of them are **experimental and not playable yet*
 | **MacBox GDK** (main) | Its own clean-room layer: CrossOver Wine with a native Metal backend | ✅ Install, update, launch; the main runner: first in the list, picked already in Quick Play and on the Launch page (experimental, new in 2.0.10). The launcher runs it as published. On a 16 or 18 GB Mac use WinMac instead (Experimental Patches were removed in 2.2.0) | [0xjohnnydev/macbox-gdk](https://github.com/0xjohnnydev/macbox-gdk) |
 | MacBox GDK (srt fork) | [srt54558](https://github.com/srt54558/macbox-gdk)'s fork of MacBox, its `beta` branch | ✅ Install, update, launch, as published (no launcher patches). The launcher starts it with the fork's own memory preset for the Mac's memory (its `macbox.sh` presets: 16, 24-36, 48 or 64 GB+), the **Memory** button beside the Xbox profile picks another, and **Ray tracing** (on by default, also for MacBox GDK) can be turned off; `tools/macos/run.sh` alone applies only part of the 16 GB one. It has Metal fixes MacBox does not have yet; its beta branch fixed the dark interiors on a 16 GB M1 Pro. It shares MacBox's Wine build folder, so switching between the two can rebuild Wine's parts | [srt54558/macbox-gdk](https://github.com/srt54558/macbox-gdk) |
 | WinMac | sahib453's MacBox fork with a native Metal backend and an F10 settings menu | ✅ Install, update, launch, as published. The first setup takes about an hour and needs the Game Porting Toolkit .dmg in Downloads | [sahib453/WinMac](https://github.com/sahib453/WinMac) |
+| WinMac 16 GB | Dhwaj1108's WinMac fork tuned for 16 GB Macs (M5): graphics presets, a 30 FPS cap, render scale and a 720p UI memory patch | ✅ Install, update, launch; its recommended settings turn the tuning on (Settings > Recommended Settings). Same setup as WinMac: about an hour, Game Porting Toolkit .dmg in Downloads | [Dhwaj1108/WinMac-16GB](https://github.com/Dhwaj1108/WinMac-16GB) |
 | Palmera | [maxritter](https://github.com/maxritter/palmera)'s runtime: CrossOver Wine, Rosetta 2, native Metal with MetalFX upscaling and frame generation (on by default, switch off with `PALMERA_METALFX_FG=0`), RDNA2 shaders compiled for Metal; scales its memory budget to 16 to 64 GB | ✅ Install, update, launch, as published (new in 2.2.6, experimental and untested in the launcher). Needs the Game Porting Toolkit .dmg in Downloads like MacBox; the first setup takes about an hour | [maxritter/palmera](https://github.com/maxritter/palmera) |
 | BareMetalVI | VIctory, without Wine (native Metal) | ✅ Install, update, launch (experimental) | [BareMetalVI/BareMetalVI](https://github.com/BareMetalVI/BareMetalVI) |
 
@@ -194,7 +195,7 @@ More in [src/AmericasLauncher.Mac/README.md](src/AmericasLauncher.Mac/README.md)
 ## Credits
 
 Americas Launcher was created by [isaac-btw](https://github.com/isaac-btw/AmericasLauncher). This fork only adds
-the macOS version. Port Status uses [MetalWatch-VI](https://metalwatch-vi.github.io/); VIctory Halfwave is by halfwave50; BareMetalVI is by the [BareMetalVI](https://github.com/BareMetalVI) project; MacBox GDK is by [0xjohnnydev](https://github.com/0xjohnnydev/macbox-gdk), WinMac is by [sahib453](https://github.com/sahib453/WinMac), Palmera is by [maxritter](https://github.com/maxritter/palmera), and the MacBox GDK srt fork is by [srt54558](https://github.com/srt54558/macbox-gdk).
+the macOS version. Port Status uses [MetalWatch-VI](https://metalwatch-vi.github.io/); VIctory Halfwave is by halfwave50; BareMetalVI is by the [BareMetalVI](https://github.com/BareMetalVI) project; MacBox GDK is by [0xjohnnydev](https://github.com/0xjohnnydev/macbox-gdk), WinMac is by [sahib453](https://github.com/sahib453/WinMac), its 16 GB fork by [Dhwaj1108](https://github.com/Dhwaj1108/WinMac-16GB), Palmera is by [maxritter](https://github.com/maxritter/palmera), and the MacBox GDK srt fork is by [srt54558](https://github.com/srt54558/macbox-gdk).
 
 ## Support development
 

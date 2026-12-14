@@ -132,6 +132,7 @@ public partial class MainWindow
         // The log follows new lines only while it is scrolled to the end; reading further up, it stays put.
         var follow = AtEnd(LogBox);
         _runnerLogFollows = AtEnd(RunnerPageLog);
+        _sessionLogFollows = AtEnd(SessionLogBox);
         var keep = LogScroller(LogBox)?.Offset;
         LogBox.Text = text;
         if (follow) LogBox.CaretIndex = text.Length;
@@ -370,6 +371,7 @@ public partial class MainWindow
         UpdateSourceButton.IsEnabled = enabled;
         InstallButton.IsEnabled = enabled || _installCts != null;   // while installing it is the Cancel button
         LaunchButton.IsEnabled = _launchCts != null || (!Progress.IsIndeterminate && !missingCustom);   // Stop stays clickable
+        if (_launchCts != null) SetLaunchUi(true);   // another runner picked while a game runs: its Play is locked
     }
 
     /// <summary>A card's gear: opens Settings at that runner's launch options (or at Custom Runners).</summary>
@@ -381,6 +383,7 @@ public partial class MainWindow
         if (IsCustomId(profile.Id))
         {
             ShowPage("SettingsView");
+            ShowSettingsGroup("SettingsRunnersGroup");
             Dispatcher.UIThread.Post(() => CustomRunnerCard.BringIntoView(), DispatcherPriority.Loaded);
             return;
         }
@@ -395,6 +398,7 @@ public partial class MainWindow
         _launchOptionsTarget = profile;   // the editor switches to it when it next loads
         if (SettingsNavButton.IsChecked == true) LoadLaunchOptionsEditor();
         else ShowPage("SettingsView");   // Nav_Checked loads the editor
+        ShowSettingsGroup("SettingsLaunchOptionsGroup");
         Dispatcher.UIThread.Post(() => LaunchOptionsCard.BringIntoView(), DispatcherPriority.Loaded);
     }
 

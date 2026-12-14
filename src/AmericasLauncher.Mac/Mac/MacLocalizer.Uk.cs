@@ -54,7 +54,7 @@ Before you launch ||| Перед запуском
 Before the game starts: ||| Перед стартом гри:
 • Warning: BareMetalVI on a Mac with 16 GB does not fit the open world in memory yet. The GPU runs out of memory as the world loads, and macOS can restart the whole Mac (kernel panic). Save your work in other apps first. ||| • Увага: BareMetalVI на Маку з 16 ГБ поки не вміщує відкритий світ у пам'ять. Під час завантаження світу GPU вичерпує пам'ять, і macOS може перезавантажити весь Мак (kernel panic). Спершу збережіть роботу в інших програмах.
 • The first start compiles the game's shaders and can take several minutes. Later starts are faster. ||| • Перший запуск компілює шейдери гри й може тривати кілька хвилин. Наступні запуски швидші.
-• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Варіант Xbox Series S / X працює не з усіма раннерами. Якщо бачите чорний екран або гра падає, спробуйте іншу версію Xbox Series.
+• Warning: this runner is made for an Apple M3 or newer with 24 GB or more. On this Mac it starts anyway, untested: it may crash, show a black screen or run very slowly. ||| • Увага: цей раннер створено для Apple M3 або новішого з 24 ГБ або більше. На цьому Mac він усе одно запуститься, але не перевірений: можливі вильоти, чорний екран або дуже низька швидкість.
 • Using each runner's recommended settings is advised. You can see them and what they do in Settings. ||| • Радимо рекомендовані налаштування кожного раннера. Їх і що вони роблять видно в Налаштуваннях.
 Start the game now? ||| Запустити гру зараз?
 Launch options for this runner ||| Параметри запуску цього раннера
@@ -459,5 +459,134 @@ Performance panels ||| Панелі продуктивності
 Small panel ||| Мала панель
 Memory budgets ||| Ліміти пам'яті
 Pipeline cache ||| Кеш конвеєрів
+# ---- 3.4.0: game screen, play time, Save backups and library, Settings categories
+Now playing ||| Зараз у грі
+Back to launcher ||| Назад до лаунчера
+Stop game ||| Зупинити гру
+Stopping… ||| Зупинка…
+This session ||| Ця сесія
+Total play time ||| Загальний час гри
+Started ||| Запущено
+Last save backup ||| Остання копія сейвів
+Shortcuts ||| Ярлики
+Back up saves ||| Скопіювати сейви
+Saves folder ||| Папка сейвів
+Runner folder ||| Папка раннера
+Game folder ||| Папка гри
+Copy or save log ||| Скопіювати або зберегти лог
+Session details ||| Деталі сесії
+Live log ||| Живий лог
+Type here to answer a question from the runner, then press Return. ||| Напишіть тут відповідь на запитання раннера й натисніть Return.
+Open game screen ||| Відкрити екран гри
+Play is locked until this game is closed. ||| Play заблоковано, доки ця гра не закриється.
+Tip: WinMac has its own menu inside the game (F10). Settings changed here apply the next time the game starts. ||| Порада: у WinMac є власне меню в грі (F10). Налаштування, змінені тут, діють з наступного запуску гри.
+Version ||| Версія
+Console ||| Консоль
+None yet ||| Ще немає
+The game is not waiting for any input. ||| Гра зараз не чекає на введення.
+That folder does not exist yet. ||| Цієї папки ще немає.
+Stop the running game before starting another one. ||| Зупиніть запущену гру, перш ніж запускати іншу.
+Log copied and saved to {0} ||| Лог скопійовано й збережено в {0}
+Could not save the log: {0} ||| Не вдалося зберегти лог: {0}
+Play time ||| Час гри
+Nothing played yet. The time each runner runs shows here. ||| Ще нічого не зіграно. Тут з'явиться, скільки працював кожен раннер.
+In all: {0} ||| Усього: {0}
+Running now ||| Зараз запущено
+Last played {0} ||| Остання гра {0}
+{n0} h {n1} min ||| {n0} год {n1} хв
+{n0} h ||| {n0} год
+{n0} min ||| {n0} хв
+less than a minute ||| менше хвилини
+Back up your progress, install saves and open the save folders. ||| Робіть копії прогресу, встановлюйте сейви та відкривайте папки сейвів.
+Backups ||| Копії
+Search saves ||| Пошук сейвів
+Selected save ||| Вибраний сейв
+Pick a save from the list ||| Виберіть сейв зі списку
+Install ||| Встановити
+Export ||| Експорт
+Import ||| Імпорт
+Keep a runner's saves on this Mac as a save in this list ||| Зберегти сейви раннера на цьому Mac як сейв у цьому списку
+Add a saves folder from anywhere (a backup, another Mac or PC) to this list ||| Додати до списку папку saves звідки завгодно (копія, інший Mac чи ПК)
+Only saves made on this Mac can be deleted ||| Видаляти можна лише сейви, створені на цьому Mac
+Saves from the saves folder of the launcher's GitHub repository, and the ones made on this Mac. Install puts the chosen save into a runner's saves folder; every VIctory based runner supports it. ||| Сейви з папки saves репозиторію лаунчера на GitHub і ті, що створені на цьому Mac. «Встановити» кладе вибраний сейв у папку сейвів раннера; це підтримують усі раннери на основі VIctory.
+On this Mac ||| На цьому Mac
+Automatic backup: ON ||| Автоматичні копії: УВІМК.
+Automatic backup: OFF ||| Автоматичні копії: ВИМК.
+Keeps your best save in {n0} backup slots. ||| Зберігає найкращий сейв у {n0} слотах копій.
+Open backups folder ||| Відкрити папку копій
+Back up best save now ||| Скопіювати найкращий сейв зараз
+Best save now ||| Найкращий сейв зараз
+No saves found yet. Start a runner and save the game once, or add a folder below. ||| Сейвів ще не знайдено. Запустіть раннер і збережіть гру хоча б раз або додайте папку нижче.
+Most progress, then newest ||| Найбільший прогрес, потім найновіший
+Newest, then most progress ||| Найновіший, потім найбільший прогрес
+Only on start and after a game ||| Лише під час запуску й після гри
+Every {n0} minutes ||| Кожні {n0} хв
+Best save ||| Найкращий сейв
+Check ||| Перевірка
+Last check: {0} ||| Остання перевірка: {0}
+Saves found ||| Знайдені сейви
+Add folder ||| Додати папку
+Add a saves folder the launcher does not know, e.g. a copy on another disk ||| Додати папку сейвів, якої лаунчер не знає, наприклад копію на іншому диску
+No runner is installed yet. ||| Ще не встановлено жодного раннера.
+No saves folder yet: {0}. ||| Ще немає папки сейвів: {0}.
+A runner makes its saves folder (data/TITLE_ID/saves in its Wine prefix) the first time the game saves. ||| Раннер створює папку сейвів (data/TITLE_ID/saves у своєму префіксі Wine), коли гра вперше зберігається.
+Best ||| Найкращий
+Added folder ||| Додана папка
+Could not read: {0} ||| Не вдалося прочитати: {0}
+No saves folder found in {0} ||| Папку сейвів не знайдено в {0}
+No save slots in this folder yet. ||| У цій папці ще немає слотів збереження.
+Last: {0} · {n0} save slot ||| Останній: {0} · слотів: {n0}
+Last: {0} · {n0} save slots ||| Останній: {0} · слотів: {n0}
+Back up ||| Скопіювати
+Take this folder off the list. Nothing is deleted. ||| Прибрати цю папку зі списку. Нічого не видаляється.
+{n0} of {n1} ||| {n0} з {n1}
+Backup history ||| Історія копій
+No backups yet ||| Копій ще немає
+The first one appears here after a runner has saved the game. ||| Перша з'явиться тут, щойно раннер збереже гру.
+Untitled save ||| Сейв без назви
+Manual ||| Вручну
+Auto ||| Авто
+Locked ||| Закріплено
+Saved in game {0} · backed up {1} · {2} ||| Збережено в грі {0} · копія {1} · {2}
+Saved in game {0} · backed up {1} · {2} · {3} ||| Збережено в грі {0} · копія {1} · {2} · {3}
+backed up {0} · {1} ||| копія {0} · {1}
+Restore ||| Відновити
+Unlock ||| Відкріпити
+Lock ||| Закріпити
+Put this save back into a runner's saves folder ||| Повернути цей сейв у папку сейвів раннера
+Let the rotation delete this backup when the slots are full ||| Дозволити ротації видалити цю копію, коли слоти заповняться
+Keep this backup: the rotation never deletes a locked backup ||| Зберегти цю копію: ротація ніколи не видаляє закріплені копії
+Choose a saves folder, a runner's data folder, or the runner folder ||| Виберіть папку сейвів, папку даних раннера або папку раннера
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID/saves, or the runner folder. ||| У цій папці сейвів не знайдено. Виберіть папку saves, папку data з TITLE_ID/saves або папку раннера.
+Delete the backup "{0}" from {1}? This cannot be undone. ||| Видалити копію «{0}» від {1}? Це не можна скасувати.
+This backup is locked. ||| Ця копія закріплена.
+Close the running game and wait for an install to finish before changing saves. ||| Закрийте запущену гру й дочекайтеся кінця встановлення, перш ніж змінювати сейви.
+No runner has a saves folder yet. Start a runner and save once, so its saves folder (data/TITLE_ID/saves) is made. ||| Ще в жодного раннера немає папки сейвів. Запустіть раннер і збережіться, щоб з'явилася його папка (data/TITLE_ID/saves).
+Restore "{0}" into: ||| Відновити «{0}» у:
+Restore this save into {0}? ||| Відновити цей сейв у {0}?
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| Поточний сейв там спершу копіюється, потім замінюється. Замінену папку також залишено як saves.replaced до наступного відновлення чи встановлення.
+Cancel ||| Скасувати
+Install "{0}" into: ||| Встановити «{0}» у:
+Install this save into {0}? ||| Встановити цей сейв у {0}?
+No installed runner has a saves folder yet. ||| Ще в жодного встановленого раннера немає папки сейвів.
+Export the saves of: ||| Експортувати сейви:
+Choose the saves folder ||| Виберіть папку saves
+The folder must be named "saves". Choose the saves folder itself. ||| Папка має називатися «saves». Виберіть саму папку saves.
+A name for this save: ||| Назва для цього сейву:
+Delete the save "{0}" from this Mac? This cannot be undone. ||| Видалити сейв «{0}» з цього Mac? Це не можна скасувати.
+Loading the saves list... ||| Завантаження списку сейвів...
+Could not load the saves list: {0} The last loaded list is still shown. ||| Не вдалося завантажити список сейвів: {0} Показано останній завантажений список.
+Downloading {0}... ||| Завантаження {0}...
+Backing up {0}... ||| Копіювання {0}...
+Installed "{0}" into {1}. {2} ||| «{0}» встановлено в {1}. {2}
+Install failed: {0} ||| Не вдалося встановити: {0}
+Saved "{0}" on this Mac. ||| «{0}» збережено на цьому Mac.
+Could not save it: {0} ||| Не вдалося зберегти: {0}
+Deleted "{0}". ||| «{0}» видалено.
+Could not delete it: {0} ||| Не вдалося видалити: {0}
+Copied ||| Скопійовано
+Copy path ||| Скопіювати шлях
+The version you have, and when the launcher looks for a new one. ||| Ваша версія і те, коли лаунчер шукає нову.
+This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them. ||| Цей лаунчер відстав на два чи більше випуски. Оновіть його: раннери й виправлення швидко змінюються, і старі версії перестають з ними працювати.
 """;
 }

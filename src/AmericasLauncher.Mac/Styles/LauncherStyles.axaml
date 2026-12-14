@@ -920,4 +920,192 @@
         <Setter Property="Foreground" Value="{StaticResource Accent.Light}"/>
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
+    <!-- ============================== 3.4.0: game screen, Save tabs, Settings categories ============================== -->
+    <!-- Numbers and their labels (the game screen, Save backups, Home's play time) -->
+    <Style Selector="TextBlock.stat-label">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+    </Style>
+    <Style Selector="TextBlock.stat-value">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+    <Style Selector="TextBlock.card-heading">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="Border.now-playing-pill">
+        <Setter Property="Background" Value="#33000000"/>
+        <Setter Property="BorderBrush" Value="#664ADE80"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="10,4"/>
+    </Style>
+
+    <!-- A shortcut on the game screen: icon, then words, one per row -->
+    <Style Selector="Button.session-row">
+        <Setter Property="Foreground" Value="{StaticResource Text.Body}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Padding="10,9" BorderThickness="1" BorderBrush="Transparent">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.session-row StackPanel">
+        <Setter Property="Spacing" Value="14"/>
+    </Style>
+    <Style Selector="Button.session-row Path.icon">
+        <Setter Property="Stroke" Value="{StaticResource Text.Muted}"/>
+    </Style>
+    <Style Selector="Button.session-row:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="Button.session-row:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="Button.session-row:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+
+    <!-- A small action under a row (Back up, Open folder, Restore, Lock, Delete): icon and words, no frame -->
+    <Style Selector="Button.row-action">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.row-action:pointerover /template/ Border#Bd">
+        <Setter Property="Background" Value="{StaticResource Surface.Elevated}"/>
+    </Style>
+    <Style Selector="Button.row-action:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="Button.row-action:disabled /template/ Border#Bd">
+        <Setter Property="Opacity" Value="0.4"/>
+    </Style>
+
+    <!-- Tabs at the top of a page (Save: Backups, Library, Folders): words with a line under the open one -->
+    <Style Selector="RadioButton.page-tab">
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid RowDefinitions="*,Auto">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" Margin="2,0,2,10"/>
+                    <Border x:Name="Line" Grid.Row="1" Height="2" CornerRadius="1" Background="Transparent"/>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="RadioButton.page-tab:pointerover, RadioButton.page-tab:checked">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="RadioButton.page-tab:checked /template/ Border#Line">
+        <Setter Property="Background" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="RadioButton.page-tab:focus-visible /template/ ContentPresenter">
+        <Setter Property="Foreground" Value="{StaticResource Accent.Light}"/>
+    </Style>
+
+    <!-- Settings categories: the list on the left of Settings, like the sidebar's pages -->
+    <Style Selector="RadioButton.settings-cat">
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Root" Background="Transparent" CornerRadius="10" BorderThickness="2" BorderBrush="Transparent" Padding="12,0">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="RadioButton.settings-cat StackPanel">
+        <Setter Property="Spacing" Value="12"/>
+    </Style>
+    <Style Selector="RadioButton.settings-cat:pointerover">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="RadioButton.settings-cat:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="#1F1F25"/>
+    </Style>
+    <Style Selector="RadioButton.settings-cat:checked">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+    </Style>
+    <Style Selector="RadioButton.settings-cat:checked /template/ Border#Root">
+        <Setter Property="Background" Value="#2A2A31"/>
+    </Style>
+    <Style Selector="RadioButton.settings-cat:focus-visible /template/ Border#Root">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+
+    <!-- The Library's save list: one row per save -->
+    <Style Selector="ListBox.save-list">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="ListBox.save-list > ListBoxItem">
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="Margin" Value="0,1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="ListBox.save-list > ListBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#1F1F25"/>
+    </Style>
+    <Style Selector="ListBox.save-list > ListBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="#2A2A31"/>
+    </Style>
+
+    <!-- A folder path as a short trail (Controls/PathChip.cs) -->
+    <Style Selector="Button.path-chip">
+        <Setter Property="Foreground" Value="{StaticResource Text.BodyMuted}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="Bd" Background="{StaticResource Surface.Inset}" CornerRadius="8" Padding="{TemplateBinding Padding}"
+                        BorderThickness="1" BorderBrush="{StaticResource Border.Subtle}">
+                    <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.path-chip:pointerover /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Border.Strong}"/>
+    </Style>
+    <Style Selector="Button.path-chip:focus-visible /template/ Border#Bd">
+        <Setter Property="BorderBrush" Value="{StaticResource Accent.Light}"/>
+    </Style>
+    <Style Selector="Button.path-chip TextBlock.path-chip-leaf">
+        <Setter Property="Foreground" Value="{StaticResource Text.Heading}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.path-chip TextBlock.path-chip-sep">
+        <Setter Property="Foreground" Value="{StaticResource Text.Muted}"/>
+    </Style>
 </Styles>

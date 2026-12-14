@@ -337,11 +337,23 @@ public partial class MainWindow
 
     // ---- Runner builds ----------------------------------------------------------------------------------------
 
-    /// <summary>A jump link at the top of Settings: scrolls its group into view (v3.0.0, one grouped column).</summary>
-    private void SettingsJump_Click(object? sender, RoutedEventArgs e)
+    private static readonly string[] SettingsGroups =
+        { "SettingsUpdatesGroup", "SettingsGameGroup", "SettingsRunnersGroup", "SettingsLaunchOptionsGroup", "SettingsStorageGroup", "SettingsLauncherGroup" };
+
+    /// <summary>A category in the list on the left of Settings (3.4.0): shows its page and hides the others.</summary>
+    private void SettingsCategory_Checked(object? sender, RoutedEventArgs e)
     {
-        if ((sender as Button)?.Tag is not string name || this.FindControl<Control>(name) is not { } group) return;
-        SettingsView.Offset = new Avalonia.Vector(0, Math.Max(0, group.TranslatePoint(new Avalonia.Point(0, 0), SettingsColumn)?.Y ?? 0));
+        if (sender is RadioButton { IsChecked: true, Tag: string name } && SettingsScroll != null) ShowSettingsGroup(name);
+    }
+
+    /// <summary>Shows one Settings page by its group name (e.g. "SettingsLaunchOptionsGroup") and ticks its category.</summary>
+    internal void ShowSettingsGroup(string name)
+    {
+        foreach (var group in SettingsGroups)
+            if (this.FindControl<Control>(group) is { } panel) panel.IsVisible = group == name;
+        foreach (var cat in SettingsCategories.Children.OfType<RadioButton>())
+            if (Equals(cat.Tag, name) && cat.IsChecked != true) cat.IsChecked = true;
+        SettingsScroll.Offset = default;
     }
 
     /// <summary>Off: Launch starts the game without the "Before you launch" dialog.</summary>

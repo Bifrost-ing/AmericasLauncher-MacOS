@@ -7,8 +7,8 @@ using AmericasLauncher.Services;
 
 namespace AmericasLauncher;
 
-/// <summary>Save page (v1.9.11/v1.9.12 on the Mac): shows the chosen runner's save folder and opens it in Finder.
-/// Nothing is changed.</summary>
+/// <summary>Save page. Since 3.4.0 (the Windows launcher's layout) it has three tabs: Backups (MainWindow.SaveBackup.cs),
+/// Library (MainWindow.SaveLibrary.cs) and Folders: the chosen runner's save folder, shown and opened in Finder.</summary>
 public partial class MainWindow
 {
     private string? _savesFolder;
@@ -22,7 +22,25 @@ public partial class MainWindow
     /// <summary>The runner chosen in the list; by default the Quick Play runner, else the one selected on Launch, else the first.</summary>
     private RunnerProfile? SaveRunner() => SaveRunnerBox.SelectedItem as RunnerProfile;
 
-    private void RefreshSavePage()
+    /// <summary>Opens the Save page's tab that is picked and fills it.</summary>
+    /// <param name="tab">The tab just picked; while its event runs the previous tab is still checked.</param>
+    private async void RefreshSavePage(Avalonia.Controls.RadioButton? tab = null)
+    {
+        tab ??= new[] { SaveLibraryTab, SaveFoldersTab }.FirstOrDefault(t => t.IsChecked == true) ?? SaveBackupsTab;
+        SaveBackupsPanel.IsVisible = tab == SaveBackupsTab;
+        SaveLibraryPanel.IsVisible = tab == SaveLibraryTab;
+        SaveFoldersPanel.IsVisible = tab == SaveFoldersTab;
+        RefreshSaveFolders();   // cheap, and the tests read it too
+        if (tab == SaveLibraryTab) await RefreshSaveLibraryAsync();
+        else if (tab == SaveBackupsTab) await RefreshSaveBackupPageAsync();
+    }
+
+    private void SaveTab_Checked(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Avalonia.Controls.RadioButton { IsChecked: true } tab && SaveFoldersPanel != null) RefreshSavePage(tab);
+    }
+
+    private void RefreshSaveFolders()
     {
         var runners = SaveRunners();
         var keep = SaveRunner();
@@ -67,7 +85,7 @@ public partial class MainWindow
             : "No save folder yet. Play with this runner and save once (run the game once); the folder is created automatically.";
     }
 
-    private void SaveRefresh_Click(object? sender, RoutedEventArgs e) => RefreshSavePage();
+    private void SaveRefresh_Click(object? sender, RoutedEventArgs e) => RefreshSaveFolders();
 
     private void SaveOpen_Click(object? sender, RoutedEventArgs e)
     {

@@ -349,6 +349,70 @@
     }
   },
   {
+    "id": "winmac-16gb",
+    "name": "WinMac 16 GB",
+    "gitUrl": "https://github.com/Dhwaj1108/WinMac-16GB",
+    "dependencies": [],
+    "buildCommands": [
+      "./setup.sh"
+    ],
+    "exe": "tools/macos/repro-native.sh",
+    "launchArgs": "\"{gameExe}\"",
+    "notes": "WinMac fork tuned for 16 GB Macs (M5): graphics presets, a 30 FPS cap, render scale and a 720p UI memory patch, all opt-in through its recommended settings (needs the Game Porting Toolkit .dmg in Downloads; first setup about an hour)",
+    "recommended": {
+      "apple": {
+        "summary": "The launch the fork's README gives for a 16 GB M5 Mac: native Metal, 720p, low preset, 30 FPS.",
+        "env": [
+          {
+            "name": "WINMAC_SET",
+            "value": "16gb",
+            "desc": "WinMac's 16 GB memory set."
+          },
+          {
+            "name": "WINMAC_GRAPHICS_PRESET",
+            "value": "low",
+            "desc": "Lower shadows, lighting, reflections, water and detail, plus the 30 FPS cap with no motion blur."
+          },
+          {
+            "name": "WINMAC_OUTPUT_SIZE",
+            "value": "1280x720",
+            "desc": "720p output, with the smaller UI memory pool that goes with it."
+          },
+          {
+            "name": "WINMAC_RENDER_SCALE",
+            "value": "0.7",
+            "desc": "Draws the 3D picture at 70 % of the output size."
+          },
+          {
+            "name": "WINMAC_SKIP_PROBE_RESOLVE",
+            "value": "1",
+            "desc": "Skips one ambient lighting pass (screen probes' temporal resolve) for speed."
+          },
+          {
+            "name": "WINMAC_METALFX_FG",
+            "value": "0",
+            "desc": "MetalFX frame generation off."
+          }
+        ]
+      }
+    },
+    "mac": {
+      "builtFile": "target/x86_64-pc-windows-gnullvm/release/winmac.exe",
+      "checks": [
+        "arm64",
+        "macos15",
+        "rosetta",
+        "xcode",
+        "brew",
+        "gptk",
+        "disk15"
+      ],
+      "upscalers": [],
+      "winePrefix": "target/wineprefix-play",
+      "console": "off"
+    }
+  },
+  {
     "id": "larp-macos",
     "name": "larp-macos",
     "gitUrl": "https://github.com/zzoko/larp-macos",
@@ -358,8 +422,11 @@
     ],
     "exe": "engine/macos/run.sh",
     "launchArgs": "",
-    "notes": "The official larp with macOS fixes, run through CrossOver Preview (D3DMetal) and Rosetta 2. Needs an Apple M3 or newer, 24 GB or more, macOS 27 and CrossOver Preview 27.0.0.41428 or newer; setup refuses anything below that (not for an M1 or M2 Mac, or a 16 GB one). Reported at about 23 fps on an M5 Air.",
+    "notes": "The official larp with macOS fixes, run through CrossOver Preview (D3DMetal) and Rosetta 2. Made for an Apple M3 or newer, 24 GB or more, macOS 27 and CrossOver Preview 27.0.0.41428 or newer. The launcher runs it on other Macs too (LARP_SKIP_CHECKS=1: its checks only warn), untested there. Reported at about 23 fps on an M5 Air.",
     "mac": {
+      "env": {
+        "LARP_SKIP_CHECKS": "1"
+      },
       "builtFile": "engine/macos/larp-mac.exe",
       "checks": [
         "arm64",
@@ -381,8 +448,11 @@
     ],
     "exe": "tools/macos/run.sh",
     "launchArgs": "",
-    "notes": "Experimental. Vodka with the macOS fixes of larp-macos ported to it, run through CrossOver Preview and Rosetta 2. Its source is a frozen copy of Vodka (0585b40, 2026-12-14) with the port, so it does not change under you. Install the larp-macos runner first: its CrossOver layer (bottle, shader compiler, runtime files) is what this one runs in. Same requirements as larp-macos: Apple M3 or newer, 24 GB or more, macOS 27, CrossOver Preview 27.0.0.41428 or newer. Not tested on the game yet.",
+    "notes": "Experimental. Vodka with the macOS fixes of larp-macos ported to it, run through CrossOver Preview and Rosetta 2. Its source is a frozen copy of Vodka (0585b40, 2026-12-14) with the port, so it does not change under you. Install the larp-macos runner first: its CrossOver layer (bottle, shader compiler, runtime files) is what this one runs in. Made for the same Macs as larp-macos (Apple M3 or newer, 24 GB or more, macOS 27, CrossOver Preview 27.0.0.41428 or newer); the launcher runs it on other Macs too (LARP_SKIP_CHECKS=1: its checks only warn). Not tested on the game yet.",
     "mac": {
+      "env": {
+        "LARP_SKIP_CHECKS": "1"
+      },
       "builtFile": "target/macos-layer/ready",
       "checks": [
         "arm64",

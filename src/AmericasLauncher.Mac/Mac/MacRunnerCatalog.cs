@@ -22,8 +22,13 @@ public sealed record MacRunnerExtras(
     bool ConsoleFirst = false,
     string ShaderConverterEnv = "",
     string RayTracingEnv = "",
-    string GameDirIni = "")
+    string GameDirIni = "",
+    IReadOnlyDictionary<string, string>? Env = null)
 {
+    /// <summary>Variables the launcher sets for this runner's setup and every launch (mac.env); the player's launch
+    /// options win over them.</summary>
+    public IReadOnlyDictionary<string, string> AlwaysEnv => Env ?? new Dictionary<string, string>();
+
     public static readonly MacRunnerExtras None = new("", [], [], "");
 }
 
@@ -83,7 +88,10 @@ public sealed class MacRunnerCatalog
                 mac.TryGetProperty("consoleFirst", out var first) && first.ValueKind == JsonValueKind.True,
                 Str(mac, "shaderConverterEnv"),
                 Str(mac, "rayTracingEnv"),
-                Str(mac, "gameDirIni"));
+                Str(mac, "gameDirIni"),
+                mac.TryGetProperty("env", out var envProp) && envProp.ValueKind == JsonValueKind.Object
+                    ? envProp.EnumerateObject().ToDictionary(e => e.Name, e => e.Value.GetString() ?? "")
+                    : null);
         }
     }
 

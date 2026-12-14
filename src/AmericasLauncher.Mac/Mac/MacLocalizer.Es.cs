@@ -54,7 +54,7 @@ Before you launch ||| Antes de iniciar
 Before the game starts: ||| Antes de que empiece el juego:
 • Warning: BareMetalVI on a Mac with 16 GB does not fit the open world in memory yet. The GPU runs out of memory as the world loads, and macOS can restart the whole Mac (kernel panic). Save your work in other apps first. ||| • Aviso: en un Mac de 16 GB, BareMetalVI todavía no cabe el mundo abierto en memoria. La GPU se queda sin memoria al cargar el mundo y macOS puede reiniciar todo el Mac (kernel panic). Guarda antes tu trabajo en otras apps.
 • The first start compiles the game's shaders and can take several minutes. Later starts are faster. ||| • El primer inicio compila los shaders del juego y puede tardar varios minutos. Los siguientes son más rápidos.
-• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • La opción Xbox Series S / X no funciona con algunos runners. Si ves una pantalla negra o el juego se cierra, prueba la otra versión de Xbox Series.
+• Warning: this runner is made for an Apple M3 or newer with 24 GB or more. On this Mac it starts anyway, untested: it may crash, show a black screen or run very slowly. ||| • Atención: este runner está hecho para un Apple M3 o más nuevo con 24 GB o más. En este Mac se inicia igualmente, sin probar: puede cerrarse, mostrar una pantalla negra o ir muy lento.
 • Using each runner's recommended settings is advised. You can see them and what they do in Settings. ||| • Se aconsejan los ajustes recomendados de cada runner. Puedes verlos, y lo que hacen, en Ajustes.
 Start the game now? ||| ¿Iniciar el juego ahora?
 Launch options for this runner ||| Opciones de lanzamiento de este runner
@@ -459,5 +459,134 @@ Performance panels ||| Paneles de rendimiento
 Small panel ||| Panel pequeño
 Memory budgets ||| Presupuestos de memoria
 Pipeline cache ||| Caché de pipelines
+# ---- 3.4.0: game screen, play time, Save backups and library, Settings categories
+Now playing ||| Jugando ahora
+Back to launcher ||| Volver al lanzador
+Stop game ||| Detener juego
+Stopping… ||| Deteniendo…
+This session ||| Esta sesión
+Total play time ||| Tiempo de juego total
+Started ||| Iniciado
+Last save backup ||| Última copia de partidas
+Shortcuts ||| Atajos
+Back up saves ||| Copiar partidas
+Saves folder ||| Carpeta de partidas
+Runner folder ||| Carpeta del runner
+Game folder ||| Carpeta del juego
+Copy or save log ||| Copiar o guardar el registro
+Session details ||| Detalles de la sesión
+Live log ||| Registro en vivo
+Type here to answer a question from the runner, then press Return. ||| Escribe aquí la respuesta a una pregunta del runner y pulsa Retorno.
+Open game screen ||| Abrir pantalla de juego
+Play is locked until this game is closed. ||| Play está bloqueado hasta que se cierre este juego.
+Tip: WinMac has its own menu inside the game (F10). Settings changed here apply the next time the game starts. ||| Consejo: WinMac tiene su propio menú dentro del juego (F10). Los ajustes cambiados aquí se aplican la próxima vez que se inicie el juego.
+Version ||| Versión
+Console ||| Consola
+None yet ||| Aún no
+The game is not waiting for any input. ||| El juego no está esperando ninguna entrada.
+That folder does not exist yet. ||| Esa carpeta aún no existe.
+Stop the running game before starting another one. ||| Detén el juego en curso antes de iniciar otro.
+Log copied and saved to {0} ||| Registro copiado y guardado en {0}
+Could not save the log: {0} ||| No se pudo guardar el registro: {0}
+Play time ||| Tiempo de juego
+Nothing played yet. The time each runner runs shows here. ||| Aún no se ha jugado nada. Aquí aparecerá cuánto ha funcionado cada runner.
+In all: {0} ||| En total: {0}
+Running now ||| En curso
+Last played {0} ||| Última partida {0}
+{n0} h {n1} min ||| {n0} h {n1} min
+{n0} h ||| {n0} h
+{n0} min ||| {n0} min
+less than a minute ||| menos de un minuto
+Back up your progress, install saves and open the save folders. ||| Copia tu progreso, instala partidas y abre las carpetas de partidas.
+Backups ||| Copias
+Search saves ||| Buscar partidas
+Selected save ||| Partida elegida
+Pick a save from the list ||| Elige una partida de la lista
+Install ||| Instalar
+Export ||| Exportar
+Import ||| Importar
+Keep a runner's saves on this Mac as a save in this list ||| Guardar las partidas de un runner en este Mac como una partida de esta lista
+Add a saves folder from anywhere (a backup, another Mac or PC) to this list ||| Añadir a esta lista una carpeta saves de cualquier sitio (una copia, otro Mac o PC)
+Only saves made on this Mac can be deleted ||| Solo se pueden borrar las partidas creadas en este Mac
+Saves from the saves folder of the launcher's GitHub repository, and the ones made on this Mac. Install puts the chosen save into a runner's saves folder; every VIctory based runner supports it. ||| Partidas de la carpeta saves del repositorio del lanzador en GitHub y las creadas en este Mac. Instalar pone la partida elegida en la carpeta de partidas de un runner; todos los runners basados en VIctory lo admiten.
+On this Mac ||| En este Mac
+Automatic backup: ON ||| Copia automática: ACTIVADA
+Automatic backup: OFF ||| Copia automática: DESACTIVADA
+Keeps your best save in {n0} backup slots. ||| Guarda tu mejor partida en {n0} ranuras de copia.
+Open backups folder ||| Abrir carpeta de copias
+Back up best save now ||| Copiar la mejor partida ahora
+Best save now ||| Mejor partida ahora
+No saves found yet. Start a runner and save the game once, or add a folder below. ||| Aún no se encontraron partidas. Inicia un runner y guarda la partida una vez, o añade una carpeta abajo.
+Most progress, then newest ||| Más progreso, luego la más reciente
+Newest, then most progress ||| La más reciente, luego más progreso
+Only on start and after a game ||| Solo al iniciar y después de jugar
+Every {n0} minutes ||| Cada {n0} minutos
+Best save ||| Mejor partida
+Check ||| Comprobación
+Last check: {0} ||| Última comprobación: {0}
+Saves found ||| Partidas encontradas
+Add folder ||| Añadir carpeta
+Add a saves folder the launcher does not know, e.g. a copy on another disk ||| Añadir una carpeta de partidas que el lanzador no conoce, p. ej. una copia en otro disco
+No runner is installed yet. ||| Aún no hay ningún runner instalado.
+No saves folder yet: {0}. ||| Aún sin carpeta de partidas: {0}.
+A runner makes its saves folder (data/TITLE_ID/saves in its Wine prefix) the first time the game saves. ||| Un runner crea su carpeta de partidas (data/TITLE_ID/saves en su prefijo de Wine) la primera vez que el juego guarda.
+Best ||| Mejor
+Added folder ||| Carpeta añadida
+Could not read: {0} ||| No se pudo leer: {0}
+No saves folder found in {0} ||| No se encontró carpeta de partidas en {0}
+No save slots in this folder yet. ||| Aún no hay ranuras de guardado en esta carpeta.
+Last: {0} · {n0} save slot ||| Última: {0} · {n0} ranura
+Last: {0} · {n0} save slots ||| Última: {0} · {n0} ranuras
+Back up ||| Copiar
+Take this folder off the list. Nothing is deleted. ||| Quitar esta carpeta de la lista. No se borra nada.
+{n0} of {n1} ||| {n0} de {n1}
+Backup history ||| Historial de copias
+No backups yet ||| Aún no hay copias
+The first one appears here after a runner has saved the game. ||| La primera aparecerá aquí cuando un runner haya guardado la partida.
+Untitled save ||| Partida sin nombre
+Manual ||| Manual
+Auto ||| Auto
+Locked ||| Fijada
+Saved in game {0} · backed up {1} · {2} ||| Guardada en el juego {0} · copiada {1} · {2}
+Saved in game {0} · backed up {1} · {2} · {3} ||| Guardada en el juego {0} · copiada {1} · {2} · {3}
+backed up {0} · {1} ||| copiada {0} · {1}
+Restore ||| Restaurar
+Unlock ||| Soltar
+Lock ||| Fijar
+Put this save back into a runner's saves folder ||| Devolver esta partida a la carpeta de partidas de un runner
+Let the rotation delete this backup when the slots are full ||| Dejar que la rotación borre esta copia cuando las ranuras estén llenas
+Keep this backup: the rotation never deletes a locked backup ||| Conservar esta copia: la rotación nunca borra una copia fijada
+Choose a saves folder, a runner's data folder, or the runner folder ||| Elige una carpeta saves, la carpeta de datos de un runner o la carpeta del runner
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID/saves, or the runner folder. ||| No se encontraron partidas en esa carpeta. Elige una carpeta saves, la carpeta data que contiene TITLE_ID/saves o la carpeta del runner.
+Delete the backup "{0}" from {1}? This cannot be undone. ||| ¿Borrar la copia «{0}» del {1}? No se puede deshacer.
+This backup is locked. ||| Esta copia está fijada.
+Close the running game and wait for an install to finish before changing saves. ||| Cierra el juego en curso y espera a que termine una instalación antes de cambiar partidas.
+No runner has a saves folder yet. Start a runner and save once, so its saves folder (data/TITLE_ID/saves) is made. ||| Ningún runner tiene aún carpeta de partidas. Inicia un runner y guarda una vez para que se cree su carpeta (data/TITLE_ID/saves).
+Restore "{0}" into: ||| Restaurar «{0}» en:
+Restore this save into {0}? ||| ¿Restaurar esta partida en {0}?
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| La partida actual se copia primero y luego se reemplaza. La carpeta reemplazada también se guarda como saves.replaced hasta la próxima restauración o instalación.
+Cancel ||| Cancelar
+Install "{0}" into: ||| Instalar «{0}» en:
+Install this save into {0}? ||| ¿Instalar esta partida en {0}?
+No installed runner has a saves folder yet. ||| Ningún runner instalado tiene aún carpeta de partidas.
+Export the saves of: ||| Exportar las partidas de:
+Choose the saves folder ||| Elige la carpeta saves
+The folder must be named "saves". Choose the saves folder itself. ||| La carpeta debe llamarse «saves». Elige la propia carpeta saves.
+A name for this save: ||| Un nombre para esta partida:
+Delete the save "{0}" from this Mac? This cannot be undone. ||| ¿Borrar la partida «{0}» de este Mac? No se puede deshacer.
+Loading the saves list... ||| Cargando la lista de partidas...
+Could not load the saves list: {0} The last loaded list is still shown. ||| No se pudo cargar la lista de partidas: {0} Se sigue mostrando la última lista cargada.
+Downloading {0}... ||| Descargando {0}...
+Backing up {0}... ||| Copiando {0}...
+Installed "{0}" into {1}. {2} ||| «{0}» instalada en {1}. {2}
+Install failed: {0} ||| Falló la instalación: {0}
+Saved "{0}" on this Mac. ||| «{0}» guardada en este Mac.
+Could not save it: {0} ||| No se pudo guardar: {0}
+Deleted "{0}". ||| «{0}» borrada.
+Could not delete it: {0} ||| No se pudo borrar: {0}
+Copied ||| Copiado
+Copy path ||| Copiar ruta
+The version you have, and when the launcher looks for a new one. ||| Tu versión y cuándo busca el lanzador una nueva.
+This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them. ||| Este lanzador va dos o más versiones por detrás. Actualízalo: los runners y las correcciones cambian rápido y las versiones antiguas dejan de funcionar con ellos.
 """;
 }

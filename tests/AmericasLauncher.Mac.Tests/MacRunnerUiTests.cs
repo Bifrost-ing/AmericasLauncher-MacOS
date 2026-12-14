@@ -2,6 +2,7 @@
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using AmericasLauncher.Mac;
 using AmericasLauncher.Models;
@@ -149,13 +150,74 @@ public class MacRunnerUiTests : IDisposable
         await UntilAsync(() => LogText.Contains("fake game started"));
         Assert.Contains("Started.", LogText);
         Assert.Equal("■  Stop Game", Get<Button>("LaunchButton").Content);
-        Assert.False(Get<ListBox>("RunnerBox").IsEnabled);
+        Assert.True(Get<ListBox>("RunnerBox").IsEnabled);   // 3.4.0: the other runners can be looked through
 
         Click("LaunchButton");
         await UntilAsync(() => (string?)Get<Button>("LaunchButton").Content == "▶  Launch Game");
         Assert.Equal("▶  Launch Game", Get<Button>("LaunchButton").Content);
         Assert.Contains("Stopped.", LogText);
+        Assert.Contains("this time,", LogText);   // the play time line
         Assert.True(Get<ListBox>("RunnerBox").IsEnabled);
+    }
+
+    [AvaloniaFact]
+    public async Task A_Running_Game_Shows_The_Game_Screen_And_The_Bar_Until_It_Stops()
+    {
+        await InstallAsync();
+        Click("LaunchButton");
+        await UntilAsync(() => LogText.Contains("fake game started"));
+        Assert.True(Get<Control>("SessionView").IsVisible);
+        Assert.False(Get<Control>("MainArea").IsVisible);
+        Assert.Equal(Custom.Name, Get<TextBlock>("SessionNameText").Text);
+        Assert.Matches(@"^0:00:\d\d$", Get<TextBlock>("SessionElapsedText").Text);
+        Assert.False(Get<Button>("OneClickPlayButton").IsEnabled);   // Play is locked
+
+        Click("SessionLeaveButton");
+        Assert.False(Get<Control>("SessionView").IsVisible);
+        Assert.True(Get<Control>("MainArea").IsVisible);
+        Assert.True(Get<Control>("NowPlayingBar").IsVisible);
+        Assert.Equal(Custom.Name, Get<TextBlock>("NowPlayingNameText").Text);
+
+        Click("SessionReturnButton");
+        Assert.True(Get<Control>("SessionView").IsVisible);
+
+        Click("SessionStopButton");
+        await UntilAsync(() => !Get<Control>("SessionView").IsVisible);
+        Assert.False(Get<Control>("SessionView").IsVisible);
+        Assert.False(Get<Control>("NowPlayingBar").IsVisible);
+        Assert.True(Get<Control>("MainArea").IsVisible);
+        Assert.True(Get<Button>("OneClickPlayButton").IsEnabled);
+        var config = new ConfigService().Load();
+        Assert.True(config.PlayTime.ContainsKey("custom"));
+        Assert.Equal(Custom.Name, config.PlayTime["custom"].Name);
+    }
+
+    [AvaloniaFact]
+    public async Task Another_Runner_Cannot_Be_Started_While_A_Game_Runs()
+    {
+        await InstallAsync();
+        Click("LaunchButton");
+        await UntilAsync(() => LogText.Contains("fake game started"));
+        Get<ListBox>("RunnerBox").SelectedItem = _w.VisibleRunners.First(p => p.Id == "winmac");
+        Assert.Equal("▶  Launch Game", Get<Button>("LaunchButton").Content);
+        Assert.False(Get<Button>("LaunchButton").IsEnabled);
+        Get<ListBox>("RunnerBox").SelectedItem = Custom;
+        Assert.Equal("■  Stop Game", Get<Button>("LaunchButton").Content);
+        Assert.True(Get<Button>("LaunchButton").IsEnabled);
+    }
+
+    [AvaloniaFact]
+    public async Task The_Game_Screen_Sends_Input_To_The_Runner()
+    {
+        await InstallAsync();
+        Click("LaunchButton");
+        await UntilAsync(() => LogText.Contains("fake game started"));
+        Get<TextBox>("SessionInputBox").Text = "from the screen";
+        _w.FindControl<Button>("SessionLeaveButton")!.Focus();
+        var send = Get<Control>("SessionView").GetLogicalDescendants().OfType<Button>().First(b => (b.Content as string) == "Send");
+        send.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        await UntilAsync(() => LogText.Contains("game got: from the screen"));
+        Assert.Contains("game got: from the screen", LogText);
     }
 
     [AvaloniaFact]

@@ -54,7 +54,7 @@ Before you launch ||| Перед запуском
 Before the game starts: ||| Перед стартом игры:
 • Warning: BareMetalVI on a Mac with 16 GB does not fit the open world in memory yet. The GPU runs out of memory as the world loads, and macOS can restart the whole Mac (kernel panic). Save your work in other apps first. ||| • Внимание: BareMetalVI на Mac с 16 ГБ пока не помещает открытый мир в память. При загрузке мира GPU исчерпывает память, и macOS может перезагрузить весь Mac (kernel panic). Сначала сохраните работу в других программах.
 • The first start compiles the game's shaders and can take several minutes. Later starts are faster. ||| • Первый запуск компилирует шейдеры игры и может занять несколько минут. Следующие запуски быстрее.
-• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, try the other Xbox Series version. ||| • Вариант Xbox Series S / X работает не со всеми раннерами. Если видите чёрный экран или игра падает, попробуйте другую версию Xbox Series.
+• Warning: this runner is made for an Apple M3 or newer with 24 GB or more. On this Mac it starts anyway, untested: it may crash, show a black screen or run very slowly. ||| • Внимание: этот раннер создан для Apple M3 или новее с 24 ГБ или больше. На этом Mac он всё равно запустится, но не проверен: возможны вылеты, чёрный экран или очень низкая скорость.
 • Using each runner's recommended settings is advised. You can see them and what they do in Settings. ||| • Советуем рекомендуемые настройки каждого раннера. Их и что они делают видно в Настройках.
 Start the game now? ||| Запустить игру сейчас?
 Launch options for this runner ||| Параметры запуска для этого раннера
@@ -459,5 +459,134 @@ Performance panels ||| Панели производительности
 Small panel ||| Малая панель
 Memory budgets ||| Лимиты памяти
 Pipeline cache ||| Кэш конвейеров
+# ---- 3.4.0: game screen, play time, Save backups and library, Settings categories
+Now playing ||| Сейчас в игре
+Back to launcher ||| Назад в лаунчер
+Stop game ||| Остановить игру
+Stopping… ||| Остановка…
+This session ||| Эта сессия
+Total play time ||| Общее время игры
+Started ||| Запущено
+Last save backup ||| Последняя копия сохранений
+Shortcuts ||| Ярлыки
+Back up saves ||| Скопировать сохранения
+Saves folder ||| Папка сохранений
+Runner folder ||| Папка раннера
+Game folder ||| Папка игры
+Copy or save log ||| Скопировать или сохранить лог
+Session details ||| Детали сессии
+Live log ||| Живой лог
+Type here to answer a question from the runner, then press Return. ||| Напишите здесь ответ на вопрос раннера и нажмите Return.
+Open game screen ||| Открыть экран игры
+Play is locked until this game is closed. ||| Play заблокирован, пока эта игра не закроется.
+Tip: WinMac has its own menu inside the game (F10). Settings changed here apply the next time the game starts. ||| Совет: у WinMac есть своё меню в игре (F10). Настройки, изменённые здесь, действуют со следующего запуска игры.
+Version ||| Версия
+Console ||| Консоль
+None yet ||| Пока нет
+The game is not waiting for any input. ||| Игра сейчас не ждёт ввода.
+That folder does not exist yet. ||| Этой папки ещё нет.
+Stop the running game before starting another one. ||| Остановите запущенную игру, прежде чем запускать другую.
+Log copied and saved to {0} ||| Лог скопирован и сохранён в {0}
+Could not save the log: {0} ||| Не удалось сохранить лог: {0}
+Play time ||| Время игры
+Nothing played yet. The time each runner runs shows here. ||| Пока ничего не сыграно. Здесь появится, сколько работал каждый раннер.
+In all: {0} ||| Всего: {0}
+Running now ||| Сейчас запущено
+Last played {0} ||| Последняя игра {0}
+{n0} h {n1} min ||| {n0} ч {n1} мин
+{n0} h ||| {n0} ч
+{n0} min ||| {n0} мин
+less than a minute ||| меньше минуты
+Back up your progress, install saves and open the save folders. ||| Делайте копии прогресса, устанавливайте сохранения и открывайте их папки.
+Backups ||| Копии
+Search saves ||| Поиск сохранений
+Selected save ||| Выбранное сохранение
+Pick a save from the list ||| Выберите сохранение из списка
+Install ||| Установить
+Export ||| Экспорт
+Import ||| Импорт
+Keep a runner's saves on this Mac as a save in this list ||| Сохранить сохранения раннера на этом Mac как сохранение в этом списке
+Add a saves folder from anywhere (a backup, another Mac or PC) to this list ||| Добавить в список папку saves откуда угодно (копия, другой Mac или ПК)
+Only saves made on this Mac can be deleted ||| Удалять можно только сохранения, созданные на этом Mac
+Saves from the saves folder of the launcher's GitHub repository, and the ones made on this Mac. Install puts the chosen save into a runner's saves folder; every VIctory based runner supports it. ||| Сохранения из папки saves репозитория лаунчера на GitHub и созданные на этом Mac. «Установить» кладёт выбранное сохранение в папку сохранений раннера; это поддерживают все раннеры на основе VIctory.
+On this Mac ||| На этом Mac
+Automatic backup: ON ||| Автоматические копии: ВКЛ.
+Automatic backup: OFF ||| Автоматические копии: ВЫКЛ.
+Keeps your best save in {n0} backup slots. ||| Хранит лучшее сохранение в {n0} слотах копий.
+Open backups folder ||| Открыть папку копий
+Back up best save now ||| Скопировать лучшее сохранение сейчас
+Best save now ||| Лучшее сохранение сейчас
+No saves found yet. Start a runner and save the game once, or add a folder below. ||| Сохранений пока не найдено. Запустите раннер и сохраните игру хотя бы раз или добавьте папку ниже.
+Most progress, then newest ||| Наибольший прогресс, затем самое новое
+Newest, then most progress ||| Самое новое, затем наибольший прогресс
+Only on start and after a game ||| Только при запуске и после игры
+Every {n0} minutes ||| Каждые {n0} мин
+Best save ||| Лучшее сохранение
+Check ||| Проверка
+Last check: {0} ||| Последняя проверка: {0}
+Saves found ||| Найденные сохранения
+Add folder ||| Добавить папку
+Add a saves folder the launcher does not know, e.g. a copy on another disk ||| Добавить папку сохранений, которую лаунчер не знает, например копию на другом диске
+No runner is installed yet. ||| Ещё не установлен ни один раннер.
+No saves folder yet: {0}. ||| Пока нет папки сохранений: {0}.
+A runner makes its saves folder (data/TITLE_ID/saves in its Wine prefix) the first time the game saves. ||| Раннер создаёт папку сохранений (data/TITLE_ID/saves в своём префиксе Wine), когда игра впервые сохраняется.
+Best ||| Лучшее
+Added folder ||| Добавленная папка
+Could not read: {0} ||| Не удалось прочитать: {0}
+No saves folder found in {0} ||| Папка сохранений не найдена в {0}
+No save slots in this folder yet. ||| В этой папке пока нет слотов сохранения.
+Last: {0} · {n0} save slot ||| Последнее: {0} · слотов: {n0}
+Last: {0} · {n0} save slots ||| Последнее: {0} · слотов: {n0}
+Back up ||| Скопировать
+Take this folder off the list. Nothing is deleted. ||| Убрать эту папку из списка. Ничего не удаляется.
+{n0} of {n1} ||| {n0} из {n1}
+Backup history ||| История копий
+No backups yet ||| Копий пока нет
+The first one appears here after a runner has saved the game. ||| Первая появится здесь, как только раннер сохранит игру.
+Untitled save ||| Сохранение без названия
+Manual ||| Вручную
+Auto ||| Авто
+Locked ||| Закреплено
+Saved in game {0} · backed up {1} · {2} ||| Сохранено в игре {0} · копия {1} · {2}
+Saved in game {0} · backed up {1} · {2} · {3} ||| Сохранено в игре {0} · копия {1} · {2} · {3}
+backed up {0} · {1} ||| копия {0} · {1}
+Restore ||| Восстановить
+Unlock ||| Открепить
+Lock ||| Закрепить
+Put this save back into a runner's saves folder ||| Вернуть это сохранение в папку сохранений раннера
+Let the rotation delete this backup when the slots are full ||| Разрешить ротации удалить эту копию, когда слоты заполнятся
+Keep this backup: the rotation never deletes a locked backup ||| Сохранить эту копию: ротация никогда не удаляет закреплённые копии
+Choose a saves folder, a runner's data folder, or the runner folder ||| Выберите папку сохранений, папку данных раннера или папку раннера
+No saves were found in that folder. Choose a saves folder, the data folder that holds TITLE_ID/saves, or the runner folder. ||| В этой папке сохранений не найдено. Выберите папку saves, папку data с TITLE_ID/saves или папку раннера.
+Delete the backup "{0}" from {1}? This cannot be undone. ||| Удалить копию «{0}» от {1}? Это нельзя отменить.
+This backup is locked. ||| Эта копия закреплена.
+Close the running game and wait for an install to finish before changing saves. ||| Закройте запущенную игру и дождитесь конца установки, прежде чем менять сохранения.
+No runner has a saves folder yet. Start a runner and save once, so its saves folder (data/TITLE_ID/saves) is made. ||| Ни у одного раннера пока нет папки сохранений. Запустите раннер и сохранитесь, чтобы появилась его папка (data/TITLE_ID/saves).
+Restore "{0}" into: ||| Восстановить «{0}» в:
+Restore this save into {0}? ||| Восстановить это сохранение в {0}?
+The current save there is backed up first, then replaced. The replaced folder is also kept as saves.replaced until the next restore or install. ||| Текущее сохранение там сначала копируется, затем заменяется. Заменённая папка также остаётся как saves.replaced до следующего восстановления или установки.
+Cancel ||| Отмена
+Install "{0}" into: ||| Установить «{0}» в:
+Install this save into {0}? ||| Установить это сохранение в {0}?
+No installed runner has a saves folder yet. ||| Ни у одного установленного раннера пока нет папки сохранений.
+Export the saves of: ||| Экспортировать сохранения:
+Choose the saves folder ||| Выберите папку saves
+The folder must be named "saves". Choose the saves folder itself. ||| Папка должна называться «saves». Выберите саму папку saves.
+A name for this save: ||| Название для этого сохранения:
+Delete the save "{0}" from this Mac? This cannot be undone. ||| Удалить сохранение «{0}» с этого Mac? Это нельзя отменить.
+Loading the saves list... ||| Загрузка списка сохранений...
+Could not load the saves list: {0} The last loaded list is still shown. ||| Не удалось загрузить список сохранений: {0} Показан последний загруженный список.
+Downloading {0}... ||| Загрузка {0}...
+Backing up {0}... ||| Копирование {0}...
+Installed "{0}" into {1}. {2} ||| «{0}» установлено в {1}. {2}
+Install failed: {0} ||| Не удалось установить: {0}
+Saved "{0}" on this Mac. ||| «{0}» сохранено на этом Mac.
+Could not save it: {0} ||| Не удалось сохранить: {0}
+Deleted "{0}". ||| «{0}» удалено.
+Could not delete it: {0} ||| Не удалось удалить: {0}
+Copied ||| Скопировано
+Copy path ||| Скопировать путь
+The version you have, and when the launcher looks for a new one. ||| Ваша версия и то, когда лаунчер ищет новую.
+This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them. ||| Этот лаунчер отстал на два или больше выпуска. Обновите его: раннеры и исправления быстро меняются, и старые версии перестают с ними работать.
 """;
 }

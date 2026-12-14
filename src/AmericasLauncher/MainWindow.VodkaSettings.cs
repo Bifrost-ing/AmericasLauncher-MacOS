@@ -98,6 +98,9 @@ public partial class MainWindow
         stack.Children.Add(Txt("Graphics (settings.ini)", 13, "Text.Heading"));
         stack.Children.Add(Txt("Changes are saved at once. The game reads most of them while it runs.", 12, "Text.Secondary"));
 
+        if (Selected is { } vodkaProfile && IsVodka(vodkaProfile))
+            AddVodkaToggles(stack, vodkaProfile);
+
         // The resolution sits right after Window mode.
         void AddResolution()
         {

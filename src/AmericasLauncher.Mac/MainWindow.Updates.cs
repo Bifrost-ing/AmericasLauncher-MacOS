@@ -47,7 +47,15 @@ public partial class MainWindow
         SettingsRailDot.IsVisible = update != null && _sidebarCollapsed;
         OpenReleaseButton.IsVisible = update != null;
         OpenReleaseButton.Content = update?.ZipUrl != null ? "Update Now" : "Open Release";
+        // Two or more feature releases behind (3.2 -> 3.4), or a whole major version: a red warning (3.4.0).
+        var veryOld = update != null && LauncherAge.IsVeryOld(LauncherUpdateService.CurrentVersionString, MacTagVersion(update.Tag));
+        LauncherVeryOldNotice.IsVisible = veryOld;
+        TitleUpdateText.Foreground = (Avalonia.Media.IBrush)this.FindResource(veryOld ? "Status.Danger" : "Accent.Gold")!;
     }
+
+    /// <summary>"mac-3.4.0" -> "3.4.0": the Mac release tags carry a prefix.</summary>
+    internal static string MacTagVersion(string tag) =>
+        tag.StartsWith("mac-", StringComparison.OrdinalIgnoreCase) ? tag[4..] : tag;
 
     /// <summary>On opening: looks for a new version (twice, a few seconds apart, as the network may not be up
     /// yet); with Auto Update on, installs it. Problems go to the status line and update.log only.</summary>

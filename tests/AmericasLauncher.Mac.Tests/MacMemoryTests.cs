@@ -140,4 +140,17 @@ public class MacMemoryTests
         Assert.DoesNotContain("Before the game starts", uk);
         Assert.Equal(warns, uk.Contains("kernel panic"));
     }
+
+    [Theory]
+    [InlineData("larp-macos", "Apple M1 Pro", 16, true)]
+    [InlineData("vodka-macos", "Apple M5", 16, true)]
+    [InlineData("vodka-macos", "Apple M3 Max", 36, false)]
+    [InlineData("macbox", "Apple M1 Pro", 16, false)]
+    public void Before_Launch_Warns_That_Larp_Runners_Start_Untested_Below_An_M3_With_24_GB(string id, string chip, int gb, bool warns)
+    {
+        var text = MainWindow.BeforeLaunchText(new RunnerProfile { Id = id }, gb * GB, chip);
+        Assert.Equal(warns, text.Contains(MainWindow.LarpUnsupportedWarning));
+        Assert.DoesNotContain("Xbox", text);
+        Assert.Equal(warns, MacLocalizer.T(text, MacLocalizer.Ukrainian).Contains("не перевірений"));
+    }
 }

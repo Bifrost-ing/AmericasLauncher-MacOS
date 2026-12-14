@@ -99,15 +99,19 @@ public class FoldersAndSidebarTests
     }
 
     [AvaloniaFact]
-    public void Settings_Is_One_Column_With_A_Jump_Link_For_Every_Group()
+    public void Settings_Has_A_Category_List_With_One_Page_Each()
     {
         var w = Open();
-        var column = w.FindControl<StackPanel>("SettingsColumn")!;
-        var groups = new[] { "SettingsLauncherGroup", "SettingsGameGroup", "SettingsRunnersGroup", "SettingsLaunchOptionsGroup", "SettingsStorageGroup" };
-        foreach (var g in groups) Assert.NotNull(w.FindControl<Control>(g));
-        var tags = w.FindControl<Panel>("SettingsJumpLinks")!.Children.OfType<Button>().Select(b => b.Tag as string).ToList();
-        Assert.Equal(groups, tags);
-        Assert.Null(w.FindControl<Control>("SettingsRightColumn"));
+        var groups = new[] { "SettingsUpdatesGroup", "SettingsGameGroup", "SettingsRunnersGroup", "SettingsLaunchOptionsGroup", "SettingsStorageGroup", "SettingsLauncherGroup" };
+        var cats = w.FindControl<Panel>("SettingsCategories")!.Children.OfType<RadioButton>().ToList();
+        Assert.Equal(groups, cats.Select(c => c.Tag as string));
+        Assert.Equal(["SettingsUpdatesGroup"], groups.Where(g => w.FindControl<Control>(g)!.IsVisible));
+        cats[3].IsChecked = true;
+        Assert.Equal(["SettingsLaunchOptionsGroup"], groups.Where(g => w.FindControl<Control>(g)!.IsVisible));
+        w.ShowSettingsGroup("SettingsStorageGroup");
+        Assert.True(cats[4].IsChecked);
+        Assert.Equal(["SettingsStorageGroup"], groups.Where(g => w.FindControl<Control>(g)!.IsVisible));
+        Assert.Null(w.FindControl<Control>("SettingsJumpLinks"));
         w.Close();
     }
 

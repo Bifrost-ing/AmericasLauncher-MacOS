@@ -47,6 +47,7 @@ public partial class MainWindow : Window
         UpdateTitleSection(HomeNavButton);
         InitSidebar();
         UpdateBannerArt();
+        InitSession();
         // The sidebar fills the window and keeps its last group at the bottom; when the window is too short it scrolls.
         SidebarScroll.PropertyChanged += (_, e) => { if (e.Property == ScrollViewer.ViewportProperty) SidebarGrid.MinHeight = SidebarScroll.Viewport.Height; };
     }
@@ -112,6 +113,7 @@ public partial class MainWindow : Window
         MacLocalizer.SetLanguage(code);
         // The game settings' tiles are made translated (their captions are upper case), so make them again.
         if (GameSettingsPanel != null) UpdateGameSettings();
+        UpdatePlayTimeViews();
         if (SidebarGrid != null) UpdateTitleSection(CurrentNavButton());
     }
 
