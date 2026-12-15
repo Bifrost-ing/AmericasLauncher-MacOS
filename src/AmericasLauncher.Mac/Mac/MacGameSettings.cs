@@ -36,12 +36,11 @@ public static class MacGameSettings
         new("frame_counter", "Frame-rate counter", Switch),
     ];
 
+    // WinMac's F10 menu (and WinMac 16 GB's) no longer has resolution, frame_rate or upscaler_mode: the title
+    // logs them as "not an option of this version". The output size and frame cap are launch variables there.
     private static readonly GameSetting[] WinMac =
     [
-        new("resolution", "Resolution", ["3840x2160", "2560x1440", "1920x1080", "1664x936", "1280x720"]),
-        new("frame_rate", "Frame-rate cap", ["30", "40", "60"]),
         new("upscaler", "Upscaler (MetalFX)", ["temporal", "spatial", "bilinear"]),
-        new("upscaler_mode", "Upscaler mode", ["quality", "balanced", "performance", "ultra performance"]),
         new("frame_generation", "Frame generation", Switch),
         new("frame_generation_cleanup", "FG motion clean-up", Switch),
         new("present_filter", "Window scaling", ["nearest", "linear", "metalfx"]),
@@ -56,6 +55,66 @@ public static class MacGameSettings
         new("frame_generation", "Frame generation", ["off", "2x"]),
         new("texture_detail", "Texture detail", ["full", "1 level down", "2 levels down"]),
     ];
+
+    /// <summary>The section of the options that are launch variables (saved in the runner's launch options,
+    /// not in settings.ini).</summary>
+    public const string LaunchSection = "launch";
+
+    private const string ResolutionHint =
+        "The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts.";
+    private const string FrameRateHint =
+        "How often the layer hands the title a frame. A graphics preset of cap or lower also holds the title itself to 30.";
+
+    /// <summary>The upscaler modes as WinMac 16 GB's render scale (the part of the output size drawn a side).</summary>
+    private static readonly Dictionary<string, string> UpscalerModeScale = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["quality"] = "0.67", ["balanced"] = "0.58", ["performance"] = "0.5", ["ultra performance"] = "0.33",
+    };
+
+    /// <summary>WinMac's (sahib453) Resolution, Frame-rate cap and Upscaler mode: no longer F10 options, they are
+    /// launch variables now (WINMAC_OUTPUT, WINMAC_FRAME_HZ, WINMAC_UPSCALER_MODE).</summary>
+    private static readonly GameSettingEntry[] WinMacLaunch =
+    [
+        new(LaunchSection, "WINMAC_OUTPUT", "Resolution", ResolutionHint, ["1280x720", "1664x936", "1920x1080"], false),
+        new(LaunchSection, "WINMAC_FRAME_HZ", "Frame-rate cap", FrameRateHint, ["30", "40", "60"], false),
+        new(LaunchSection, "WINMAC_UPSCALER_MODE", "Upscaler mode",
+            "The size the title draws before MetalFX scales it up: quality is the title's own (two thirds a side), balanced 58 %.",
+            ["quality", "balanced", "60%", "62%", "64%", "66%"], false),
+    ];
+
+    /// <summary>WinMac 16 GB's: the same three through its own variables, plus the rest its README documents.</summary>
+    private static readonly GameSettingEntry[] WinMac16GbLaunch =
+    [
+        new(LaunchSection, "WINMAC_OUTPUT_SIZE", "Resolution",
+            ResolutionHint + " Also sets the smaller UI memory pool that goes with it. Needs a graphics preset.",
+            ["1280x720", "1664x936", "1920x1080"], false),
+        new(LaunchSection, "WINMAC_FRAME_HZ", "Frame-rate cap", FrameRateHint, ["30", "40", "60"], false),
+        new(LaunchSection, "WINMAC_RENDER_SCALE", "Upscaler mode",
+            "The 3D picture's size as a part of the output size, which MetalFX scales up: quality 0.67, balanced 0.58, performance 0.5, ultra performance 0.33 a side.",
+            ["quality", "balanced", "performance", "ultra performance"], false),
+        new(LaunchSection, "WINMAC_GRAPHICS_PRESET", "Graphics preset",
+            "cap: 30 FPS and no motion blur. shadows: cap plus smaller shadows. low: shadows plus lower lighting, reflections, water and detail. ultralow: low plus shorter grass and detail distance. inspect: only logs the title's defaults.",
+            ["inspect", "cap", "shadows", "low", "ultralow"], false),
+        new(LaunchSection, "WINMAC_SKIP_PROBE_RESOLVE", "Skip probe resolve",
+            "1 skips one ambient lighting pass (the screen probes' temporal resolve) for speed.",
+            ["0", "1"], false),
+    ];
+
+    /// <summary>The runner's options that are launch variables, shown with its game settings; empty for most runners.</summary>
+    public static IReadOnlyList<GameSettingEntry> LaunchVariables(RunnerProfile p) =>
+        p.Id.Equals("winmac-16gb", StringComparison.OrdinalIgnoreCase) ? WinMac16GbLaunch
+        : p.Id.Equals("winmac", StringComparison.OrdinalIgnoreCase) ? WinMacLaunch
+        : [];
+
+    /// <summary>The variable's value for a choice shown in a launch tile.</summary>
+    public static string LaunchValue(GameSettingEntry e, string choice) =>
+        e.Key == "WINMAC_RENDER_SCALE" && UpscalerModeScale.TryGetValue(choice, out var scale) ? scale : choice;
+
+    /// <summary>The choice a launch tile shows for the variable's value (the value itself when no choice has it).</summary>
+    public static string LaunchChoice(GameSettingEntry e, string value) =>
+        e.Key == "WINMAC_RENDER_SCALE"
+            ? UpscalerModeScale.FirstOrDefault(m => m.Value == value.Trim()).Key ?? value
+            : value;
 
     /// <summary>The runner's data folder name under AppData/Local, or null when it has no F10 menu.</summary>
     private static string? DataName(RunnerProfile p) =>
@@ -202,6 +261,7 @@ public static class MacGameSettings
     public static (string Tab, string Section) Place(GameSettingEntry e)
     {
         var k = e.Key.ToLowerInvariant();
+        if (e.Section == LaunchSection) return ("Picture", LaunchVariablesSection);
         if (e.Section == "controls") return ("Controls", "Keyboard, mouse and trackpad");
         if (e.Section != "untested")
         {
@@ -282,6 +342,10 @@ public static class MacGameSettings
 
     /// <summary>The section title of the options the runner has not checked.</summary>
     public const string Untested = "Untested: the title reads these, their effect on a Mac is not known yet";
+
+    /// <summary>The section title of the launch variables.</summary>
+    public const string LaunchVariablesSection =
+        "Size and frame rate: launch variables, saved in this runner's launch options (over its recommended settings)";
 
     /// <summary>The tabs in the order they are shown.</summary>
     public static readonly string[] Tabs =

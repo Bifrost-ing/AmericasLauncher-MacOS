@@ -285,6 +285,16 @@ Keyboard, mouse and trackpad ||| Клавиатура, мышь и трекпа�
 Untested: the title reads these, their effect on a Mac is not known yet ||| Не проверены: игра их читает, но как они действуют на Mac, пока неизвестно
 Takes effect at once ||| Действует сразу
 Takes effect at the next start ||| Действует со следующего запуска
+Size and frame rate: launch variables, saved in this runner's launch options (over its recommended settings) ||| Размер и частота кадров: переменные запуска, сохранённые в параметрах запуска этого раннера (важнее рекомендованных)
+Graphics preset ||| Пресет графики
+Skip probe resolve ||| Пропуск resolve зондов
+The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. ||| Размер вывода игры (её режимы экрана в профиле Series S); она рисует две трети от него по каждой стороне. Новый размер на первых запусках заново переводит шейдеры.
+The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. Also sets the smaller UI memory pool that goes with it. Needs a graphics preset. ||| Размер вывода игры (её режимы экрана в профиле Series S); она рисует две трети от него по каждой стороне. Новый размер на первых запусках заново переводит шейдеры. Также ставит меньший пул памяти интерфейса под этот размер. Нужен пресет графики.
+How often the layer hands the title a frame. A graphics preset of cap or lower also holds the title itself to 30. ||| Как часто слой отдаёт игре кадр. Пресет графики cap или ниже и саму игру держит на 30.
+The size the title draws before MetalFX scales it up: quality is the title's own (two thirds a side), balanced 58 %. ||| Размер, в котором игра рисует картинку перед масштабированием MetalFX: quality — собственный размер игры (две трети по стороне), balanced — 58 %.
+The 3D picture's size as a part of the output size, which MetalFX scales up: quality 0.67, balanced 0.58, performance 0.5, ultra performance 0.33 a side. ||| Размер 3D-картинки как доля размера вывода, которую MetalFX масштабирует: quality 0,67, balanced 0,58, performance 0,5, ultra performance 0,33 по стороне.
+cap: 30 FPS and no motion blur. shadows: cap plus smaller shadows. low: shadows plus lower lighting, reflections, water and detail. ultralow: low plus shorter grass and detail distance. inspect: only logs the title's defaults. ||| cap: 30 FPS и без размытия в движении. shadows: cap плюс меньшие тени. low: shadows плюс упрощённое освещение, отражения, вода и детали. ultralow: low плюс меньшая дальность травы и деталей. inspect: только пишет в лог настройки игры по умолчанию.
+1 skips one ambient lighting pass (the screen probes' temporal resolve) for speed. ||| 1 пропускает один проход фонового освещения (временной resolve экранных зондов) ради скорости.
 File: {0} ||| Файл: {0}
 Not saved: {0} ||| Не сохранено: {0}
 Start the game once with this runner: it writes the file with every option. It will be at: {0} ||| Запустите игру с этим раннером один раз: он запишет файл со всеми параметрами. Файл будет здесь: {0}

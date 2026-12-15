@@ -194,6 +194,8 @@ public partial class MainWindow
             .Where(e => untested || !e.Section.Equals("untested", StringComparison.OrdinalIgnoreCase)).ToList();
         if (entries.Count == 0)
             entries = known.Select(o => new GameSettingEntry("picture", o.Key, o.Label, "", o.Choices, true)).ToList();
+        // The options that are launch variables now (resolution, frame-rate cap, upscaler mode...), first.
+        entries = MacGameSettings.LaunchVariables(profile).Concat(entries).ToList();
         var values = MacGameSettings.Read(path);
         var place = MacGameSettings.PlacerFor(profile);
         var byTab = entries.GroupBy(e => place(e).Tab).ToDictionary(g => g.Key, g => g.ToList());
@@ -258,9 +260,12 @@ public partial class MainWindow
             Text = MacLocalizer.T(entry.Label).ToUpperInvariant(), FontSize = 11, FontWeight = FontWeight.SemiBold,
             Foreground = Brush.Parse("#A3A3AD"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4)
         });
+        var launch = entry.Section == MacGameSettings.LaunchSection;
         var items = new List<string> { "default" };
         items.AddRange(entry.Choices);
-        var current = values.TryGetValue(entry.Key, out var v) ? v : "default";
+        var current = launch
+            ? LaunchVariable(entry.Key) is { } set ? MacGameSettings.LaunchChoice(entry, set) : "default"
+            : values.TryGetValue(entry.Key, out var v) ? v : "default";
         if (!items.Contains(current, StringComparer.OrdinalIgnoreCase)) items.Add(current);
         var box = new ComboBox
         {
@@ -271,6 +276,16 @@ public partial class MainWindow
         box.SelectionChanged += (_, _) =>
         {
             if (box.SelectedItem is not string value) return;
+            if (launch)
+            {
+                if (value.Equals(current, StringComparison.OrdinalIgnoreCase)) return;
+                current = value;
+                GameSettingsStatusText.Text = SetLaunchVariable(entry.Key,
+                    value == "default" ? null : MacGameSettings.LaunchValue(entry, value)) is { } problem
+                    ? MacLocalizer.T("Not saved: " + problem)
+                    : MacLocalizer.T($"Saved: {entry.Label} = {value}");
+                return;
+            }
             try
             {
                 MacGameSettings.Write(path, entry.Key, value);
@@ -289,6 +304,30 @@ public partial class MainWindow
             Foreground = Brush.Parse(entry.Now ? "#4ADE80" : "#F0C850"), Margin = new Thickness(0, 3, 0, 0)
         });
         return tile;
+    }
+
+    /// <summary>The selected runner's own launch-options value of <paramref name="name"/>, or null when unset.</summary>
+    private string? LaunchVariable(string name) =>
+        Selected is { } p && _launchStore.Get(p.Id) is { } o && o.Env.TryGetValue(name, out var v) ? v : null;
+
+    /// <summary>Sets (or, with null, removes) a variable of the selected runner's launch options and saves them;
+    /// the Launch Options editor shows the change if it shows that runner. Returns the problem when not saved.</summary>
+    private string? SetLaunchVariable(string name, string? value)
+    {
+        if (Selected is not { } profile) return "no runner is selected";
+        FlushLaunchOptionsSave();   // an edit pending in the editor is saved first, so it is not lost
+        var old = _launchStore.Get(profile.Id);
+        var options = new RunnerLaunchOptions
+        {
+            Env = new Dictionary<string, string>(old?.Env ?? [], StringComparer.OrdinalIgnoreCase),
+            ExtraArgs = old?.ExtraArgs ?? "",
+        };
+        if (value is null) options.Env.Remove(name);
+        else options.Env[name] = value;
+        _launchStore.Set(profile.Id, options);
+        if (_launchStore.Save() is { } problem) return problem;
+        if (_launchOptionsRunner?.Id == profile.Id) ShowLaunchOptions(profile);
+        return null;
     }
 
     // ---- Custom runners ---------------------------------------------------------------------------------------

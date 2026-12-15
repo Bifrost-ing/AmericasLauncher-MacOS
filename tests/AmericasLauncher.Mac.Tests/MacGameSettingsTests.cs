@@ -75,4 +75,30 @@ public class MacGameSettingsTests
         var winmac = catalog.Profiles.First(x => x.Id == "winmac");
         Assert.False(MacGameSettings.ShowsUntested(winmac));
     }
+
+    [Fact]
+    public void WinMac_Resolution_Frame_Rate_And_Upscaler_Mode_Are_Launch_Variables()
+    {
+        var catalog = MacRunnerCatalog.Load();
+        foreach (var id in new[] { "winmac", "winmac-16gb" })
+        {
+            var p = catalog.Profiles.First(x => x.Id == id);
+            // Gone from the F10 menu: the title ignores them in settings.ini.
+            Assert.DoesNotContain(MacGameSettings.For(p), o => o.Key is "resolution" or "frame_rate" or "upscaler_mode");
+            var launch = MacGameSettings.LaunchVariables(p);
+            Assert.Equal(["Resolution", "Frame-rate cap", "Upscaler mode"], launch.Take(3).Select(e => e.Label));
+            Assert.All(launch, e => Assert.Equal(("Picture", MacGameSettings.LaunchVariablesSection), MacGameSettings.Place(e)));
+        }
+        var winmac = MacGameSettings.LaunchVariables(catalog.Profiles.First(x => x.Id == "winmac"));
+        Assert.Equal(["WINMAC_OUTPUT", "WINMAC_FRAME_HZ", "WINMAC_UPSCALER_MODE"], winmac.Select(e => e.Key));
+        var fork = MacGameSettings.LaunchVariables(catalog.Profiles.First(x => x.Id == "winmac-16gb"));
+        Assert.Equal(["WINMAC_OUTPUT_SIZE", "WINMAC_FRAME_HZ", "WINMAC_RENDER_SCALE", "WINMAC_GRAPHICS_PRESET", "WINMAC_SKIP_PROBE_RESOLVE"],
+            fork.Select(e => e.Key));
+        var scale = fork[2];
+        Assert.Equal("0.58", MacGameSettings.LaunchValue(scale, "balanced"));
+        Assert.Equal("ultra performance", MacGameSettings.LaunchChoice(scale, "0.33"));
+        Assert.Equal("0.7", MacGameSettings.LaunchChoice(scale, "0.7"));   // the recommended value, shown as it is
+        Assert.Equal("1280x720", MacGameSettings.LaunchValue(fork[0], "1280x720"));
+        Assert.Empty(MacGameSettings.LaunchVariables(catalog.Profiles.First(x => x.Id == "vodka-macos")));
+    }
 }
