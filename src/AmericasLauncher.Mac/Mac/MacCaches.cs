@@ -28,15 +28,46 @@ public static class MacCaches
             foreach (var dir in Directory.EnumerateDirectories(MacShaderCache.Root).Order(StringComparer.Ordinal))
                 if (IsRunnerExe(System.IO.Path.GetFileName(dir)))
                     list.Add(new("D3DMetal cache of " + System.IO.Path.GetFileName(dir), dir));
+        list.AddRange(WinePrefixCaches());
+        var caches = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) is { Length: > 0 } home
+            ? System.IO.Path.Combine(home, "Library", "Caches") : null;
+        if (caches != null)
+            foreach (var runner in new[] { "winmac-macos", "macbox-gdk" })
+                list.Add(new($"Metal cache of {runner}", System.IO.Path.Combine(caches, runner, "metal-cache")));
         return list.Where(e => Directory.Exists(e.Path)).DistinctBy(e => e.Path).ToList();
     }
 
-    /// <summary>Deletes every existing cache; returns the bytes freed. A folder that cannot be deleted is
-    /// skipped and named in <paramref name="failed"/>.</summary>
-    public static long ClearAll(List<string> failed)
+    /// <summary>The shader caches WinMac and MacBox keep inside their Wine prefix (they run as Windows programs,
+    /// so their cache is %LOCALAPPDATA%\winmac\cache there): sources/&lt;runner&gt;/target/wineprefix*/drive_c/users/
+    /// &lt;user&gt;/AppData/Local/&lt;tool&gt;/cache/{shaders,metal,pipelines,shader-containers}. "images" there is the
+    /// prepared title, not a shader cache, and is kept like BareMetalVI's lifted title.</summary>
+    private static IEnumerable<Entry> WinePrefixCaches()
+    {
+        var sources = System.IO.Path.Combine(RunnerService.EffectiveRunnersRoot, "sources");
+        return SafeDirs(sources).SelectMany(OfRunner);
+    }
+
+    /// <summary>The shader caches in one runner's Wine prefix (its source folder), for its own "Clear cache".</summary>
+    public static IEnumerable<Entry> OfRunner(string runnerDir)
+    {
+        var target = System.IO.Path.Combine(runnerDir, "target");
+        foreach (var prefix in SafeDirs(target, "wineprefix*"))
+        foreach (var user in SafeDirs(System.IO.Path.Combine(prefix, "drive_c", "users")))
+        foreach (var tool in SafeDirs(System.IO.Path.Combine(user, "AppData", "Local")))
+        foreach (var sub in new[] { "shaders", "metal", "pipelines", "shader-containers" })
+        {
+            var dir = System.IO.Path.Combine(tool, "cache", sub);
+            if (Directory.Exists(dir))
+                yield return new($"{System.IO.Path.GetFileName(runnerDir)} {sub} cache", dir);
+        }
+    }
+
+    /// <summary>Deletes the given caches; returns the bytes freed. A folder that cannot be deleted is skipped and
+    /// named in <paramref name="failed"/>.</summary>
+    public static long Clear(IEnumerable<Entry> entries, List<string> failed)
     {
         long freed = 0;
-        foreach (var e in Existing())
+        foreach (var e in entries)
         {
             var bytes = RunnerService.GetDirectorySize(e.Path);
             try
@@ -51,6 +82,16 @@ public static class MacCaches
         }
         return freed;
     }
+
+    private static IEnumerable<string> SafeDirs(string dir, string pattern = "*")
+    {
+        try { return Directory.Exists(dir) ? Directory.GetDirectories(dir, pattern).Order(StringComparer.Ordinal).ToArray() : []; }
+        catch (Exception) { return []; }
+    }
+
+    /// <summary>Deletes every existing cache; returns the bytes freed. A folder that cannot be deleted is
+    /// skipped and named in <paramref name="failed"/>.</summary>
+    public static long ClearAll(List<string> failed) => Clear(Existing(), failed);
 
     /// <summary>The exes the runners build (victory.exe, xcl.exe, MacBox's gdk-run.exe, VIctory's test builds
     /// victory_gpu-*.exe).</summary>

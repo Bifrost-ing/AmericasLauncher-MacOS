@@ -260,7 +260,14 @@ public partial class MainWindow
 
     private void SessionSettings_Click(object? sender, RoutedEventArgs e)
     {
-        if (_sessionKey is { } key && Selected?.Id == key) GameSettingsCard.BringIntoView();
+        if (_sessionKey is not { } key) return;
+        // The card is on the runner's page, which the game screen covers: leave the game screen (the game keeps
+        // running, the bar brings it back), open that page and scroll to the card once it is laid out.
+        _sessionLeft = true;
+        UpdateSessionVisibility();
+        try { ShowPage("RunnerView:" + key); }
+        catch (ArgumentException) { return; }
+        Dispatcher.UIThread.Post(() => GameSettingsCard.BringIntoView(), DispatcherPriority.Loaded);
     }
 
     private async void SessionBackup_Click(object? sender, RoutedEventArgs e)

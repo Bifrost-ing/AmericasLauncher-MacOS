@@ -214,6 +214,9 @@ Delete all runners, cache, and Americas Launcher local files to start fresh ||| 
 Clear All Caches ||| Borrar todas las cachés
 Delete every runner's shader and pipeline cache. Runners, the lifted title and saves are kept ||| Eliminar la caché de shaders y pipelines de todos los runners. Se conservan los runners, el título traducido y las partidas guardadas
 There are no caches to clear. ||| No hay cachés que borrar.
+{0} folders, see Clear All Caches ||| {0} carpetas, ver Borrar todas las cachés
+Cache ||| Caché
+Clear cache ||| Borrar caché
 Delete {0} of caches?\n\n{1}\n\nClose the game first. Runners, the lifted title and saves are kept. The next start compiles the shaders again, so it will be slow for a while. ||| ¿Eliminar {0} de cachés?\n\n{1}\n\nCierra primero el juego. Se conservan los runners, el título traducido y las partidas guardadas. En el próximo inicio los shaders se compilarán de nuevo, así que irá lento durante un rato.
 Cleared {0} of caches. Could not delete:\n{1} ||| Se borraron {0} de cachés. No se pudo eliminar:\n{1}
 Cleared {0} of caches. ||| Se borraron {0} de cachés.

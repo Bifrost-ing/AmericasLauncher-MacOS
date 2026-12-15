@@ -779,7 +779,8 @@ public partial class MainWindow
 
     // ---- Storage & cache --------------------------------------------------------------------------------------
 
-    private sealed record RunnerStorageItem(RunnerProfile Profile, string Name, string SizeText, bool CanDelete);
+    private sealed record RunnerStorageItem(RunnerProfile Profile, string Name, string SizeText, bool CanDelete,
+        string CacheText = "", bool HasCache = false);
 
     private void UpdateCustomDirBoxes()
     {
@@ -791,43 +792,38 @@ public partial class MainWindow
 
     internal async Task RefreshStorageAsync()
     {
-        var cacheDir = RunnerService.PipelineCacheDir;
-        PipelineCachePathText.Text = cacheDir;
-
-        var (cacheBytes, items) = await Task.Run(() =>
+        // Every runner's cache, as Clear All Caches deletes them: VIctory's pipeline cache alone is 0 B for WinMac.
+        var (cacheBytes, cacheDirs, items) = await Task.Run(() =>
         {
-            var cBytes = RunnerService.GetDirectorySize(cacheDir);
+            var dirs = MacCaches.Existing().Select(c => c.Path).ToList();
+            var cBytes = dirs.Sum(RunnerService.GetDirectorySize);
             var list = _launchProfiles.Select(p =>
             {
                 var dir = RunnerService.SourceDir(p);
                 var bytes = RunnerService.GetDirectorySize(dir);
                 var exists = Directory.Exists(dir);
-                return new RunnerStorageItem(p, p.Name, exists ? RunnerService.FormatBytes(bytes) : "Not installed", exists);
+                var cache = exists ? MacCaches.OfRunner(dir).Sum(c => RunnerService.GetDirectorySize(c.Path)) : 0;
+                return new RunnerStorageItem(p, p.Name, exists ? RunnerService.FormatBytes(bytes) : "Not installed", exists,
+                    MacLocalizer.T("Cache") + " " + RunnerService.FormatBytes(cache), cache > 0);
             }).ToList();
-            return (cBytes, list);
+            return (cBytes, dirs, list);
         });
 
-        PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
-        DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
+        PipelineCachePathText.Text = cacheDirs.Count switch
+        {
+            0 => RunnerService.PipelineCacheDir,
+            1 => cacheDirs[0],
+            _ => string.Format(MacLocalizer.T("{0} folders, see Clear All Caches"), cacheDirs.Count)
+        };
+        PipelineCacheSizeText.Text = RunnerService.FormatBytes(cacheBytes);
+        DeletePipelineCacheButton.IsEnabled = cacheDirs.Count > 0;
         var installed = items.Where(i => i.CanDelete).ToList();   // a runner that is not there takes no room
         RunnerStorageList.ItemsSource = installed;
         RunnerStorageEmptyText.Text = MacLocalizer.T("No runners installed yet.");
         RunnerStorageEmptyText.IsVisible = installed.Count == 0;
     }
 
-    private async void DeletePipelineCache_Click(object? sender, RoutedEventArgs e)
-    {
-        try
-        {
-            using (BeginActivity("Deleting the pipeline cache"))
-                await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.PipelineCacheDir));
-            await RefreshStorageAsync();
-        }
-        catch (Exception ex)
-        {
-            await MessageDialog.ShowAsync(this, "Error", "Failed to delete pipeline cache: " + ex.Message);
-        }
-    }
+    private void DeletePipelineCache_Click(object? sender, RoutedEventArgs e) => ClearAllCaches_Click(sender, e);
 
     private async void ClearAllCaches_Click(object? sender, RoutedEventArgs e)
     {
@@ -862,6 +858,36 @@ public partial class MainWindow
         {
             ClearAllCachesButton.IsEnabled = true;
         }
+    }
+
+    private async void ClearRunnerCache_Click(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.Tag is not RunnerProfile profile) return;
+        var dir = RunnerService.SourceDir(profile);
+        var entries = await Task.Run(() => MacCaches.OfRunner(dir)
+            .Select(c => (Entry: c, Size: RunnerService.GetDirectorySize(c.Path))).ToList());
+        if (entries.Count == 0)
+        {
+            await MessageDialog.ShowAsync(this, profile.Name, MacLocalizer.T("There are no caches to clear."));
+            await RefreshStorageAsync();
+            return;
+        }
+        var list = string.Join("\n", entries.Select(c => $"•  {c.Entry.Path} ({RunnerService.FormatBytes(c.Size)})"));
+        var total = RunnerService.FormatBytes(entries.Sum(c => c.Size));
+        var yes = await MessageDialog.ShowAsync(this, profile.Name,
+            MacLocalizer.T($"Delete {total} of {profile.Name} caches?\n\n{list}\n\nClose the game first. The runner, the game and saves are kept. " +
+                           "The next start compiles the shaders again, so it will be slow for a while."),
+            yesNo: true);
+        if (!yes) return;
+
+        var failed = new List<string>();
+        long freed;
+        using (BeginActivity(MacLocalizer.T("Clearing caches")))
+            freed = await Task.Run(() => MacCaches.Clear(entries.Select(c => c.Entry), failed));
+        await RefreshStorageAsync();
+        await MessageDialog.ShowAsync(this, profile.Name, failed.Count == 0
+            ? MacLocalizer.T($"Cleared {RunnerService.FormatBytes(freed)} of caches.")
+            : MacLocalizer.T($"Cleared {RunnerService.FormatBytes(freed)} of caches. Could not delete:\n{string.Join("\n", failed)}"));
     }
 
     private async void DeleteRunner_Click(object? sender, RoutedEventArgs e)

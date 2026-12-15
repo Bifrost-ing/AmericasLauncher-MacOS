@@ -1500,12 +1500,18 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border Classes="inner-card" Margin="0,0,0,6">
-                                                    <Grid ColumnDefinitions="*,Auto,Auto">
+                                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
                                                         <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource Text.Heading}" VerticalAlignment="Center"/>
-                                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="13" FontWeight="SemiBold"
+                                                        <!-- The runner's own shader cache (in its Wine prefix), cleared apart from the others -->
+                                                        <TextBlock Grid.Column="1" Text="{Binding CacheText}" FontSize="12"
+                                                                   Foreground="{StaticResource Text.Muted}" VerticalAlignment="Center" Margin="16,0,8,0"/>
+                                                        <Button Grid.Column="2" Classes="patriot-blue-button danger-button" Content="Clear cache"
+                                                                Padding="12,6" IsEnabled="{Binding HasCache}" Tag="{Binding Profile}"
+                                                                Click="ClearRunnerCache_Click"/>
+                                                        <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontSize="13" FontWeight="SemiBold"
                                                                    Foreground="{StaticResource Text.BodyMuted}" VerticalAlignment="Center" Margin="16,0"/>
-                                                        <Button Grid.Column="2" Classes="patriot-blue-button danger-button" Content="Delete"
+                                                        <Button Grid.Column="4" Classes="patriot-blue-button danger-button" Content="Delete"
                                                                 Padding="12,6" IsEnabled="{Binding CanDelete}" Tag="{Binding Profile}"
                                                                 Click="DeleteRunner_Click"/>
                                                     </Grid>
