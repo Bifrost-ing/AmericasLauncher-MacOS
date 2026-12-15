@@ -117,7 +117,7 @@ public class SaveAndSessionTests
         w.ShowPage("SaveView");
         await UntilAsync(() => w.FindControl<Border>("SaveHistoryHost")!.Child != null);
         var texts = w.FindControl<Control>("SaveBackupsPanel")!.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToList();
-        Assert.Contains("Automatic backup: ON", texts);
+        Assert.Contains("Automatic backup", texts);
         Assert.Contains("Backup history", texts);
         Assert.Contains("No backups yet", texts);
         Assert.Contains("Saves found", texts);

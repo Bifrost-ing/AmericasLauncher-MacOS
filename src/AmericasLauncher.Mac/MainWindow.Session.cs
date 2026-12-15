@@ -120,7 +120,7 @@ public partial class MainWindow
 
         var folder = SessionRunnerFolder(key);
         var saves = SessionSaves(key);
-        SessionSettingsTile.IsVisible = Selected?.Id == key && RunnerPageGameSettingsButton.IsVisible;
+        SessionSettingsTile.IsVisible = Selected?.Id == key && GameSettingsCard.IsVisible;
         SessionRunnerTile.IsVisible = Directory.Exists(folder);
         SessionGameTile.IsVisible = Directory.Exists(_config.GameFolder);
         SessionSavesTile.IsVisible = saves != null && Directory.Exists(saves);
@@ -260,7 +260,7 @@ public partial class MainWindow
 
     private void SessionSettings_Click(object? sender, RoutedEventArgs e)
     {
-        if (_sessionKey is { } key && Selected?.Id == key) RunnerPageGameSettings_Click(sender, e);
+        if (_sessionKey is { } key && Selected?.Id == key) GameSettingsCard.BringIntoView();
     }
 
     private async void SessionBackup_Click(object? sender, RoutedEventArgs e)

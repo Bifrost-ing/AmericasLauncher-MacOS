@@ -181,6 +181,7 @@ public partial class MainWindow
     {
         var supported = Selected is { } sel && _catalog.SupportsConsole(sel);
         ConsoleButton.IsEnabled = supported;
+        ConsoleButton.IsVisible = supported;   // no greyed "N/A" button for a runner without the choice
         ConsoleButton.Content = !supported ? "Console: N/A" : SelectedConsoleMode switch
         {
             "s" => "Xbox Series S",
@@ -201,6 +202,7 @@ public partial class MainWindow
     {
         var supported = Selected is { } p && _catalog.Extras(p).Upscalers.Count > 0;
         UpscalerButton.IsEnabled = supported;
+        UpscalerButton.IsVisible = supported;
         UpscalerButton.Content = supported ? MacSettings.Label(SelectedUpscaler) : "Upscaler: N/A";
         ToolTip.SetTip(UpscalerButton, supported
             ? "Click to cycle the upscaler this runner offers: the game's own, AMD FSR, or Off. MetalFX is not offered by any Mac runner yet."

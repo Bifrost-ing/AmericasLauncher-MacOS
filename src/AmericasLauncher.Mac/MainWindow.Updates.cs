@@ -27,7 +27,6 @@ public partial class MainWindow
         _loadingSettings = true;
         AutoUpdateToggle.IsChecked = _config.AutoUpdate;
         _loadingSettings = false;
-        AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
         Opened += async (_, _) => await StartupUpdateCheckAsync();
     }
 
@@ -36,7 +35,6 @@ public partial class MainWindow
         if (_loadingSettings) return;
         _config.AutoUpdate = AutoUpdateToggle.IsChecked == true;
         _configService.Save(_config);
-        AutoUpdateToggle.Content = _config.AutoUpdate ? "Auto Update: ON" : "Auto Update: OFF";
     }
 
     private void ShowLauncherUpdate(MacUpdate? update)
@@ -135,13 +133,14 @@ public partial class MainWindow
             AutoUpdateBannerText.Text = $"Updating to {update.Tag}... the launcher restarts by itself.";
             AutoUpdateBanner.IsVisible = true;
         }
+        using var activity = BeginActivity(MacLocalizer.T("Downloading update") + " " + update.Tag, out var report);
         try
         {
             using var swap = await MacLauncherUpdater.ApplyAsync(UpdateHttp, update, bundle, Environment.ProcessId, msg =>
             {
                 LauncherUpdateStatusText.Text = msg;
                 if (banner) AutoUpdateBannerText.Text = $"Updating to {update.Tag}: {msg}";
-            });
+            }, progress: report);
             if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime life) life.Shutdown();
             else Close();
         }

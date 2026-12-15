@@ -87,7 +87,7 @@ public class SettingsTests
         var w = Open();
         var toggle = w.FindControl<ToggleButton>("UseRecommendedToggle")!;
         toggle.IsChecked = !toggle.IsChecked;
-        Assert.Equal(toggle.IsChecked == true ? "Recommended settings: ON" : "Recommended settings: OFF", toggle.Content);
+        Assert.Null(toggle.Content);
         Assert.Equal(toggle.IsChecked == true, new ConfigService().Load().UseRecommended);
         w.Close();
     }
@@ -115,13 +115,14 @@ public class SettingsTests
     }
 
     [AvaloniaFact]
-    public async Task Storage_Lists_Every_Runner_As_Not_Installed()
+    public async Task Storage_Lists_Only_Installed_Runners()
     {
         var w = Open();
         w.ShowPage("SettingsView");
         await w.RefreshStorageAsync();
-        var list = w.FindControl<ItemsControl>("RunnerStorageList")!;
-        Assert.Equal(AmericasLauncher.Mac.MacRunnerCatalog.Load().Profiles.Count, list.ItemCount);
+        // Nothing installed: no rows of "Not installed", one line that says so
+        Assert.Equal(0, w.FindControl<ItemsControl>("RunnerStorageList")!.ItemCount);
+        Assert.True(w.FindControl<TextBlock>("RunnerStorageEmptyText")!.IsVisible);
         w.Close();
     }
 

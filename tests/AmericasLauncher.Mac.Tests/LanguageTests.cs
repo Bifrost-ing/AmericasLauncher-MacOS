@@ -106,10 +106,10 @@ public class LanguageTests
         string[] Captions() => panel.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text ?? "").ToArray();
         var box = w.FindControl<ComboBox>("LanguageBox")!;
         box.SelectedIndex = 1;
-        Assert.Contains("РОЗДІЛЬНІСТЬ", Captions());
+        Assert.Contains("Роздільність", Captions());
         box.SelectedIndex = 0;
-        Assert.Contains("RESOLUTION", Captions());
-        Assert.DoesNotContain("РОЗДІЛЬНІСТЬ", Captions());
+        Assert.Contains("Resolution", Captions());
+        Assert.DoesNotContain("Роздільність", Captions());
         w.Close();
     }
 }

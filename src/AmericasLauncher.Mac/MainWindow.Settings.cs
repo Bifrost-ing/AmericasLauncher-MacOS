@@ -65,8 +65,6 @@ public partial class MainWindow
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
         _loadingSettings = false;
-        ShowPreLaunchTipsToggle.Content = _config.ShowPreLaunchTips ? "Show Pre-launch Tips: ON" : "Show Pre-launch Tips: OFF";
-        UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         ApplyReviewBeforeBuild();
         UpdateCustomDirBoxes();
         UpdateFidelityFxDirBox();
@@ -126,7 +124,6 @@ public partial class MainWindow
     {
         if (_loadingSettings) return;
         _config.UseRecommended = UseRecommendedToggle.IsChecked == true;
-        UseRecommendedToggle.Content = _config.UseRecommended ? "Recommended settings: ON" : "Recommended settings: OFF";
         _configService.Save(_config);
     }
 
@@ -181,21 +178,24 @@ public partial class MainWindow
     {
         GameSettingsPanel.Children.Clear();
         GameSettingsStatusText.Text = "";
-        RunnerPageGameSettingsButton.IsVisible = false;   // a runner page shows it only for a runner with the F10 menu
+        GameSettingsCard.IsVisible = false;   // a runner page shows it only for a runner with the F10 menu
         if (Selected is not { } profile) return;
         var known = MacGameSettings.For(profile);
         var path = MacGameSettings.FilePath(profile, _catalog.Extras(profile));
         if (known.Count == 0 || path is null) return;
-        RunnerPageGameSettingsButton.IsVisible = true;
+        GameSettingsCard.IsVisible = true;
         // Only the options tried on a Mac: the title's own [untested] ones could stop it or spoil the picture
         // (Vodka macOS shows them all, as its F10 menu does, under a heading that says they are untested).
         var untested = MacGameSettings.ShowsUntested(profile);
+        var hidden = MacGameSettings.HiddenIniKeys(profile);
         IReadOnlyList<GameSettingEntry> entries = MacGameSettings.ReadDescribed(path)
-            .Where(e => untested || !e.Section.Equals("untested", StringComparison.OrdinalIgnoreCase)).ToList();
+            .Where(e => untested || !e.Section.Equals("untested", StringComparison.OrdinalIgnoreCase))
+            .Where(e => !hidden.Contains(e.Key)).ToList();
         if (entries.Count == 0)
-            entries = known.Select(o => new GameSettingEntry("picture", o.Key, o.Label, "", o.Choices, true)).ToList();
+            entries = known.Where(o => !hidden.Contains(o.Key))
+                .Select(o => new GameSettingEntry("picture", o.Key, o.Label, "", o.Choices, true)).ToList();
         // The options that are launch variables now (resolution, frame-rate cap, upscaler mode...), first.
-        entries = MacGameSettings.LaunchVariables(profile).Concat(entries).ToList();
+        entries = MacGameSettings.LaunchVariables(profile).Where(e => e.Key != PlayWithKey).Concat(entries).ToList();
         var values = MacGameSettings.Read(path);
         var place = MacGameSettings.PlacerFor(profile);
         var byTab = entries.GroupBy(e => place(e).Tab).ToDictionary(g => g.Key, g => g.ToList());
@@ -203,6 +203,8 @@ public partial class MainWindow
         var tabs = order.Where(byTab.ContainsKey).Concat(byTab.Keys.Except(order)).ToList();
         if (!tabs.Contains(_gameSettingsTab)) _gameSettingsTab = tabs[0];
 
+        if (MacGameSettings.QuickSets(profile) is { Count: > 0 } sets)
+            GameSettingsPanel.Children.Add(QuickSetsRow(profile, sets));
         var bar = new WrapPanel();
         var host = new ContentControl { Margin = new Thickness(0, 4, 0, 0) };
         foreach (var tab in tabs)
@@ -225,12 +227,15 @@ public partial class MainWindow
         GameSettingsPanel.Children.Add(barBorder);
         host.Content = GameSettingsTab(byTab[_gameSettingsTab], values, path, place);
         GameSettingsPanel.Children.Add(host);
+        // Where the file is matters only to someone who looks for it: the path is the tooltip, not a line of text
         GameSettingsStatusText.Text = File.Exists(path)
-            ? MacLocalizer.T("File: " + path)
-            : MacLocalizer.T("Start the game once with this runner: it writes the file with every option. It will be at: " + path);
+            ? MacLocalizer.T("Saved in the runner's settings.ini.")
+            : MacLocalizer.T("Start the game once with this runner: it writes the file with every option.");
+        ToolTip.SetTip(GameSettingsStatusText, path);
     }
 
-    /// <summary>One tab of the Game Settings card: its sections, each a header over a row of tiles.</summary>
+    /// <summary>One tab of the Game Settings card: its sections, each a header over a group of rows, as in
+    /// System Settings.</summary>
     private Control GameSettingsTab(List<GameSettingEntry> entries, Dictionary<string, string> values, string path,
         Func<GameSettingEntry, (string Tab, string Section)> place)
     {
@@ -239,40 +244,55 @@ public partial class MainWindow
         {
             content.Children.Add(new TextBlock
             {
-                Text = MacLocalizer.T(section.Key), FontSize = 13, FontWeight = FontWeight.SemiBold,
-                Foreground = Brush.Parse("#FFFFFF"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 8)
+                // "Size and frame rate: launch variables, saved in…" shows as "Size and frame rate": where it is
+                // saved is the launcher's business, not the player's.
+                Text = MacLocalizer.T(section.Key).Split(':')[0].Trim(), FontSize = 13, FontWeight = FontWeight.SemiBold,
+                Foreground = Brush.Parse("#FFFFFF"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(4, 12, 0, 6)
             });
-            var tiles = new WrapPanel();
-            foreach (var entry in section) tiles.Children.Add(GameSettingTile(entry, values, path));
-            content.Children.Add(tiles);
+            var rows = new StackPanel();
+            foreach (var entry in section)
+            {
+                if (rows.Children.Count > 0)
+                    rows.Children.Add(new Border { Height = 1, Background = Brush.Parse("#14FFFFFF"), Margin = new Thickness(0) });
+                rows.Children.Add(GameSettingTile(entry, values, path));
+            }
+            content.Children.Add(new Border
+            {
+                Child = rows, Background = Brush.Parse("#0AFFFFFF"), BorderBrush = Brush.Parse("#12FFFFFF"),
+                BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(14, 0)
+            });
         }
         return content;
     }
 
-    /// <summary>A tile: the option's name, its values ("default" first) and when a change takes effect; its
-    /// description is the tooltip. A pick is written to settings.ini at once.</summary>
+    /// <summary>A row: the option's name and, under it, what it does in full; its values ("default" first) in a
+    /// pop-up at the right. A pick is written at once.</summary>
     private Control GameSettingTile(GameSettingEntry entry, Dictionary<string, string> values, string path)
     {
-        var tile = new StackPanel { Width = 236, Margin = new Thickness(0, 0, 14, 14) };
-        if (entry.Hint.Length > 0) ToolTip.SetTip(tile, MacLocalizer.T(entry.Hint));
-        tile.Children.Add(new TextBlock
+        var tile = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Margin = new Thickness(0, 10) };
+        var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
+        tile.Children.Add(text);
+        text.Children.Add(new TextBlock
         {
-            Text = MacLocalizer.T(entry.Label).ToUpperInvariant(), FontSize = 11, FontWeight = FontWeight.SemiBold,
-            Foreground = Brush.Parse("#A3A3AD"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 4)
+            Text = MacLocalizer.T(entry.Label), FontSize = 13, FontWeight = FontWeight.Medium,
+            Foreground = Brush.Parse("#F2F2F7"), TextWrapping = TextWrapping.Wrap
         });
         var launch = entry.Section == MacGameSettings.LaunchSection;
         var items = new List<string> { "default" };
         items.AddRange(entry.Choices);
         var current = launch
-            ? LaunchVariable(entry.Key) is { } set ? MacGameSettings.LaunchChoice(entry, set) : "default"
+            ? MacGameSettings.CurrentChoice(entry, LaunchVariable)
             : values.TryGetValue(entry.Key, out var v) ? v : "default";
         if (!items.Contains(current, StringComparer.OrdinalIgnoreCase)) items.Add(current);
         var box = new ComboBox
         {
-            ItemsSource = items, Width = 224, HorizontalAlignment = HorizontalAlignment.Left,
+            ItemsSource = items, Width = 200, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center,
             SelectedItem = items.First(i => i.Equals(current, StringComparison.OrdinalIgnoreCase))
         };
         box.Classes.Add("modern-combo-box");
+        // The values by name in the chosen language ("default", "on", "fit 16:9"...); the saved value stays English.
+        box.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<string>(
+            (choice, _) => new TextBlock { Text = MacLocalizer.T(choice ?? "") });
         box.SelectionChanged += (_, _) =>
         {
             if (box.SelectedItem is not string value) return;
@@ -280,8 +300,8 @@ public partial class MainWindow
             {
                 if (value.Equals(current, StringComparison.OrdinalIgnoreCase)) return;
                 current = value;
-                GameSettingsStatusText.Text = SetLaunchVariable(entry.Key,
-                    value == "default" ? null : MacGameSettings.LaunchValue(entry, value)) is { } problem
+                var problem = ApplyLaunchChoice(entry, value, path);
+                GameSettingsStatusText.Text = problem is not null
                     ? MacLocalizer.T("Not saved: " + problem)
                     : MacLocalizer.T($"Saved: {entry.Label} = {value}");
                 return;
@@ -297,13 +317,77 @@ public partial class MainWindow
                 GameSettingsStatusText.Text = MacLocalizer.T("Not saved: " + ex.Message);
             }
         };
+        Grid.SetColumn(box, 1);
         tile.Children.Add(box);
-        tile.Children.Add(new TextBlock
-        {
-            Text = MacLocalizer.T(entry.Now ? "Takes effect at once" : "Takes effect at the next start"), FontSize = 11,
-            Foreground = Brush.Parse(entry.Now ? "#4ADE80" : "#F0C850"), Margin = new Thickness(0, 3, 0, 0)
-        });
+        if (entry.Hint.Length > 0)   // what it does, in full: nothing cut off with "…"
+            text.Children.Add(new TextBlock
+            {
+                Text = MacLocalizer.T(entry.Hint), FontSize = 11.5, Foreground = Brush.Parse("#98989F"),
+                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
+            });
+        // The page says once that changes apply at the next start; a row says so only when it is the exception.
+        if (entry.Now)
+            text.Children.Add(new TextBlock
+            {
+                Text = MacLocalizer.T("Takes effect at once"), FontSize = 11,
+                Foreground = Brush.Parse("#30D158"), Margin = new Thickness(0, 3, 0, 0)
+            });
         return tile;
+    }
+
+    /// <summary>Sets a launch tile's variable to <paramref name="value"/> ("default" removes it) and the variables
+    /// linked to it; an F10 option it overrides goes back to default. Returns the problem when not saved.</summary>
+    private string? ApplyLaunchChoice(GameSettingEntry entry, string value, string? path)
+    {
+        var problem = SetLaunchVariable(entry.Key, value == "default" ? null : MacGameSettings.LaunchValue(entry, value));
+        foreach (var (name, linked) in MacGameSettings.LinkedValues(entry, value))
+        {
+            if (!name.StartsWith(MacGameSettings.IniPrefix, StringComparison.Ordinal))
+                problem ??= SetLaunchVariable(name, linked);
+            else if (linked != null && path != null)   // an F10 option the tile overrides (the upscaler): back to default
+                try { MacGameSettings.Write(path, name[MacGameSettings.IniPrefix.Length..], linked); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { problem ??= ex.Message; }
+        }
+        return problem;
+    }
+
+    /// <summary>One click sets: Fastest, Balanced, Best picture and Reset, over the launch variables they name.</summary>
+    private Control QuickSetsRow(RunnerProfile profile, IReadOnlyList<MacGameSettings.QuickSet> sets)
+    {
+        var row = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
+        row.Children.Add(new TextBlock
+        {
+            Text = MacLocalizer.T("Quick set-up: one click picks the main options for you. You can change any of them below."),
+            FontSize = 12.5, Foreground = Brush.Parse("#C7C7CF"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
+        });
+        var buttons = new WrapPanel();
+        foreach (var set in sets)
+        {
+            var b = new Button { Content = MacLocalizer.T(set.Name), Padding = new Thickness(16, 8), Margin = new Thickness(0, 0, 8, 6) };
+            b.Classes.Add("patriot-blue-button");
+            ToolTip.SetTip(b, MacLocalizer.T(set.Hint));
+            b.Click += async (_, _) =>
+            {
+                if (set.Values.Count == 0 && !await MessageDialog.ShowAsync(this, MacLocalizer.T(set.Name),
+                        MacLocalizer.T("Set every option on this page back to default?"), yesNo: true))
+                    return;
+                string? problem = null;
+                var names = set.Values.Count == 0 ? MacGameSettings.LaunchVariables(profile).SelectMany(VariablesOf) : set.Values.Keys;
+                foreach (var name in names.Distinct().ToList())
+                    problem ??= SetLaunchVariable(name, set.Values.TryGetValue(name, out var value) ? value : null);
+                UpdateGameSettings();
+                GameSettingsStatusText.Text = problem is null
+                    ? MacLocalizer.T($"Saved: {MacLocalizer.T(set.Name)}") + " · " + MacLocalizer.T("Takes effect at the next start")
+                    : MacLocalizer.T("Not saved: " + problem);
+            };
+            buttons.Children.Add(b);
+        }
+        row.Children.Add(buttons);
+        return row;
+
+        static IEnumerable<string> VariablesOf(GameSettingEntry e) =>
+            new[] { e.Key }.Concat((e.Also ?? new Dictionary<string, IReadOnlyDictionary<string, string?>>())
+                .SelectMany(a => a.Value.Keys).Where(k => !k.StartsWith(MacGameSettings.IniPrefix, StringComparison.Ordinal)));
     }
 
     /// <summary>The selected runner's own launch-options value of <paramref name="name"/>, or null when unset.</summary>
@@ -369,7 +453,7 @@ public partial class MainWindow
         status.Text = string.IsNullOrWhiteSpace(url)
             ? "Cleared. This Custom Runner's buttons are disabled until a GitHub URL is set."
             : $"Saved: {url}";
-        status.Foreground = string.IsNullOrWhiteSpace(url) ? Brush.Parse("#F0C850") : Brush.Parse("#4ADE80");
+        status.Foreground = string.IsNullOrWhiteSpace(url) ? Brush.Parse("#FFD60A") : Brush.Parse("#30D158");
 
         UpdateRunnerLegendAndButtons(Selected);
     }
@@ -400,7 +484,6 @@ public partial class MainWindow
     {
         if (_loadingSettings) return;
         var on = ShowPreLaunchTipsToggle.IsChecked == true;
-        ShowPreLaunchTipsToggle.Content = on ? "Show Pre-launch Tips: ON" : "Show Pre-launch Tips: OFF";
         if (_config.ShowPreLaunchTips == on) return;
         _config.ShowPreLaunchTips = on;
         _configService.Save(_config);
@@ -421,7 +504,6 @@ public partial class MainWindow
     private void ApplyReviewBeforeBuild()
     {
         var review = _config.ReviewBeforeBuild;
-        ReviewBeforeBuildToggle.Content = review ? "Review Before Build: ON" : "Review Before Build: OFF";
         UpdateSourceButton.IsVisible = review;
         InstallButton.Content = review ? "⚙  Build" : "Install / Update";
         ToolTip.SetTip(InstallButton, review ? "Build the source that is already downloaded. The source is not updated." : null);
@@ -490,7 +572,7 @@ public partial class MainWindow
 
         UpdateEnvRowsEmptyText();
         if (_launchStore.LoadProblem is { } problem)
-            SetLaunchOptionsStatus(problem, Brush.Parse("#F0C850"));
+            SetLaunchOptionsStatus(problem, Brush.Parse("#FFD60A"));
         else
             SetLaunchOptionsStatus(DescribeLaunchOptions(options), Brush.Parse("#A3A3AD"));
     }
@@ -564,7 +646,7 @@ public partial class MainWindow
         var env = LaunchOptionsService.ParseEnv(text, out var errors);
         if (env.Count == 0)
         {
-            SetLaunchOptionsStatus("Nothing to paste: copy lines like NAME=value first.", Brush.Parse("#F87171"));
+            SetLaunchOptionsStatus("Nothing to paste: copy lines like NAME=value first.", Brush.Parse("#FF453A"));
             return;
         }
 
@@ -585,7 +667,7 @@ public partial class MainWindow
         UpdateEnvRowsEmptyText();
         FlushLaunchOptionsSave(force: true);
         if (errors.Count > 0)
-            SetLaunchOptionsStatus(LaunchOptionsStatusText.Text + $" Skipped {errors.Count} line(s). {errors[0]}", Brush.Parse("#F0C850"));
+            SetLaunchOptionsStatus(LaunchOptionsStatusText.Text + $" Skipped {errors.Count} line(s). {errors[0]}", Brush.Parse("#FFD60A"));
     }
 
     /// <summary>Copies the variables as NAME=value lines (what Paste list reads), plus the extra arguments as a comment.</summary>
@@ -607,11 +689,11 @@ public partial class MainWindow
         try
         {
             if (Clipboard is { } clipboard) await clipboard.SetTextAsync(sb.ToString());
-            SetLaunchOptionsStatus($"Copied {rows.Count} variable(s) to the clipboard.", Brush.Parse("#4ADE80"));
+            SetLaunchOptionsStatus($"Copied {rows.Count} variable(s) to the clipboard.", Brush.Parse("#30D158"));
         }
         catch (Exception ex)
         {
-            SetLaunchOptionsStatus("Could not copy: " + ex.Message, Brush.Parse("#F87171"));
+            SetLaunchOptionsStatus("Could not copy: " + ex.Message, Brush.Parse("#FF453A"));
         }
     }
 
@@ -668,17 +750,17 @@ public partial class MainWindow
         _launchStore.Set(profile.Id, options);
         if (_launchStore.Save() is { } saveError)
         {
-            SetLaunchOptionsStatus("Not saved: " + saveError, Brush.Parse("#F87171"));
+            SetLaunchOptionsStatus("Not saved: " + saveError, Brush.Parse("#FF453A"));
             return;
         }
 
         var saved = "Saved. " + DescribeLaunchOptions(options);
         if (_launchStore.TakeNotice() is { } notice)
-            SetLaunchOptionsStatus($"{saved} {notice}", Brush.Parse("#F0C850"));
+            SetLaunchOptionsStatus($"{saved} {notice}", Brush.Parse("#FFD60A"));
         else if (problems > 0)
-            SetLaunchOptionsStatus($"{saved} {problems} row(s) skipped. {firstProblem}", Brush.Parse("#F0C850"));
+            SetLaunchOptionsStatus($"{saved} {problems} row(s) skipped. {firstProblem}", Brush.Parse("#FFD60A"));
         else
-            SetLaunchOptionsStatus(saved, Brush.Parse("#4ADE80"));
+            SetLaunchOptionsStatus(saved, Brush.Parse("#30D158"));
     }
 
     private static string DescribeLaunchOptions(RunnerLaunchOptions? options)
@@ -727,14 +809,18 @@ public partial class MainWindow
 
         PipelineCacheSizeText.Text = Directory.Exists(cacheDir) ? RunnerService.FormatBytes(cacheBytes) : "0 B";
         DeletePipelineCacheButton.IsEnabled = Directory.Exists(cacheDir);
-        RunnerStorageList.ItemsSource = items;
+        var installed = items.Where(i => i.CanDelete).ToList();   // a runner that is not there takes no room
+        RunnerStorageList.ItemsSource = installed;
+        RunnerStorageEmptyText.Text = MacLocalizer.T("No runners installed yet.");
+        RunnerStorageEmptyText.IsVisible = installed.Count == 0;
     }
 
     private async void DeletePipelineCache_Click(object? sender, RoutedEventArgs e)
     {
         try
         {
-            await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.PipelineCacheDir));
+            using (BeginActivity("Deleting the pipeline cache"))
+                await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.PipelineCacheDir));
             await RefreshStorageAsync();
         }
         catch (Exception ex)
@@ -764,7 +850,9 @@ public partial class MainWindow
         try
         {
             var failed = new List<string>();
-            var freed = await Task.Run(() => MacCaches.ClearAll(failed));
+            long freed;
+            using (BeginActivity("Clearing caches"))
+                freed = await Task.Run(() => MacCaches.ClearAll(failed));
             await RefreshStorageAsync();
             await MessageDialog.ShowAsync(this, MacLocalizer.T("Clear All Caches"), failed.Count == 0
                 ? MacLocalizer.T($"Cleared {RunnerService.FormatBytes(freed)} of caches.")
@@ -781,7 +869,8 @@ public partial class MainWindow
         if ((sender as Control)?.Tag is not RunnerProfile profile) return;
         try
         {
-            await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.SourceDir(profile)));
+            using (BeginActivity(MacLocalizer.T("Removing") + " " + profile.Name))
+                await Task.Run(() => RunnerService.DeleteDirectorySafe(RunnerService.SourceDir(profile)));
             _config.InstalledVersions.Remove(profile.Id);
             _configService.Save(_config);
             profile.HealthState = RunnerHealthState.NotInstalled;
@@ -894,15 +983,16 @@ public partial class MainWindow
 
     private async void CoolStart_Click(object? sender, RoutedEventArgs e)
     {
-        var yes = await MessageDialog.ShowAsync(this, "Cool Start (Clean Reset)",
-            "Cool Start will delete all installed runners (Victory / XCL), pipeline/shader cache, and reset Americas Launcher local files.\n\nAre you sure you want to start fresh?",
+        var yes = await MessageDialog.ShowAsync(this, MacLocalizer.T("Start Over"),
+            MacLocalizer.T("This deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings. It cannot be undone.\n\nStart over?"),
             yesNo: true);
         if (!yes) return;
 
         try
         {
-            CoolStartReset();
-            await MessageDialog.ShowAsync(this, "Cool Start", "Cool Start complete. All runners and local files have been reset.");
+            using (BeginActivity("Starting over"))
+                CoolStartReset();
+            await MessageDialog.ShowAsync(this, MacLocalizer.T("Start Over"), MacLocalizer.T("Done. The launcher is as on a first start."));
         }
         catch (Exception ex)
         {

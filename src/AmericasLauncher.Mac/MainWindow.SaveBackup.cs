@@ -350,7 +350,7 @@ public partial class MainWindow
         var title = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
         title.Children.Add(new TextBlock
         {
-            Text = "Automatic backup: " + (_config.SaveBackupAuto ? "ON" : "OFF"), FontSize = 14, FontWeight = FontWeight.SemiBold, Foreground = Res("Text.Heading")
+            Text = "Automatic backup", FontSize = 14, FontWeight = FontWeight.SemiBold, Foreground = Res("Text.Heading")
         });
         title.Children.Add(new TextBlock { Text = $"Keeps your best save in {SaveBackupStore.SlotCount} backup slots.", Classes = { "card-note" }, Margin = new Avalonia.Thickness(0, 2, 0, 0) });
         head.Children.Add(title);
@@ -404,7 +404,7 @@ public partial class MainWindow
         bestStack.Children.Add(bestLine);
         body.Children.Add(bestStack);
 
-        var pick = new ComboBox { Classes = { "modern-combo-box" }, Width = 230 };
+        var pick = new ComboBox { Classes = { "modern-combo-box" }, Width = 260 };
         pick.Items.Add(new ComboBoxItem { Content = "Most progress, then newest", Tag = "progress" });
         pick.Items.Add(new ComboBoxItem { Content = "Newest, then most progress", Tag = "latest" });
         pick.SelectedIndex = _config.SaveBackupPick == "latest" ? 1 : 0;

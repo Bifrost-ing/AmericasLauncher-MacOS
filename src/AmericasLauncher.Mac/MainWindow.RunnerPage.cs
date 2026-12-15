@@ -74,11 +74,14 @@ public partial class MainWindow
         if (!ReferenceEquals(RunnerBox.SelectedItem, profile)) RunnerBox.SelectedItem = profile;
         RunnerPageTitle.Text = profile.Name;
         RunnerPageDescription.Text = MacLocalizer.T(profile.Notes ?? "");
-        RunnerPageGitHubButton.IsVisible = !string.IsNullOrWhiteSpace(profile.GitUrl);
         RunnerPageF10Hint.IsVisible = MacGameSettings.For(profile).Count > 0;
         UpdateConsoleCard(profile);
-        RunnerPageUninstallButton.IsVisible = MacRunnerUninstall.CanUninstall(profile);
-        RunnerPageUninstallButton.IsEnabled = _installCts == null && _launchCts == null;
+        UpdateGameSettings();   // read settings.ini again: the game or its F10 menu may have written it since
+        UpdateRunnerToolButton(profile);
+        RunnerPageControlsButton.IsVisible = MacGameSettings.PreparesRecentPipelines(profile) && RunnerService.HasSource(profile);
+        UpdatePlayWith(profile);
+        PlaceLaunchOptions(profile);
+        RunnerPageGameCard.IsVisible = RunnerPageGameToggles.Children.Any(c => c.IsVisible);
         RunnerPageLog.CaretIndex = RunnerPageLog.Text?.Length ?? 0;
     }
 
@@ -94,7 +97,12 @@ public partial class MainWindow
 
     private void RunnerPageLaunchOptions_Click(object? sender, RoutedEventArgs e)
     {
-        if (Selected is { } p) OpenRunnerSettings_Click(new Button { Tag = p }, e);
+        if (RunnerPageAdvanced.IsVisible)
+        {
+            RunnerPageAdvanced.IsExpanded = true;
+            RunnerPageAdvanced.BringIntoView();
+        }
+        else if (Selected is { } p) OpenRunnerSettings_Click(new Button { Tag = p }, e);
     }
 
     /// <summary>Asks the player to remove a runner's copy (false = Cancel). A seam for tests.</summary>
@@ -111,7 +119,8 @@ public partial class MainWindow
         if (!ok) return;
         try
         {
-            MacRunnerUninstall.Uninstall(profile);
+            using var activity = BeginActivity(MacLocalizer.T("Removing") + " " + profile.Name);
+            await Task.Run(() => MacRunnerUninstall.Uninstall(profile));   // a large build: off the UI thread
             Log(MacLocalizer.T($"{profile.Name} was uninstalled. Your saves and settings were kept."));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -125,13 +134,69 @@ public partial class MainWindow
         OpenRunnerPage(profile.Id);
     }
 
+    // ---- The runner's add-on (mac.tool: WinMac's FSR 4) -----------------------------------------------------------
+
+    private void UpdateRunnerToolButton(RunnerProfile profile)
+    {
+        var tool = _catalog.Extras(profile).Tool;
+        // A first-run step: on the page until it is done (or while it runs), then only in the More menu.
+        RunnerPageToolButton.IsVisible = tool != null && _catalog.IsInstalled(profile)
+            && (!_catalog.ToolInstalled(profile) || _toolRunning);
+        if (tool == null) return;
+        var installed = _catalog.ToolInstalled(profile);
+        RunnerPageToolButton.Content = MacLocalizer.T(_installCts != null && _toolRunning ? "■  Cancel"
+            : installed && tool.ReinstallLabel != "" ? tool.ReinstallLabel : tool.Label);
+        RunnerPageToolButton.IsEnabled = _launchCts == null && (_installCts == null || _toolRunning);
+        ToolTip.SetTip(RunnerPageToolButton, MacLocalizer.T(tool.Hint));
+    }
+
+    /// <summary>WinMac's Prepare recent pipelines: a start with WINMAC_PREWARM=recent, which rebuilds the Metal pipelines
+    /// of earlier play with the current settings and quits without playing.</summary>
+    private void RunnerPageRecent_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_launchCts != null || _installCts != null) return;
+        Log(MacLocalizer.T("Preparing the Metal pipelines of your earlier play. This takes several minutes; the game quits by itself."));
+        CurrentOperation = LaunchAsync(oneOff: new Dictionary<string, string> { ["WINMAC_PREWARM"] = "recent" });
+    }
+
+    /// <summary>True while the add-on's script runs (the button is its Cancel then).</summary>
+    private bool _toolRunning;
+
+    /// <summary>Runs the add-on's script; while it runs, the same button cancels it. Not while a game runs: the
+    /// build would take memory the game needs.</summary>
+    private async void RunnerPageTool_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_toolRunning)
+        {
+            Log("Cancelling...");
+            _installCts?.Cancel();
+            return;
+        }
+        if (Selected is not { } profile || _installCts != null || _launchCts != null) return;
+        using var cts = new CancellationTokenSource();
+        _installCts = cts;
+        _toolRunning = true;
+        SetBusy(true);
+        UpdateRunnerToolButton(profile);
+        try { await Installer.RunToolAsync(profile, Log, cts.Token); }
+        catch (Exception ex) { Log("ERROR: " + ex.Message); }
+        finally
+        {
+            _installCts = null;
+            _toolRunning = false;
+            SetBusy(false);
+            UpdateRunnerToolButton(profile);
+        }
+    }
+
     // ---- Xbox Series S / X (the `console` of the runner's macos.ini) ---------------------------------------------
 
     private void UpdateConsoleCard(RunnerProfile profile)
     {
         var ini = _catalog.Extras(profile).GameDirIni;
         RunnerPageConsoleCard.IsVisible = ini != "";
-        RunnerPageConsoleButton.IsVisible = ini == ""; // the card replaces the banner chip, which is N/A for these runners
+        // The card replaces the banner chip; a runner with no console choice shows neither (no disabled "N/A" button).
+        RunnerPageConsoleButton.IsVisible = ini == "" && _catalog.SupportsConsole(profile);
         if (ini == "") return;
         var console = MacGameDirIni.ConsoleOf(profile, ini);
         RunnerPageSeriesThumb.HorizontalAlignment = console == "series-s"
@@ -148,29 +213,5 @@ public partial class MainWindow
         try { MacGameDirIni.SetConsole(profile, _catalog.Extras(profile).GameDirIni, console); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log("[!!] " + ex.Message); }
         UpdateConsoleCard(profile);
-    }
-
-    // ---- Game Settings pop-up (as in the Windows launcher: the settings move into a window and back) -------------
-
-    private async void RunnerPageGameSettings_Click(object? sender, RoutedEventArgs e)
-    {
-        UpdateGameSettings();   // read the file again: the game or its menu may have written it since
-        var host = (Border)GameSettingsCard;
-        if (GameSettingsBody.Parent != host) return;   // already in a pop-up
-        host.Child = null;
-        var win = NewDialog(MacLocalizer.T("Game Settings"), 860, 700);
-        GameSettingsBody.Margin = new Avalonia.Thickness(4, 0, 12, 0);
-        var close = DialogButton(MacLocalizer.T("Close"), primary: true);
-        close.Click += (_, _) => win.Close();
-        var scroll = new ScrollViewer { Content = GameSettingsBody, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto };
-        win.Content = DialogLayout([scroll], close);
-        try { await win.ShowDialog(this); }
-        finally
-        {
-            scroll.Content = null;   // let go of the body before it goes back to its host
-            win.Content = null;
-            GameSettingsBody.Margin = default;
-            host.Child = GameSettingsBody;
-        }
     }
 }

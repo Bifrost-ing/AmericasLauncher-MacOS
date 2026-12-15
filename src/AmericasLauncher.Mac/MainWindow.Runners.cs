@@ -143,7 +143,12 @@ public partial class MainWindow
         if (!busy) UpdateBenchButton();   // an install may have just made the runner benchmarkable
         RunnerBox.IsEnabled = !busy;
         Progress.IsIndeterminate = busy;
+        if (busy && _busyActivity == null)
+            _busyActivity = BeginActivity((Selected?.Name ?? "Runner") + ": " + MacLocalizer.T("working…"));
+        else if (!busy) { _busyActivity?.Dispose(); _busyActivity = null; }
     }
+
+    private IDisposable? _busyActivity;
 
     // ---- Launch / Stop -----------------------------------------------------------------------------------------
 
@@ -171,7 +176,8 @@ public partial class MainWindow
     private void UpdateBenchButton() =>
         BenchButton.IsVisible = Selected is { } p && _catalog.IsInstalled(p) && MacBenchmark.Supported(RunnerService.SourceDir(p));
 
-    private async Task LaunchAsync(bool benchmark = false)
+    /// <param name="oneOff">Variables for this start only (WinMac's Prepare recent pipelines), over everything else.</param>
+    private async Task LaunchAsync(bool benchmark = false, IReadOnlyDictionary<string, string>? oneOff = null)
     {
         if (Selected is not { } profile) return;
         FlushLaunchOptionsSave();
@@ -235,7 +241,7 @@ public partial class MainWindow
                 {
                     if (ReferenceEquals(_launchCts, cts)) ShowGameStatus(text);
                 }),
-                extraEnv: benchEnv,
+                extraEnv: benchEnv ?? oneOff,
                 memoryKey: GpuKey,
                 rayTracing: !_macSettings.RayTracingOff.Contains(profile.Id),
                 lightingEnv: LightingEnvFor(profile));
@@ -277,11 +283,11 @@ public partial class MainWindow
     {
         if (MacMemory.Pressure() is not var (free, swap))
         {
-            SetStatus(game, Brush.Parse("#4ADE80"));
+            SetStatus(game, Brush.Parse("#30D158"));
             return;
         }
         var (memory, level) = MacMemory.Describe(free, swap);
-        SetStatus($"{game} · {memory}", level switch { 2 => Brush.Parse("#F87171"), 1 => Brush.Parse("#F0C850"), _ => Brush.Parse("#4ADE80") });
+        SetStatus($"{game} · {memory}", level switch { 2 => Brush.Parse("#FF453A"), 1 => Brush.Parse("#FFD60A"), _ => Brush.Parse("#30D158") });
         if (level == 2 && _memoryWarned < 2)
         {
             _memoryWarned = 2;
@@ -412,7 +418,7 @@ public partial class MainWindow
                 if (source != "")
                 {
                     VersionText.Text = $"Source: {source} · not built yet";
-                    SetStatus("Downloaded, not built", Brush.Parse("#F0C850"));
+                    SetStatus("Downloaded, not built", Brush.Parse("#FFD60A"));
                 }
                 else
                 {
@@ -440,9 +446,9 @@ public partial class MainWindow
             if (ticket != _refreshCounter) return;
             switch (status)
             {
-                case UpdateStatus.UpToDate when needsBuild: SetStatus("Source newer than build", Brush.Parse("#F0C850")); break;
-                case UpdateStatus.UpToDate: SetStatus("Up to date", Brush.Parse("#4ADE80")); break;
-                case UpdateStatus.UpdateAvailable: SetStatus("New update available", Brush.Parse("#F0C850")); break;
+                case UpdateStatus.UpToDate when needsBuild: SetStatus("Source newer than build", Brush.Parse("#FFD60A")); break;
+                case UpdateStatus.UpToDate: SetStatus("Up to date", Brush.Parse("#30D158")); break;
+                case UpdateStatus.UpdateAvailable: SetStatus("New update available", Brush.Parse("#FFD60A")); break;
                 default: SetStatus("Could not check for updates", Brush.Parse("#A3A3AD")); break;
             }
         }

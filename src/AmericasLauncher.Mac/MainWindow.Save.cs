@@ -77,7 +77,7 @@ public partial class MainWindow
             _savesFolder = MacVictoryFolders.FindSaves(home);
         }
         SaveOpenButton.IsEnabled = _savesFolder != null;
-        SaveDot.Fill = Avalonia.Media.Brush.Parse(_savesFolder != null ? "#4ADE80" : "#9C9CA6");
+        SaveDot.Fill = Avalonia.Media.Brush.Parse(_savesFolder != null ? "#30D158" : "#9C9CA6");
         SavePathBox.Text = _savesFolder ?? Path.Combine(home, "data", "<TITLE_ID>", "saves");
         SaveInfoText.IsVisible = _savesFolder == null;
         SaveInfoText.Text = p == null

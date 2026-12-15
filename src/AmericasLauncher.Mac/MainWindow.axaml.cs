@@ -162,6 +162,7 @@ public partial class MainWindow : Window
         FoldersView.IsVisible = checkedButton == FoldersNavButton;
         RunnerView.IsVisible = checkedButton.Tag is string;
         if (checkedButton.Tag is string runnerId) OpenRunnerPage(runnerId);
+        else PlaceLaunchOptions(null);   // the launch options editor goes back to Settings
         UpdateTitleSection(checkedButton);
 
         if (checkedButton == ReleaseNotesNavButton) LoadReleaseNotes();

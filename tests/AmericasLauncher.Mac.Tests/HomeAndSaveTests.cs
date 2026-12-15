@@ -98,7 +98,7 @@ public class HomeAndSaveTests
         Assert.False(w.FindControl<Control>("HomeView")!.IsVisible);
         var mods = w.FindControl<RadioButton>("ModsNavButton")!;
         Assert.False(mods.IsEnabled);
-        Assert.Contains(mods.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "Soon");
+        Assert.False(mods.IsVisible);   // a place one cannot go yet is not in the sidebar; Home's Planned card says so
         w.Close();
     }
 

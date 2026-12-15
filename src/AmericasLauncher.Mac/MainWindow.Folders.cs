@@ -83,7 +83,7 @@ public partial class MainWindow
         var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto") };
         var dot = new Avalonia.Controls.Shapes.Ellipse
         {
-            Width = 8, Height = 8, Fill = Brush.Parse(exists ? "#4ADE80" : "#F0C850"),
+            Width = 8, Height = 8, Fill = Brush.Parse(exists ? "#30D158" : "#636366"),
             VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(4, 7, 14, 0)
         };
         row.Children.Add(dot);
@@ -93,12 +93,13 @@ public partial class MainWindow
         var title = new TextBlock { Text = p.Name, FontSize = 14, FontWeight = FontWeight.SemiBold, Foreground = Brush.Parse("#FFFFFF") };
         title.Classes.Add("folder-title");
         text.Children.Add(title);
-        text.Children.Add(new TextBlock
-        {
-            Text = exists ? MacLocalizer.T("Folder: " + folder) : MacLocalizer.T("Folder not found"),
-            Foreground = Brush.Parse(exists ? "#A3A3AD" : "#F0C850"),
-            FontSize = 12, FontFamily = new FontFamily("Menlo, monospace"), TextWrapping = TextWrapping.Wrap
-        });
+        // Not downloaded is not a fault (Apple HIG: no warning colour for a normal state): its row only says so.
+        if (exists)
+            text.Children.Add(new TextBlock
+            {
+                Text = MacLocalizer.T("Folder: " + folder), Foreground = Brush.Parse("#A3A3AD"),
+                FontSize = 12, FontFamily = new FontFamily("SF Mono, Menlo, monospace"), TextWrapping = TextWrapping.Wrap
+            });
         var info = MacLocalizer.T(FolderBuildInfo(p));
         if (linked) info += "  ·  " + MacLocalizer.T("Local folder (linked from the runners folder)");
         text.Children.Add(new TextBlock { Text = info, FontSize = 12, Foreground = Brush.Parse("#C7C7CF"), TextWrapping = TextWrapping.Wrap });
@@ -117,8 +118,12 @@ public partial class MainWindow
             buttons.Children.Add(b);
         }
         B("Add local folder", true, () => AddLocalFolderAsync(p));
-        B("Move folder", exists, () => MoveRunnerFolderAsync(p));
-        B("Open folder", exists, () => { OpenInFinder(folder); return Task.CompletedTask; });
+        // Only what can be done: a runner that is not there has nothing to move or open.
+        if (exists)
+        {
+            B("Move folder", true, () => MoveRunnerFolderAsync(p));
+            B("Open folder", true, () => { OpenInFinder(folder); return Task.CompletedTask; });
+        }
         row.Children.Add(buttons);
 
         var border = new Border { Padding = new Thickness(12, 12), CornerRadius = new CornerRadius(8), Child = row };

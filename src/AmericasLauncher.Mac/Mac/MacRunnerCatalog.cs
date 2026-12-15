@@ -23,7 +23,8 @@ public sealed record MacRunnerExtras(
     string ShaderConverterEnv = "",
     string RayTracingEnv = "",
     string GameDirIni = "",
-    IReadOnlyDictionary<string, string>? Env = null)
+    IReadOnlyDictionary<string, string>? Env = null,
+    MacRunnerTool? Tool = null)
 {
     /// <summary>Variables the launcher sets for this runner's setup and every launch (mac.env); the player's launch
     /// options win over them.</summary>
@@ -31,6 +32,10 @@ public sealed record MacRunnerExtras(
 
     public static readonly MacRunnerExtras None = new("", [], [], "");
 }
+
+/// <summary>An optional add-on a runner sets up with a script of its own once it is built (mac.tool): WinMac's FSR 4
+/// upscaler. <see cref="Done"/> is a file (relative to the runner's source) that is there once it is set up.</summary>
+public sealed record MacRunnerTool(string Label, string ReinstallLabel, string Command, string Done, string Hint);
 
 /// <summary>The runners for Apple Silicon (Data/runners.mac.json): the shared runner fields plus Mac extras.</summary>
 public sealed class MacRunnerCatalog
@@ -91,6 +96,10 @@ public sealed class MacRunnerCatalog
                 Str(mac, "gameDirIni"),
                 mac.TryGetProperty("env", out var envProp) && envProp.ValueKind == JsonValueKind.Object
                     ? envProp.EnumerateObject().ToDictionary(e => e.Name, e => e.Value.GetString() ?? "")
+                    : null,
+                mac.TryGetProperty("tool", out var tool) && tool.ValueKind == JsonValueKind.Object && Str(tool, "command") != ""
+                    ? new MacRunnerTool(Str(tool, "label"), Str(tool, "reinstallLabel"), Str(tool, "command"),
+                        Str(tool, "done"), Str(tool, "hint"))
                     : null);
         }
     }
@@ -111,6 +120,10 @@ public sealed class MacRunnerCatalog
         var built = Extras(p).BuiltFile;
         return built != "" && File.Exists(Path.Combine(RunnerService.SourceDir(p), built));
     }
+
+    /// <summary>True once the runner's add-on (<see cref="MacRunnerTool"/>) is set up.</summary>
+    public bool ToolInstalled(RunnerProfile p) =>
+        Extras(p).Tool is { Done.Length: > 0 } t && File.Exists(Path.Combine(RunnerService.SourceDir(p), t.Done));
 
     /// <summary>"~/..." made absolute: a runner may keep its Wine prefix outside its checkout (MacBox's runtime
     /// refuses caches inside its source tree). Other paths stay relative to the runner's source folder.</summary>

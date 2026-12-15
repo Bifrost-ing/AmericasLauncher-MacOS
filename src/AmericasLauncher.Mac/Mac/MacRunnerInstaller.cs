@@ -104,6 +104,44 @@ public sealed class MacRunnerInstaller(
     }
 
     /// <summary>Makes a command safe inside the double quotes of <c>zsh -c "..."</c>.</summary>
+    /// <summary>Sets up the runner's add-on (mac.tool, WinMac's FSR 4) with its own script, in the runner's folder.
+    /// True when the script succeeded and what it makes is there.</summary>
+    public async Task<bool> RunToolAsync(RunnerProfile p, Action<string> log, CancellationToken ct = default)
+    {
+        if (catalog.Extras(p).Tool is not { } tool) return false;
+        if (!catalog.IsInstalled(p))
+        {
+            log($"[!!] {p.Name} is not set up yet. Install it first, then {tool.Label}.");
+            return false;
+        }
+        log($"=== {p.Name}: {tool.Label} ===");
+        log($"> {tool.Command}");
+        try
+        {
+            var env = new Dictionary<string, string?> { ["PATH"] = MacShell.CurrentPath() };
+            foreach (var (name, value) in catalog.Extras(p).AlwaysEnv) env[name] = value;
+            var code = await ProcessRunner.RunAsync("/bin/zsh", $"-c \"{Escape(tool.Command)}\"",
+                RunnerService.SourceDir(p), log, ct, env);
+            if (code != 0)
+            {
+                log($"[!!] {tool.Label} failed (exit code {code}). Fix what it says above and try again.");
+                return false;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            log("Cancelled.");
+            return false;
+        }
+        if (!catalog.ToolInstalled(p))
+        {
+            log($"[!!] {tool.Label} finished, but {tool.Done} was not made.");
+            return false;
+        }
+        log($"[ok] {tool.Label}: done.");
+        return true;
+    }
+
     private static string Escape(string command) =>
         command.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("$", "\\$").Replace("`", "\\`");
 

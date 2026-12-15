@@ -62,6 +62,17 @@ public class ScreenshotTests
         // The Game Settings card of WinMac, with the settings.ini a Mac run wrote (SCREENSHOT_SETTINGS_INI), each tab.
         var ini = Environment.GetEnvironmentVariable("SCREENSHOT_SETTINGS_INI");
         var hasIni = !string.IsNullOrEmpty(ini) && File.Exists(ini);
+        // The end of the runner page: Advanced open (launch options, recommended settings) and the log.
+        w.FindControl<Expander>("RunnerPageAdvanced")!.IsExpanded = true;
+        for (var i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
+        w.FindControl<ScrollViewer>("RunnerView")!.ScrollToEnd();
+        for (var i = 0; i < 5; i++) Dispatcher.UIThread.RunJobs();
+        using (var end = File.Create(Path.Combine(dir, "RunnerViewEnd.png")))
+        {
+#pragma warning disable CS0618
+            w.CaptureRenderedFrame()!.Save(end);
+#pragma warning restore CS0618
+        }
         if (hasIni)
         {
             var target = AmericasLauncher.Mac.MacGameSettings.FilePath(winmac, catalog.Extras(winmac))!;
@@ -79,7 +90,6 @@ public class ScreenshotTests
         }
         if (hasIni)
         {
-            w.FindControl<Expander>("GameSettingsExpander")!.IsExpanded = true;
             var panel = w.FindControl<StackPanel>("GameSettingsPanel")!;
             var tabs = panel.GetLogicalDescendants().OfType<RadioButton>().Where(r => r.Classes.Contains("segment")).ToList();
             for (var t = 0; t < tabs.Count; t++)

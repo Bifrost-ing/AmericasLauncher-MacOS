@@ -140,7 +140,7 @@ public class MacLauncherUpdaterTests
         var toggle = w.FindControl<ToggleButton>("AutoUpdateToggle")!;
         Assert.True(toggle.IsEnabled);
         toggle.IsChecked = true;
-        Assert.Equal("Auto Update: ON", toggle.Content);
+        Assert.Null(toggle.Content);   // a bare switch at the right of its row (Apple HIG); the row names it
         Assert.Contains("\"AutoUpdate\": true", File.ReadAllText(Paths.ConfigFile));
         w.Close();
     }

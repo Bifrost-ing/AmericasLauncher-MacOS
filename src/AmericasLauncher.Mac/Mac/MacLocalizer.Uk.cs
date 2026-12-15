@@ -288,8 +288,6 @@ Takes effect at the next start ||| Діє з наступного запуску
 Size and frame rate: launch variables, saved in this runner's launch options (over its recommended settings) ||| Розмір і частота кадрів: змінні запуску, збережені в параметрах запуску цього раннера (мають перевагу над рекомендованими)
 Graphics preset ||| Пресет графіки
 Skip probe resolve ||| Пропуск resolve зондів
-The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. ||| Розмір виводу гри (її режими екрана в профілі Series S); вона малює дві третини від нього по кожній стороні. Новий розмір на перших запусках знову перекладає шейдери.
-The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. Also sets the smaller UI memory pool that goes with it. Needs a graphics preset. ||| Розмір виводу гри (її режими екрана в профілі Series S); вона малює дві третини від нього по кожній стороні. Новий розмір на перших запусках знову перекладає шейдери. Також ставить менший пул пам'яті інтерфейсу під цей розмір. Потрібен пресет графіки.
 How often the layer hands the title a frame. A graphics preset of cap or lower also holds the title itself to 30. ||| Як часто шар віддає грі кадр. Пресет графіки cap або нижчий і саму гру тримає на 30.
 The size the title draws before MetalFX scales it up: quality is the title's own (two thirds a side), balanced 58 %. ||| Розмір, у якому гра малює картинку перед масштабуванням MetalFX: quality — власний розмір гри (дві третини по стороні), balanced — 58 %.
 The 3D picture's size as a part of the output size, which MetalFX scales up: quality 0.67, balanced 0.58, performance 0.5, ultra performance 0.33 a side. ||| Розмір 3D-картинки як частка розміру виводу, яку MetalFX масштабує: quality 0,67, balanced 0,58, performance 0,5, ultra performance 0,33 по стороні.
@@ -598,5 +596,192 @@ Copied ||| Скопійовано
 Copy path ||| Скопіювати шлях
 The version you have, and when the launcher looks for a new one. ||| Ваша версія і те, коли лаунчер шукає нову.
 This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them. ||| Цей лаунчер відстав на два чи більше випуски. Оновіть його: раннери й виправлення швидко змінюються, і старі версії перестають з ними працювати.
+# ---- WinMac launch tiles (v0.1.7) and the runner add-on
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. ||| Розмір виводу гри (її режими екрана в профілі Series S); 3D-картинка малюється меншою й масштабується до нього. Новий розмір на перших запусках знову перекладає шейдери.
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. Also sets the smaller UI memory pool that goes with it. Needs a graphics preset. ||| Розмір виводу гри (її режими екрана в профілі Series S); 3D-картинка малюється меншою й масштабується до нього. Новий розмір на перших запусках знову перекладає шейдери. Також ставить менший пул пам'яті інтерфейсу під цей розмір. Потрібен пресет графіки.
+World ||| Світ
+Start-up ||| Запуск гри
+FSR 4 upscaler: launch variables ||| Апскейлер FSR 4: змінні запуску
+Window and display: launch variables ||| Вікно й дисплей: змінні запуску
+Crowds, traffic and draw distance: launch variables ||| Натовп, трафік і дальність прорисовки: змінні запуску
+Shader preparation and intro: launch variables ||| Підготовка шейдерів та інтро: змінні запуску
+Keyboard and controller: launch variables ||| Клавіатура й геймпад: змінні запуску
+Render quality ||| Якість рендерингу
+Aspect ratio ||| Співвідношення сторін
+Retina drawing ||| Retina-рендеринг
+M1 and M2 profile ||| Профіль M1 і M2
+FSR 4 ||| FSR 4
+FSR 4 model ||| Модель FSR 4
+Crowd density ||| Густота натовпу
+Traffic density ||| Густота трафіку
+Draw distance ||| Дальність прорисовки
+Shader preparation ||| Підготовка шейдерів
+Preparation workers ||| Потоки підготовки
+Intro movies ||| Інтро-ролики
+Control layout ||| Розкладка керування
+Controller rumble ||| Вібрація геймпада
+on ||| увімк
+off ||| вимк
+fit 16:9 ||| вписати 16:9
+stretch to fill ||| розтягнути на все вікно
+automatic ||| автоматично
+rescan before launch ||| перевірити перед запуском
+prepare only ||| лише підготувати
+skip ||| пропустити
+Install FSR 4 ||| Встановити FSR 4
+Reinstall FSR 4 ||| Перевстановити FSR 4
+■  Cancel ||| ■  Скасувати
+The size the title draws before the upscaler scales it up. balanced (58 %) is WinMac's default: 1120x624 for 1080p. quality is the title's own size (1280x720 for 1080p), sharper and slower; the percentages lie between. ||| Розмір, у якому гра малює картинку перед апскейлом. balanced (58 %) — типовий для WinMac: 1120x624 для 1080p. quality — власний розмір гри (1280x720 для 1080p), чіткіше й повільніше; відсотки — проміжні варіанти.
+fit 16:9 (WinMac's default) keeps the picture 16:9 with black bars where the window or screen is wider or taller. stretch to fill uses the whole window and can distort the picture. ||| «вписати 16:9» (типово у WinMac) тримає картинку 16:9 з чорними смугами, де вікно чи екран ширші або вищі. «розтягнути на все вікно» заповнює все вікно, але може спотворити картинку.
+on (the default) draws at the display's own pixels. Turn it off if the game window stays black. ||| «увімк» (типово) малює в рідних пікселях дисплея. Вимкніть, якщо вікно гри лишається чорним.
+Experimental, for M1 and M2 Macs: 720p output and no Retina drawing (on M2 also a fence that keeps indirect compute in order). A Resolution or Retina drawing set here wins over it. Other Macs ignore it. ||| Експериментально, для Mac на M1 і M2: вивід 720p і без Retina-рендерингу (на M2 ще й бар'єр, що тримає непрямі обчислення в порядку). Роздільність або Retina-рендеринг, задані тут, мають перевагу. Інші Mac його ігнорують.
+AMD's FSR 4 upscales in MetalFX temporal's place: thin things such as overhead wires stay whole while the camera moves. Install it first (the Install FSR 4 button on this runner's page). Fast on M5; on M1 to M4 it is experimental and slower. Needs 1920x1080 output. Without it installed, MetalFX upscales. ||| FSR 4 від AMD масштабує замість MetalFX temporal: тонкі речі, як-от дроти над дорогою, лишаються цілими, коли камера рухається. Спершу встановіть його (кнопка «Встановити FSR 4» на сторінці цього раннера). Швидкий на M5; на M1–M4 експериментальний і повільніший. Потрібен вивід 1920x1080. Якщо не встановлено, масштабує MetalFX.
+lite (the default) is FSR 4.1.2 INT8 Lite, the fastest. lite-pixfix adds the port's pixelization fix. full is the 4.1.1 model, full-exact the same with exact math, full-lossy the 4.1.1 model on fewer frames. The full models cost more GPU time. ||| lite (типово) — FSR 4.1.2 INT8 Lite, найшвидша. lite-pixfix додає виправлення пікселізації від порту. full — модель 4.1.1, full-exact — те саме з точною математикою, full-lossy — модель 4.1.1 на меншій кількості кадрів. Повні моделі коштують більше часу GPU.
+How many people are about, as a part of the title's own crowd. WinMac's default is 50 %; 100 % is the title's own. Lower is lighter on the CPU. ||| Скільки людей на вулицях, як частка власного натовпу гри. Типово у WinMac 50 %; 100 % — як у самій грі. Менше — легше для процесора.
+The same for vehicles, on the road and parked. WinMac's default is 50 %; 100 % is the title's own. ||| Те саме для машин, на дорозі й припаркованих. Типово у WinMac 50 %; 100 % — як у самій грі.
+How far the world's detail is drawn, as a part of the title's own. WinMac's default is 70 %; 100 % leaves it alone. Lower is lighter, and far things appear later. ||| Як далеко малюються деталі світу, як частка власної дальності гри. Типово у WinMac 70 %; 100 % лишає як є. Менше — легше, а далекі об'єкти з'являються пізніше.
+automatic (the default) translates the shader pack before the game starts when it changed, and skips it after a finished pass. rescan before launch checks the pack again. prepare only prepares the shaders and exits without starting the game. off skips preparation and uses what is already in the cache. ||| «автоматично» (типово) перекладає пакет шейдерів перед стартом гри, коли він змінився, і пропускає після завершеного проходу. «перевірити перед запуском» перевіряє пакет знову. «лише підготувати» готує шейдери й виходить, не запускаючи гру. «вимк» пропускає підготовку й бере те, що вже є в кеші.
+How many shaders are prepared at once (WinMac's default is 4). More is faster on Macs with more cores and memory. ||| Скільки шейдерів готується одночасно (типово у WinMac 4). Більше — швидше на Mac з більшою кількістю ядер і пам'яті.
+skip tells the game its intro movies are not there, so it goes straight on. If a start hangs at a black screen with it on, set it back to default. ||| «пропустити» каже грі, що інтро-роликів немає, тож вона йде одразу далі. Якщо з цим старт зависає на чорному екрані, поверніть default.
+pc (the default): the PC layout with mouse look. legacy: the older keyboard table. xbox: the layout from before WinMac's PR #21, with Xbox prompts, stick-based mouse look and F8 to release the mouse. ||| pc (типово): PC-розкладка з оглядом мишею. legacy: старіша таблиця клавіш. xbox: розкладка до PR #21 WinMac, з підказками Xbox, оглядом стіком і F8 для звільнення миші.
+Vibration of a paired game controller; off by default. ||| Вібрація підключеного геймпада; типово вимкнена.
+Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4. ||| Встановлює апскейлер AMD FSR 4 для WinMac через спільнотний порт на Metal: 30 МБ завантаження й близько хвилини збірки. Потрібні macOS 26 або новіша і Metal toolchain з Xcode. Потім увімкніть його в «Налаштуваннях гри» → «Картинка» → FSR 4.
+Play with ||| Грати на
+Combine keyboard and controllers ||| Об'єднати клавіатуру й геймпади
+Mouse speed ||| Швидкість миші
+keyboard and mouse ||| клавіатура й миша
+Xbox controller ||| геймпад Xbox
+DualSense / PlayStation controller ||| геймпад DualSense / PlayStation
+Nintendo controller ||| геймпад Nintendo
+What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. The xbox control layout always shows Xbox buttons. ||| На чому ви граєте. Клавіатура й миша: гра не бачить геймпада й показує ваші клавіші в підказках. Геймпад: спершу під'єднайте його до macOS; гра показує його кнопки (Xbox, DualSense / PlayStation або Nintendo), а клавіатура й миша теж працюють. Розкладка керування xbox завжди показує кнопки Xbox.
+on (the default): the keyboard, mouse and every controller act as one player. off: each controller is a player of its own. ||| «увімк» (типово): клавіатура, миша й усі геймпади діють як один гравець. «вимк»: кожен геймпад — окремий гравець.
+Camera speed for the mouse and trackpad (1 is the default). ||| Швидкість камери для миші й трекпада (типово 1).
+# ---- WinMac.app options, quick sets, button mappings
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. 2560x1440 and 3840x2160 need the Series X console. ||| Розмір виводу гри (її режими екрана в профілі Series S); 3D-картинка малюється меншою й масштабується до нього. Новий розмір на перших запусках знову перекладає шейдери. 2560x1440 і 3840x2160 потребують консолі Series X.
+Upscaler: launch variables ||| Апскейлер: змінні запуску
+Frame-rate counter and F10 menu: launch variables ||| Лічильник кадрів і меню F10: змінні запуску
+Mouse, sticks and steering: launch variables ||| Миша, стіки й кермування: змінні запуску
+Memory: launch variables ||| Пам'ять: змінні запуску
+Compute and hybrid rays: launch variables ||| Обчислювальні й гібридні промені: змінні запуску
+Ray tracing ||| Трасування променів
+Counter size ||| Розмір лічильника
+In-game settings menu (F10) ||| Меню налаштувань у грі (F10)
+Press Enter on start-up ||| Натискати Enter на старті
+Mouse look ||| Огляд мишею
+Mouse dead zone ||| Мертва зона миші
+Stick dead zone ||| Мертва зона стіка
+Gradual steering ||| Плавне кермування
+Memory preset ||| Набір пам'яті
+Texture levels to skip ||| Пропустити рівні текстур
+Metal budget (GB) ||| Бюджет Metal (ГБ)
+Release unused textures ||| Звільняти невикористані текстури
+Prevent App Nap ||| Не давати App Nap
+Bypass shader cache ||| Оминати кеш шейдерів
+Bundled compute helpers ||| Вбудовані обчислювальні помічники
+Traversal mode ||| Режим обходу
+Load all replacements ||| Завантажувати всі заміни
+FSR 4 Lite ||| FSR 4 Lite
+FSR 4 Lite + pixel fix ||| FSR 4 Lite + виправлення пікселів
+FSR 4.1.1 full model ||| FSR 4.1.1, повна модель
+FSR 4.1.1 full, exact math ||| FSR 4.1.1 повна, точна математика
+FSR 4.1.1 full, lossy ||| FSR 4.1.1 повна, з втратами
+MetalFX temporal ||| MetalFX temporal
+MetalFX spatial ||| MetalFX spatial
+bilinear ||| білінійний
+the game's own ||| власний гри
+16 GB Mac ||| Mac на 16 ГБ
+previous ||| попередній
+standard ||| стандартний
+experimental ||| експериментальний
+What scales the picture up to the output size. MetalFX temporal (WinMac's default here) is sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion: install it first with the Install FSR 4 button; fast on M5, experimental and slower on M1 to M4, needs 1920x1080 output; Lite is the fastest model, the full models cost more GPU time. Without FSR 4 installed, MetalFX temporal upscales. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Що масштабує картинку до розміру виводу. MetalFX temporal (тут типовий для WinMac) чіткий і швидкий. FSR 4 тримає тонкі речі, як-от дроти, стабільними в русі: спершу встановіть його кнопкою «Встановити FSR 4»; швидкий на M5, експериментальний і повільніший на M1–M4, потрібен вивід 1920x1080; Lite — найшвидша модель, повні коштують більше часу GPU. Без встановленого FSR 4 масштабує MetalFX temporal. Вибір тут скидає апскейлер, обраний у меню F10, який інакше мав би перевагу.
+How big the frame-rate counter at the top is drawn, 1 to 6. ||| Наскільки великим малюється лічильник кадрів угорі, від 1 до 6.
+on (the default): F10, fn+F10 or View + Menu on a pad opens WinMac's settings over the game. off hides it. ||| «увімк» (типово): F10, fn+F10 або View + Menu на геймпаді відкривають налаштування WinMac поверх гри. «вимк» ховає їх.
+on (the default): the launcher presses Enter 20, 30 and 40 seconds in, so the game passes its first screens by itself. off leaves them to you. ||| «увімк» (типово): через 20, 30 і 40 секунд натискається Enter, тож гра сама проходить перші екрани. «вимк» лишає їх вам.
+on (the default): moving the mouse turns the camera. Click the game window to capture the mouse; F6 or Option+Esc releases it. ||| «увімк» (типово): рух миші повертає камеру. Клацніть у вікні гри, щоб захопити мишу; F6 або Option+Esc її відпускає.
+Small mouse movements below this are ignored. ||| Рухи миші, менші за це, ігноруються.
+A controller stick's movement below this is ignored (0.15 by default). Raise it if the camera or character drifts. ||| Рух стіка, менший за це, ігнорується (типово 0.15). Збільште, якщо камера чи персонаж «пливуть».
+on (the default): A and D steer to full lock in about a tenth of a second, so cars do not jerk. off steers at once. ||| «увімк» (типово): A і D повертають кермо до упору приблизно за десяту частку секунди, тож машини не смикаються. «вимк» повертає одразу.
+16 GB Mac: WinMac's set for Macs with 16 GB of memory (textures given up earlier, shader containers kept on disk). The launcher's recommended settings already pick it on 16 and 18 GB Macs. ||| «Mac на 16 ГБ»: набір WinMac для Mac з 16 ГБ пам'яті (текстури звільняються раніше, контейнери шейдерів лишаються на диску). Рекомендовані налаштування лаунчера вже вмикають його на Mac з 16 і 18 ГБ.
+Leaves out the finest levels of large textures: saves memory, textures look softer. 0 is the default. ||| Пропускає найдрібніші рівні великих текстур: економить пам'ять, текстури м'якші. Типово 0.
+Above this much GPU memory, WinMac gives empty heaps back at once. Lower helps a small Mac keep room for macOS. ||| Понад стільки пам'яті GPU WinMac одразу віддає порожні купи. Менше значення допомагає малому Mac лишити місце для macOS.
+on: frees textures the game is not using when the GPU nears its memory limit. ||| «увімк»: звільняє текстури, які гра не використовує, коли GPU наближається до межі пам'яті.
+on (the default): macOS does not slow the game down when its window is in the background. ||| «увімк» (типово): macOS не сповільнює гру, коли її вікно на задньому плані.
+on: builds every Metal pipeline again instead of reading the saved ones. Only for troubleshooting: starts get much slower. ||| «увімк»: будує кожен пайплайн Metal заново замість збережених. Лише для пошуку проблем: старти стають значно повільнішими.
+With Compute rays: on (the default) uses WinMac's eight faster compute shaders for indirect lighting, clouds and more. off uses the game's own, translated. ||| З обчислювальними променями: «увімк» (типово) бере вісім швидших обчислювальних шейдерів WinMac для непрямого освітлення, хмар тощо. «вимк» — власні шейдери гри, перекладені.
+With Compute rays: how rays walk the scene. standard (3) is the default, previous (2) the older box test, experimental (4) builds on 3. ||| З обчислювальними променями: як промені обходять сцену. «стандартний» (3) — типовий, «попередній» (2) — старіша перевірка, «експериментальний» (4) — розвиток 3.
+With Hybrid rays: on loads every bundled tracing replacement as well. Hardware rays always loads them. ||| З гібридними променями: «увімк» додатково завантажує всі вбудовані заміни трасування. Апаратні промені завантажують їх завжди.
+Fastest ||| Найшвидше
+Balanced ||| Збалансовано
+Best picture ||| Найкраща картинка
+Reset all ||| Скинути все
+720p output, balanced render quality, MetalFX, fewer people and cars, shorter draw distance. For any Mac, and the first choice on 16 GB. ||| Вивід 720p, якість рендерингу balanced, MetalFX, менше людей і машин, коротша прорисовка. Для будь-якого Mac і перший вибір на 16 ГБ.
+WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with MetalFX. ||| Власні налаштування WinMac за замовчуванням: вивід гри 1080p, якість рендерингу balanced (58 %) з MetalFX.
+1080p at the game's own render size (quality), FSR 4 Lite where it is installed, the game's own crowds, traffic and draw distance. Needs a fast Mac (M3 Pro or newer, 24 GB or more). ||| 1080p у власному розмірі рендерингу гри (quality), FSR 4 Lite, якщо встановлено, натовп, трафік і прорисовка як у самій грі. Потрібен швидкий Mac (M3 Pro або новіший, 24 ГБ і більше).
+Every option on this page back to default: WinMac's own choices and the launcher's recommended settings. ||| Усі параметри на цій сторінці — назад до типових: власний вибір WinMac і рекомендовані налаштування лаунчера.
+Quick set-up: one click picks the main options for you. You can change any of them below. ||| Швидке налаштування: один клік обирає головні параметри за вас. Будь-який з них можна змінити нижче.
+Set every option on this page back to default? ||| Повернути всі параметри на цій сторінці до типових?
+Prepare recent pipelines ||| Підготувати недавні пайплайни
+Builds the Metal pipelines you used in earlier play again, with your current settings, then quits. Useful after a cache reset or an update: the first minutes of play get smoother. Takes several minutes. ||| Знову будує пайплайни Metal з ваших попередніх ігор з поточними налаштуваннями й закривається. Корисно після скидання кешу чи оновлення: перші хвилини гри стають плавнішими. Триває кілька хвилин.
+Preparing the Metal pipelines of your earlier play. This takes several minutes; the game quits by itself. ||| Готую пайплайни Metal з ваших попередніх ігор. Це займе кілька хвилин; гра закриється сама.
+Button mappings ||| Кнопки керування
+Which keys, mouse buttons and controller buttons do what in the game. ||| Які клавіші, кнопки миші й геймпада що роблять у грі.
+Filter actions or keys ||| Пошук дії або клавіші
+Keyboard and mouse ||| Клавіатура й миша
+Choose what each physical button sends to the game. All connected controllers share this layout; the prompts show the game button. ||| Оберіть, що кожна фізична кнопка надсилає грі. Усі під'єднані геймпади мають цю розкладку; підказки показують кнопку гри.
+Type the keys for each action, separated by commas, or NONE to unbind. MOUSE1, MOUSE2 and MOUSE3 are the left, right and middle buttons. ||| Впишіть клавіші для кожної дії через кому або NONE, щоб зняти призначення. MOUSE1, MOUSE2 і MOUSE3 — ліва, права й середня кнопки.
+Changes apply on the next launch. ||| Зміни діють з наступного запуску.
+Check the binding for {0} ||| Перевірте призначення для {0}
+Button mappings saved: {0} ||| Кнопки керування збережено: {0}
+Unbound ||| Не призначено
+The button mappings come with WinMac's source: press Install / Update first. ||| Кнопки керування йдуть із кодом WinMac: спершу натисніть «Встановити / Оновити».
+Auto Update ||| Автооновлення
+Show Pre-launch Tips ||| Поради перед запуском
+Recommended settings ||| Рекомендовані налаштування
+Automatic backup ||| Автоматичні копії
+Choose… ||| Обрати…
+The runner's settings for the game, the same as its F10 menu. Changes apply at the next start; "default" keeps the runner's own choice. ||| Налаштування раннера для гри — ті самі, що в його меню F10. Зміни діють з наступного запуску; «default» лишає вибір самого раннера.
+Tools ||| Інструменти
+Activity log ||| Журнал
+What the runner prints while it downloads, builds and runs ||| Що раннер пише, поки завантажується, збирається й працює
+Automatic ||| Автоматично
+Xbox ||| Xbox
+DualSense ||| DualSense
+Nintendo ||| Nintendo
+Keyboard, mouse and any paired controller all work; the prompts show your keys. ||| Працюють клавіатура, миша й будь-який під'єднаний геймпад; підказки показують ваші клавіші.
+The game sees no controller and shows your keys in its prompts. ||| Гра не бачить геймпада й показує ваші клавіші в підказках.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show Xbox buttons. ||| Спершу під'єднайте геймпад до macOS (Системні параметри, Bluetooth). Підказки показують кнопки Xbox.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show PlayStation buttons. ||| Спершу під'єднайте геймпад до macOS (Системні параметри, Bluetooth). Підказки показують кнопки PlayStation.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show Nintendo buttons. ||| Спершу під'єднайте геймпад до macOS (Системні параметри, Bluetooth). Підказки показують кнопки Nintendo.
+Button mappings… ||| Кнопки керування…
+Open on GitHub ||| Відкрити на GitHub
+Uninstall… ||| Видалити…
+Advanced ||| Розширені
+Launch options for experienced users: extra arguments and environment variables ||| Параметри запуску для досвідчених: додаткові аргументи й змінні середовища
+What the runner's project recommends; the launcher uses it at every start unless Recommended settings is off in Settings. ||| Що радить проєкт раннера; лаунчер застосовує це на кожному запуску, якщо в Settings не вимкнено «Рекомендовані налаштування».
+Each runner's project recommends settings for running the game on a Mac, and the launcher uses them at every start. What a runner recommends is on its page, under Advanced; your own launch options win over it. ||| Проєкт кожного раннера радить налаштування для гри на Mac, і лаунчер застосовує їх на кожному запуску. Що саме радить раннер — на його сторінці, у розділі «Розширені»; ваші власні параметри запуску мають перевагу.
+working… ||| виконується…
+Downloading update ||| Завантажую оновлення
+Removing ||| Видаляю
+Deleting the pipeline cache ||| Видаляю кеш пайплайнів
+Clearing caches ||| Очищаю кеші
+Install updates automatically ||| Встановлювати оновлення автоматично
+A new version is installed as soon as the launcher opens. ||| Нова версія встановлюється, щойно відкривається лаунчер.
+Your own runners ||| Ваші власні раннери
+Up to three runners from GitHub that are not in the list. Paste the repository's address, for example https://github.com/Marvisak/VIctory; each one gets a page under Launch. ||| До трьох раннерів з GitHub, яких немає в списку. Вставте адресу репозиторію, наприклад https://github.com/Marvisak/VIctory; кожен отримає сторінку в розділі Launch.
+Slot 1 ||| Слот 1
+Slot 2 ||| Слот 2
+Slot 3 ||| Слот 3
+Calculating sizes… ||| Обчислюю розміри…
+No runners installed yet. ||| Ще не встановлено жодного раннера.
+Clear All Caches… ||| Очистити всі кеші…
+Deletes every runner's shader and pipeline cache. Runners, the game and saves are kept; the next starts translate shaders again. ||| Видаляє кеш шейдерів і пайплайнів усіх раннерів. Раннери, гра й збереження лишаються; наступні запуски знову перекладуть шейдери.
+Start Over ||| Почати з нуля
+Start Over… ||| Почати з нуля…
+Deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings, as on a first start. The game files you chose are not touched. Copy any save you want to keep first. ||| Видаляє всі раннери разом з даними гри й збереженнями, кеші, резервні копії збережень і налаштування лаунчера, як при першому запуску. Вибрані вами файли гри не зачіпаються. Спершу скопіюйте збереження, які хочете залишити.
+This deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings. It cannot be undone.\n\nStart over? ||| Буде видалено всі раннери разом з даними гри й збереженнями, кеші, резервні копії збережень і налаштування лаунчера. Скасувати це неможливо.\n\nПочати з нуля?
+Done. The launcher is as on a first start. ||| Готово. Лаунчер такий, як при першому запуску.
+Starting over ||| Починаю з нуля
+Saved in the runner's settings.ini. ||| Зберігається у settings.ini раннера.
+Start the game once with this runner: it writes the file with every option. ||| Запустіть гру з цим раннером один раз: він створить файл з усіма параметрами.
 """;
 }

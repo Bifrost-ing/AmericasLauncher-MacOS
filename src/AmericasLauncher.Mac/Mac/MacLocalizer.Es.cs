@@ -288,8 +288,6 @@ Takes effect at the next start ||| Efecto en el próximo inicio
 Size and frame rate: launch variables, saved in this runner's launch options (over its recommended settings) ||| Tamaño y fotogramas: variables de inicio, guardadas en las opciones de inicio de este runner (por encima de sus ajustes recomendados)
 Graphics preset ||| Preajuste gráfico
 Skip probe resolve ||| Omitir resolve de sondas
-The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. ||| El tamaño de salida del juego (sus modos de pantalla del perfil Series S); dibuja dos tercios de él por lado. Un tamaño nuevo vuelve a traducir los shaders en los primeros inicios.
-The title's output size (its display modes on the Series S profile); it renders two thirds of it a side. A new size translates shaders again on its first starts. Also sets the smaller UI memory pool that goes with it. Needs a graphics preset. ||| El tamaño de salida del juego (sus modos de pantalla del perfil Series S); dibuja dos tercios de él por lado. Un tamaño nuevo vuelve a traducir los shaders en los primeros inicios. También fija el pool de memoria de la interfaz, más pequeño, que le corresponde. Necesita un preajuste gráfico.
 How often the layer hands the title a frame. A graphics preset of cap or lower also holds the title itself to 30. ||| Cada cuánto la capa le da un fotograma al juego. Un preajuste gráfico cap o inferior también limita el propio juego a 30.
 The size the title draws before MetalFX scales it up: quality is the title's own (two thirds a side), balanced 58 %. ||| El tamaño que dibuja el juego antes del escalado de MetalFX: quality es su propio tamaño (dos tercios por lado), balanced 58 %.
 The 3D picture's size as a part of the output size, which MetalFX scales up: quality 0.67, balanced 0.58, performance 0.5, ultra performance 0.33 a side. ||| El tamaño de la imagen 3D como parte del tamaño de salida, que MetalFX escala: quality 0,67, balanced 0,58, performance 0,5, ultra performance 0,33 por lado.
@@ -598,5 +596,192 @@ Copied ||| Copiado
 Copy path ||| Copiar ruta
 The version you have, and when the launcher looks for a new one. ||| Tu versión y cuándo busca el lanzador una nueva.
 This launcher is two or more releases behind. Update it: runners and fixes change quickly, and old versions stop working with them. ||| Este lanzador va dos o más versiones por detrás. Actualízalo: los runners y las correcciones cambian rápido y las versiones antiguas dejan de funcionar con ellos.
+# ---- WinMac launch tiles (v0.1.7) and the runner add-on
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. ||| El tamaño de salida del juego (sus modos de pantalla del perfil Series S); la imagen 3D se dibuja más pequeña y se escala a ese tamaño. Un tamaño nuevo vuelve a traducir los shaders en los primeros inicios.
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. Also sets the smaller UI memory pool that goes with it. Needs a graphics preset. ||| El tamaño de salida del juego (sus modos de pantalla del perfil Series S); la imagen 3D se dibuja más pequeña y se escala a ese tamaño. Un tamaño nuevo vuelve a traducir los shaders en los primeros inicios. También fija el grupo de memoria de interfaz más pequeño que le corresponde. Necesita un preajuste gráfico.
+World ||| Mundo
+Start-up ||| Inicio
+FSR 4 upscaler: launch variables ||| Escalador FSR 4: variables de inicio
+Window and display: launch variables ||| Ventana y pantalla: variables de inicio
+Crowds, traffic and draw distance: launch variables ||| Multitudes, tráfico y distancia de dibujado: variables de inicio
+Shader preparation and intro: launch variables ||| Preparación de shaders e intro: variables de inicio
+Keyboard and controller: launch variables ||| Teclado y mando: variables de inicio
+Render quality ||| Calidad de renderizado
+Aspect ratio ||| Relación de aspecto
+Retina drawing ||| Dibujo Retina
+M1 and M2 profile ||| Perfil M1 y M2
+FSR 4 ||| FSR 4
+FSR 4 model ||| Modelo de FSR 4
+Crowd density ||| Densidad de multitudes
+Traffic density ||| Densidad del tráfico
+Draw distance ||| Distancia de dibujado
+Shader preparation ||| Preparación de shaders
+Preparation workers ||| Procesos de preparación
+Intro movies ||| Vídeos de introducción
+Control layout ||| Distribución de controles
+Controller rumble ||| Vibración del mando
+on ||| activado
+off ||| desactivado
+fit 16:9 ||| ajustar a 16:9
+stretch to fill ||| estirar a toda la ventana
+automatic ||| automático
+rescan before launch ||| revisar antes de iniciar
+prepare only ||| solo preparar
+skip ||| omitir
+Install FSR 4 ||| Instalar FSR 4
+Reinstall FSR 4 ||| Reinstalar FSR 4
+■  Cancel ||| ■  Cancelar
+The size the title draws before the upscaler scales it up. balanced (58 %) is WinMac's default: 1120x624 for 1080p. quality is the title's own size (1280x720 for 1080p), sharper and slower; the percentages lie between. ||| El tamaño al que el juego dibuja antes de que el escalador lo amplíe. balanced (58 %) es el predeterminado de WinMac: 1120x624 para 1080p. quality es el tamaño propio del juego (1280x720 para 1080p), más nítido y más lento; los porcentajes quedan en medio.
+fit 16:9 (WinMac's default) keeps the picture 16:9 with black bars where the window or screen is wider or taller. stretch to fill uses the whole window and can distort the picture. ||| «ajustar a 16:9» (predeterminado en WinMac) mantiene la imagen en 16:9 con franjas negras donde la ventana o la pantalla es más ancha o más alta. «estirar a toda la ventana» usa toda la ventana y puede deformar la imagen.
+on (the default) draws at the display's own pixels. Turn it off if the game window stays black. ||| «activado» (predeterminado) dibuja con los píxeles propios de la pantalla. Desactívelo si la ventana del juego se queda negra.
+Experimental, for M1 and M2 Macs: 720p output and no Retina drawing (on M2 also a fence that keeps indirect compute in order). A Resolution or Retina drawing set here wins over it. Other Macs ignore it. ||| Experimental, para Mac M1 y M2: salida 720p y sin dibujo Retina (en M2 también una barrera que mantiene en orden el cómputo indirecto). Una resolución o un dibujo Retina fijados aquí tienen prioridad. Los demás Mac lo ignoran.
+AMD's FSR 4 upscales in MetalFX temporal's place: thin things such as overhead wires stay whole while the camera moves. Install it first (the Install FSR 4 button on this runner's page). Fast on M5; on M1 to M4 it is experimental and slower. Needs 1920x1080 output. Without it installed, MetalFX upscales. ||| FSR 4 de AMD escala en lugar de MetalFX temporal: los objetos finos como los cables aéreos se mantienen enteros cuando la cámara se mueve. Instálelo primero (el botón Instalar FSR 4 en la página de este runner). Rápido en M5; en M1 a M4 es experimental y más lento. Necesita salida 1920x1080. Si no está instalado, escala MetalFX.
+lite (the default) is FSR 4.1.2 INT8 Lite, the fastest. lite-pixfix adds the port's pixelization fix. full is the 4.1.1 model, full-exact the same with exact math, full-lossy the 4.1.1 model on fewer frames. The full models cost more GPU time. ||| lite (predeterminado) es FSR 4.1.2 INT8 Lite, el más rápido. lite-pixfix añade la corrección de pixelado del port. full es el modelo 4.1.1, full-exact lo mismo con cálculo exacto, full-lossy el modelo 4.1.1 en menos fotogramas. Los modelos completos cuestan más tiempo de GPU.
+How many people are about, as a part of the title's own crowd. WinMac's default is 50 %; 100 % is the title's own. Lower is lighter on the CPU. ||| Cuánta gente hay por la calle, como parte de la multitud propia del juego. Predeterminado en WinMac 50 %; 100 % es la del juego. Menos aligera el procesador.
+The same for vehicles, on the road and parked. WinMac's default is 50 %; 100 % is the title's own. ||| Lo mismo para los vehículos, en la carretera y aparcados. Predeterminado en WinMac 50 %; 100 % es la del juego.
+How far the world's detail is drawn, as a part of the title's own. WinMac's default is 70 %; 100 % leaves it alone. Lower is lighter, and far things appear later. ||| Hasta dónde se dibujan los detalles del mundo, como parte de la distancia propia del juego. Predeterminado en WinMac 70 %; 100 % la deja igual. Menos es más ligero, y los objetos lejanos aparecen más tarde.
+automatic (the default) translates the shader pack before the game starts when it changed, and skips it after a finished pass. rescan before launch checks the pack again. prepare only prepares the shaders and exits without starting the game. off skips preparation and uses what is already in the cache. ||| «automático» (predeterminado) traduce el paquete de shaders antes de iniciar el juego cuando ha cambiado, y lo omite tras una pasada completa. «revisar antes de iniciar» vuelve a revisar el paquete. «solo preparar» prepara los shaders y sale sin iniciar el juego. «desactivado» omite la preparación y usa lo que ya hay en la caché.
+How many shaders are prepared at once (WinMac's default is 4). More is faster on Macs with more cores and memory. ||| Cuántos shaders se preparan a la vez (4 por defecto en WinMac). Más es más rápido en Mac con más núcleos y memoria.
+skip tells the game its intro movies are not there, so it goes straight on. If a start hangs at a black screen with it on, set it back to default. ||| «omitir» le dice al juego que no están sus vídeos de introducción, así que sigue directamente. Si un inicio se queda en pantalla negra con esto, vuelva a default.
+pc (the default): the PC layout with mouse look. legacy: the older keyboard table. xbox: the layout from before WinMac's PR #21, with Xbox prompts, stick-based mouse look and F8 to release the mouse. ||| pc (predeterminado): la distribución de PC con vista con el ratón. legacy: la tabla de teclado anterior. xbox: la distribución de antes del PR #21 de WinMac, con iconos de Xbox, vista con el stick y F8 para liberar el ratón.
+Vibration of a paired game controller; off by default. ||| Vibración de un mando emparejado; desactivada por defecto.
+Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4. ||| Instala el escalador FSR 4 de AMD para WinMac mediante un port de Metal de la comunidad: 30 MB de descarga y alrededor de un minuto de compilación. Necesita macOS 26 o posterior y la cadena de herramientas Metal de Xcode. Luego actívelo en Ajustes del juego, Imagen, FSR 4.
+Play with ||| Jugar con
+Combine keyboard and controllers ||| Combinar teclado y mandos
+Mouse speed ||| Velocidad del ratón
+keyboard and mouse ||| teclado y ratón
+Xbox controller ||| mando Xbox
+DualSense / PlayStation controller ||| mando DualSense / PlayStation
+Nintendo controller ||| mando Nintendo
+What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. The xbox control layout always shows Xbox buttons. ||| Con qué juega. teclado y ratón: el juego no ve ningún mando y muestra sus teclas en las indicaciones. Un mando: emparéjelo primero con macOS; el juego muestra sus botones (Xbox, DualSense / PlayStation o Nintendo) y el teclado y el ratón siguen funcionando. La distribución xbox siempre muestra botones de Xbox.
+on (the default): the keyboard, mouse and every controller act as one player. off: each controller is a player of its own. ||| «activado» (predeterminado): el teclado, el ratón y todos los mandos actúan como un solo jugador. «desactivado»: cada mando es un jugador propio.
+Camera speed for the mouse and trackpad (1 is the default). ||| Velocidad de la cámara para el ratón y el trackpad (1 por defecto).
+# ---- WinMac.app options, quick sets, button mappings
+The title's output size (its display modes on the Series S profile); the 3D picture is drawn smaller and scaled up to it. A new size translates shaders again on its first starts. 2560x1440 and 3840x2160 need the Series X console. ||| El tamaño de salida del juego (sus modos de pantalla del perfil Series S); la imagen 3D se dibuja más pequeña y se escala a ese tamaño. Un tamaño nuevo vuelve a traducir los shaders en los primeros inicios. 2560x1440 y 3840x2160 necesitan la consola Series X.
+Upscaler: launch variables ||| Escalador: variables de inicio
+Frame-rate counter and F10 menu: launch variables ||| Contador de fotogramas y menú F10: variables de inicio
+Mouse, sticks and steering: launch variables ||| Ratón, sticks y dirección: variables de inicio
+Memory: launch variables ||| Memoria: variables de inicio
+Compute and hybrid rays: launch variables ||| Rayos por cómputo e híbridos: variables de inicio
+Ray tracing ||| Trazado de rayos
+Counter size ||| Tamaño del contador
+In-game settings menu (F10) ||| Menú de ajustes en el juego (F10)
+Press Enter on start-up ||| Pulsar Intro al iniciar
+Mouse look ||| Vista con el ratón
+Mouse dead zone ||| Zona muerta del ratón
+Stick dead zone ||| Zona muerta del stick
+Gradual steering ||| Dirección progresiva
+Memory preset ||| Preajuste de memoria
+Texture levels to skip ||| Niveles de textura a omitir
+Metal budget (GB) ||| Presupuesto de Metal (GB)
+Release unused textures ||| Liberar texturas sin usar
+Prevent App Nap ||| Evitar App Nap
+Bypass shader cache ||| Omitir la caché de shaders
+Bundled compute helpers ||| Ayudantes de cómputo incluidos
+Traversal mode ||| Modo de recorrido
+Load all replacements ||| Cargar todos los reemplazos
+FSR 4 Lite ||| FSR 4 Lite
+FSR 4 Lite + pixel fix ||| FSR 4 Lite + corrección de píxeles
+FSR 4.1.1 full model ||| FSR 4.1.1, modelo completo
+FSR 4.1.1 full, exact math ||| FSR 4.1.1 completo, cálculo exacto
+FSR 4.1.1 full, lossy ||| FSR 4.1.1 completo, con pérdidas
+MetalFX temporal ||| MetalFX temporal
+MetalFX spatial ||| MetalFX espacial
+bilinear ||| bilineal
+the game's own ||| el del juego
+16 GB Mac ||| Mac de 16 GB
+previous ||| anterior
+standard ||| estándar
+experimental ||| experimental
+What scales the picture up to the output size. MetalFX temporal (WinMac's default here) is sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion: install it first with the Install FSR 4 button; fast on M5, experimental and slower on M1 to M4, needs 1920x1080 output; Lite is the fastest model, the full models cost more GPU time. Without FSR 4 installed, MetalFX temporal upscales. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Lo que escala la imagen al tamaño de salida. MetalFX temporal (aquí el predeterminado de WinMac) es nítido y rápido. FSR 4 mantiene estables en movimiento los objetos finos como los cables: instálelo primero con el botón Instalar FSR 4; rápido en M5, experimental y más lento en M1 a M4, necesita salida 1920x1080; Lite es el modelo más rápido, los completos cuestan más tiempo de GPU. Sin FSR 4 instalado, escala MetalFX temporal. Elegir aquí borra el escalador elegido en el menú F10, que si no tendría prioridad.
+How big the frame-rate counter at the top is drawn, 1 to 6. ||| El tamaño del contador de fotogramas arriba, de 1 a 6.
+on (the default): F10, fn+F10 or View + Menu on a pad opens WinMac's settings over the game. off hides it. ||| «activado» (predeterminado): F10, fn+F10 o View + Menu en un mando abren los ajustes de WinMac sobre el juego. «desactivado» los oculta.
+on (the default): the launcher presses Enter 20, 30 and 40 seconds in, so the game passes its first screens by itself. off leaves them to you. ||| «activado» (predeterminado): se pulsa Intro a los 20, 30 y 40 segundos, así el juego pasa solo sus primeras pantallas. «desactivado» se las deja a usted.
+on (the default): moving the mouse turns the camera. Click the game window to capture the mouse; F6 or Option+Esc releases it. ||| «activado» (predeterminado): mover el ratón gira la cámara. Haga clic en la ventana del juego para capturar el ratón; F6 u Opción+Esc lo libera.
+Small mouse movements below this are ignored. ||| Los movimientos pequeños del ratón por debajo se ignoran.
+A controller stick's movement below this is ignored (0.15 by default). Raise it if the camera or character drifts. ||| El movimiento del stick por debajo se ignora (0.15 por defecto). Súbalo si la cámara o el personaje se desplazan solos.
+on (the default): A and D steer to full lock in about a tenth of a second, so cars do not jerk. off steers at once. ||| «activado» (predeterminado): A y D giran a tope en una décima de segundo aprox., así los coches no dan tirones. «desactivado» gira de golpe.
+16 GB Mac: WinMac's set for Macs with 16 GB of memory (textures given up earlier, shader containers kept on disk). The launcher's recommended settings already pick it on 16 and 18 GB Macs. ||| «Mac de 16 GB»: el preajuste de WinMac para Mac con 16 GB (texturas liberadas antes, contenedores de shaders en disco). Los ajustes recomendados del lanzador ya lo eligen en Mac de 16 y 18 GB.
+Leaves out the finest levels of large textures: saves memory, textures look softer. 0 is the default. ||| Omite los niveles más finos de las texturas grandes: ahorra memoria, las texturas se ven más suaves. 0 por defecto.
+Above this much GPU memory, WinMac gives empty heaps back at once. Lower helps a small Mac keep room for macOS. ||| Por encima de esta memoria de GPU, WinMac devuelve enseguida los montículos vacíos. Más bajo ayuda a un Mac pequeño a dejar sitio para macOS.
+on: frees textures the game is not using when the GPU nears its memory limit. ||| «activado»: libera las texturas que el juego no usa cuando la GPU se acerca a su límite de memoria.
+on (the default): macOS does not slow the game down when its window is in the background. ||| «activado» (predeterminado): macOS no ralentiza el juego cuando su ventana está en segundo plano.
+on: builds every Metal pipeline again instead of reading the saved ones. Only for troubleshooting: starts get much slower. ||| «activado»: vuelve a crear cada pipeline de Metal en lugar de leer los guardados. Solo para diagnosticar: los inicios son mucho más lentos.
+With Compute rays: on (the default) uses WinMac's eight faster compute shaders for indirect lighting, clouds and more. off uses the game's own, translated. ||| Con rayos por cómputo: «activado» (predeterminado) usa los ocho shaders de cómputo más rápidos de WinMac para iluminación indirecta, nubes y más. «desactivado» usa los del juego, traducidos.
+With Compute rays: how rays walk the scene. standard (3) is the default, previous (2) the older box test, experimental (4) builds on 3. ||| Con rayos por cómputo: cómo recorren los rayos la escena. estándar (3) por defecto, anterior (2) la prueba antigua, experimental (4) parte del 3.
+With Hybrid rays: on loads every bundled tracing replacement as well. Hardware rays always loads them. ||| Con rayos híbridos: «activado» carga también todos los reemplazos de trazado incluidos. Los rayos por hardware siempre los cargan.
+Fastest ||| Lo más rápido
+Balanced ||| Equilibrado
+Best picture ||| Mejor imagen
+Reset all ||| Restablecer todo
+720p output, balanced render quality, MetalFX, fewer people and cars, shorter draw distance. For any Mac, and the first choice on 16 GB. ||| Salida 720p, calidad de renderizado balanced, MetalFX, menos gente y coches, menor distancia de dibujado. Para cualquier Mac, y la primera opción con 16 GB.
+WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with MetalFX. ||| Los predeterminados de WinMac: salida 1080p del juego, calidad de renderizado balanced (58 %) con MetalFX.
+1080p at the game's own render size (quality), FSR 4 Lite where it is installed, the game's own crowds, traffic and draw distance. Needs a fast Mac (M3 Pro or newer, 24 GB or more). ||| 1080p al tamaño de renderizado propio del juego (quality), FSR 4 Lite si está instalado, multitudes, tráfico y distancia del juego. Necesita un Mac rápido (M3 Pro o posterior, 24 GB o más).
+Every option on this page back to default: WinMac's own choices and the launcher's recommended settings. ||| Todas las opciones de esta página vuelven a su valor predeterminado: lo de WinMac y los ajustes recomendados del lanzador.
+Quick set-up: one click picks the main options for you. You can change any of them below. ||| Configuración rápida: un clic elige las opciones principales por usted. Puede cambiar cualquiera abajo.
+Set every option on this page back to default? ||| ¿Devolver todas las opciones de esta página a su valor predeterminado?
+Prepare recent pipelines ||| Preparar pipelines recientes
+Builds the Metal pipelines you used in earlier play again, with your current settings, then quits. Useful after a cache reset or an update: the first minutes of play get smoother. Takes several minutes. ||| Vuelve a crear los pipelines de Metal de sus partidas anteriores con los ajustes actuales y sale. Útil tras borrar la caché o actualizar: los primeros minutos van más fluidos. Tarda varios minutos.
+Preparing the Metal pipelines of your earlier play. This takes several minutes; the game quits by itself. ||| Preparando los pipelines de Metal de sus partidas anteriores. Tarda varios minutos; el juego se cierra solo.
+Button mappings ||| Asignación de botones
+Which keys, mouse buttons and controller buttons do what in the game. ||| Qué teclas, botones del ratón y del mando hacen qué en el juego.
+Filter actions or keys ||| Filtrar acciones o teclas
+Keyboard and mouse ||| Teclado y ratón
+Choose what each physical button sends to the game. All connected controllers share this layout; the prompts show the game button. ||| Elija qué envía al juego cada botón físico. Todos los mandos conectados comparten esta distribución; las indicaciones muestran el botón del juego.
+Type the keys for each action, separated by commas, or NONE to unbind. MOUSE1, MOUSE2 and MOUSE3 are the left, right and middle buttons. ||| Escriba las teclas de cada acción separadas por comas, o NONE para quitarla. MOUSE1, MOUSE2 y MOUSE3 son los botones izquierdo, derecho y central.
+Changes apply on the next launch. ||| Los cambios se aplican en el próximo inicio.
+Check the binding for {0} ||| Revise la asignación de {0}
+Button mappings saved: {0} ||| Asignación de botones guardada: {0}
+Unbound ||| Sin asignar
+The button mappings come with WinMac's source: press Install / Update first. ||| La asignación de botones viene con el código de WinMac: pulse primero Instalar / Actualizar.
+Auto Update ||| Actualización automática
+Show Pre-launch Tips ||| Consejos antes de iniciar
+Recommended settings ||| Ajustes recomendados
+Automatic backup ||| Copia automática
+Choose… ||| Elegir…
+The runner's settings for the game, the same as its F10 menu. Changes apply at the next start; "default" keeps the runner's own choice. ||| Los ajustes del runner para el juego, los mismos que su menú F10. Los cambios se aplican en el próximo inicio; «default» mantiene la elección del runner.
+Tools ||| Herramientas
+Activity log ||| Registro de actividad
+What the runner prints while it downloads, builds and runs ||| Lo que muestra el runner mientras descarga, compila y se ejecuta
+Automatic ||| Automático
+Xbox ||| Xbox
+DualSense ||| DualSense
+Nintendo ||| Nintendo
+Keyboard, mouse and any paired controller all work; the prompts show your keys. ||| Funcionan el teclado, el ratón y cualquier mando emparejado; las indicaciones muestran sus teclas.
+The game sees no controller and shows your keys in its prompts. ||| El juego no ve ningún mando y muestra sus teclas en las indicaciones.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show Xbox buttons. ||| Empareje primero el mando con macOS (Ajustes del Sistema, Bluetooth). Las indicaciones muestran botones de Xbox.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show PlayStation buttons. ||| Empareje primero el mando con macOS (Ajustes del Sistema, Bluetooth). Las indicaciones muestran botones de PlayStation.
+Pair the controller with macOS first (System Settings, Bluetooth). The prompts show Nintendo buttons. ||| Empareje primero el mando con macOS (Ajustes del Sistema, Bluetooth). Las indicaciones muestran botones de Nintendo.
+Button mappings… ||| Asignación de botones…
+Open on GitHub ||| Abrir en GitHub
+Uninstall… ||| Desinstalar…
+Advanced ||| Avanzado
+Launch options for experienced users: extra arguments and environment variables ||| Opciones de inicio para usuarios avanzados: argumentos extra y variables de entorno
+What the runner's project recommends; the launcher uses it at every start unless Recommended settings is off in Settings. ||| Lo que recomienda el proyecto del runner; el lanzador lo aplica en cada inicio salvo que Ajustes recomendados esté desactivado en Settings.
+Each runner's project recommends settings for running the game on a Mac, and the launcher uses them at every start. What a runner recommends is on its page, under Advanced; your own launch options win over it. ||| El proyecto de cada runner recomienda ajustes para jugar en Mac, y el lanzador los aplica en cada inicio. Lo que recomienda un runner está en su página, en Avanzado; sus propias opciones de inicio tienen prioridad.
+working… ||| en curso…
+Downloading update ||| Descargando actualización
+Removing ||| Eliminando
+Deleting the pipeline cache ||| Eliminando la caché de pipelines
+Clearing caches ||| Limpiando cachés
+Install updates automatically ||| Instalar actualizaciones automáticamente
+A new version is installed as soon as the launcher opens. ||| Una versión nueva se instala en cuanto se abre el lanzador.
+Your own runners ||| Sus propios runners
+Up to three runners from GitHub that are not in the list. Paste the repository's address, for example https://github.com/Marvisak/VIctory; each one gets a page under Launch. ||| Hasta tres runners de GitHub que no están en la lista. Pegue la dirección del repositorio, por ejemplo https://github.com/Marvisak/VIctory; cada uno tendrá una página en Launch.
+Slot 1 ||| Espacio 1
+Slot 2 ||| Espacio 2
+Slot 3 ||| Espacio 3
+Calculating sizes… ||| Calculando tamaños…
+No runners installed yet. ||| Aún no hay runners instalados.
+Clear All Caches… ||| Vaciar todas las cachés…
+Deletes every runner's shader and pipeline cache. Runners, the game and saves are kept; the next starts translate shaders again. ||| Borra la caché de shaders y pipelines de cada runner. Se conservan los runners, el juego y las partidas; los próximos inicios vuelven a traducir los shaders.
+Start Over ||| Empezar de cero
+Start Over… ||| Empezar de cero…
+Deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings, as on a first start. The game files you chose are not touched. Copy any save you want to keep first. ||| Borra todos los runners con sus datos de juego y partidas, las cachés, las copias de partidas y los ajustes del lanzador, como en el primer inicio. Los archivos del juego elegidos no se tocan. Copie antes las partidas que quiera conservar.
+This deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings. It cannot be undone.\n\nStart over? ||| Esto borra todos los runners con sus datos de juego y partidas, las cachés, las copias de partidas y los ajustes del lanzador. No se puede deshacer.\n\n¿Empezar de cero?
+Done. The launcher is as on a first start. ||| Listo. El lanzador está como en el primer inicio.
+Starting over ||| Empezando de cero
+Saved in the runner's settings.ini. ||| Se guarda en el settings.ini del runner.
+Start the game once with this runner: it writes the file with every option. ||| Inicie el juego una vez con este runner: escribe el archivo con todas las opciones.
 """;
 }

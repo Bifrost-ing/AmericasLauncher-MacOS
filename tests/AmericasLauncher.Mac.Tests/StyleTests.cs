@@ -16,11 +16,12 @@ public class StyleTests
     }
 
     [AvaloniaFact]
-    public void PatriotBlueButton_IsAClearGlassButton()   // Liquid Glass: a translucent white gradient, not a solid grey
+    public void PatriotBlueButton_IsAClearGlassButton()   // macOS push button: a soft translucent white fill, not a solid grey
     {
         var b = Styled(new Button { Content = "Install", Classes = { "patriot-blue-button" } });
-        var glass = Assert.IsAssignableFrom<IGradientBrush>(b.Background);
-        Assert.All(glass.GradientStops, g => Assert.InRange(g.Color.A, 1, 254));
+        var fill = Assert.IsAssignableFrom<ISolidColorBrush>(b.Background);
+        Assert.Equal(Colors.White.R, fill.Color.R);
+        Assert.InRange(fill.Color.A, 1, 80);
         Assert.Equal(Colors.White, ((ISolidColorBrush)b.Foreground!).Color);
     }
 
@@ -29,18 +30,19 @@ public class StyleTests
     {
         var b = Styled(new Button { Content = "Launch", Classes = { "patriot-blue-button", "patriot-red-button" } });
         var glass = Assert.IsAssignableFrom<IGradientBrush>(b.Background);
-        Assert.Equal(Color.Parse("#5CCBFF").B, glass.GradientStops[0].Color.B);
+        Assert.Equal(Color.Parse("#1A8CFF"), glass.GradientStops[0].Color);   // macOS system blue
     }
 
     [AvaloniaFact]
-    public void SwitchToggle_ShowsOnWhenChecked_AndNaWhenDisabled()
+    public void SwitchToggle_HasNoOnOffText()
     {
+        // As on macOS: the switch shows its state itself; no "ON" / "OFF" / "N/A" words beside it
         var t = Styled(new ToggleButton { Classes = { "switch-toggle" } });
-        Assert.Equal("OFF", t.Content);
+        Assert.Null(t.Content);
         t.IsChecked = true;
-        Assert.Equal("ON", t.Content);
+        Assert.Null(t.Content);
         t.IsEnabled = false;
-        Assert.Equal("N/A", t.Content);
+        Assert.Null(t.Content);
     }
 
     [AvaloniaFact]

@@ -331,7 +331,19 @@
     ],
     "exe": "tools/macos/repro-native.sh",
     "launchArgs": "\"{gameExe}\"",
-    "notes": "MacBox fork with a native Metal backend and an F10 settings menu, run as published (needs the Game Porting Toolkit .dmg in Downloads; first setup about an hour)",
+    "notes": "MacBox fork with a native Metal backend, an F10 settings menu, optional FSR 4 and shader preparation before play (needs the Game Porting Toolkit .dmg in Downloads; first setup about an hour)",
+    "recommended": {
+      "apple-16gb": {
+        "summary": "WinMac's README for 16 GB Macs: its 16 GB memory set. Macs with more memory keep WinMac's own defaults.",
+        "env": [
+          {
+            "name": "WINMAC_SET",
+            "value": "16gb",
+            "desc": "WinMac's 16 GB memory set (tools/macos/sets/16gb.txt): textures given up earlier under memory pressure, shader containers kept on disk."
+          }
+        ]
+      }
+    },
     "mac": {
       "builtFile": "target/x86_64-pc-windows-gnullvm/release/winmac.exe",
       "checks": [
@@ -345,6 +357,13 @@
       ],
       "upscalers": [],
       "winePrefix": "target/wineprefix-play",
+      "tool": {
+        "label": "Install FSR 4",
+        "reinstallLabel": "Reinstall FSR 4",
+        "command": "sh tools/macos/fsr4/install.sh",
+        "done": "target/metal-fsr4/x86_64-windows/winmac_metal.dll",
+        "hint": "Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4."
+      },
       "console": "off"
     }
   },

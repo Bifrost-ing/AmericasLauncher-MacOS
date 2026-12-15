@@ -119,7 +119,7 @@ public static class MacLauncherUpdater
     /// returned swap process outlives it).
     /// </summary>
     public static async Task<Process?> ApplyAsync(HttpClient http, MacUpdate update, string bundle, int pid, Action<string> status,
-        CancellationToken ct = default, string reopen = "/usr/bin/open")
+        CancellationToken ct = default, string reopen = "/usr/bin/open", Action<double>? progress = null)
     {
         if (update.ZipUrl == null) throw new InvalidOperationException($"{update.Tag} has no download yet.");
         var work = Path.Combine(Path.GetTempPath(), "americaslauncher-update-" + Guid.NewGuid().ToString("N")[..8]);
@@ -131,7 +131,16 @@ public static class MacLauncherUpdater
             res.EnsureSuccessStatusCode();
             await using var from = await res.Content.ReadAsStreamAsync(ct);
             await using var to = File.Create(zip);
-            await from.CopyToAsync(to, ct);
+            var total = res.Content.Headers.ContentLength ?? 0;
+            var buffer = new byte[81920];
+            long done = 0;
+            int read;
+            while ((read = await from.ReadAsync(buffer, ct)) > 0)
+            {
+                await to.WriteAsync(buffer.AsMemory(0, read), ct);
+                done += read;
+                if (total > 0) progress?.Invoke((double)done / total);
+            }
         }
         status("Unpacking...");
         var unpacked = Path.Combine(work, "app");

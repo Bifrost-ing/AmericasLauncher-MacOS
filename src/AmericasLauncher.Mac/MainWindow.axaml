@@ -7,21 +7,23 @@
         Width="1280" Height="720"
         MinWidth="1024" MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource Surface.Window}"
+        Background="Transparent"
+        TransparencyLevelHint="AcrylicBlur"
         Foreground="{StaticResource Text.Heading}"
         ExtendClientAreaToDecorationsHint="True"
         ExtendClientAreaTitleBarHeightHint="36">
 
     <!-- v3.0.0: the Windows launcher 3.0.0's interface. A flat dark window (no wallpaper), a sidebar in groups that folds
          to an icon rail, banners for Home and the runners, and the shared theme in Styles/LauncherStyles.axaml. -->
-    <Grid x:Name="RootGrid" RowDefinitions="36,*">
+    <!-- macOS 26/27 Liquid Glass: the desktop shows blurred through a dark tint (AcrylicBlur, macOS's own vibrancy),
+         the title bar has no bar of its own and the sidebar floats over the window as a pane of glass. -->
+    <Grid x:Name="RootGrid" RowDefinitions="36,*" Background="{StaticResource Surface.Window}">
 
         <!-- Title bar: dragging it moves the window. macOS draws its own window buttons at the top left, so the text starts
              after them. It names the open page, sub-pages included ("Americas Launcher - WinMac"), in the chosen language. -->
-        <Border x:Name="TitleBarBorder" Grid.Row="0" Background="{StaticResource Surface.Sidebar}"
-                BorderBrush="{StaticResource Border.Divider}" BorderThickness="0,0,0,1"
+        <Border x:Name="TitleBarBorder" Grid.Row="0" Background="Transparent"
                 WindowDecorationProperties.ElementRole="TitleBar">
-            <Grid ColumnDefinitions="*,Auto">
+            <Grid ColumnDefinitions="*,Auto,Auto">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="78,0,0,0">
                     <Image Source="/assets/logo.png" Width="16" Height="16" Stretch="Uniform" Margin="0,0,10,0"/>
                     <TextBlock x:Name="TitleBarText" Text="Americas Launcher" FontSize="12" FontWeight="SemiBold"
@@ -29,8 +31,16 @@
                     <TextBlock x:Name="TitleSectionText" Text="" FontSize="12" Foreground="{StaticResource Text.Muted}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
+                <!-- What the launcher is busy with, on every page: deleting, downloading, installing, building -->
+                <StackPanel x:Name="ActivityPanel" Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0"
+                            VerticalAlignment="Center" IsVisible="False" Spacing="10">
+                    <TextBlock x:Name="ActivityText" FontSize="12" Foreground="{StaticResource Text.BodyMuted}"
+                               VerticalAlignment="Center" MaxWidth="320" TextTrimming="CharacterEllipsis"/>
+                    <ProgressBar x:Name="ActivityBar" Width="140" Height="4" MinHeight="4" CornerRadius="2"
+                                 Minimum="0" Maximum="100" VerticalAlignment="Center"/>
+                </StackPanel>
                 <!-- Update notice, gold; at the right, since macOS keeps its window buttons at the left -->
-                <StackPanel x:Name="TitleUpdatePanel" Grid.Column="1" Orientation="Horizontal" Margin="0,0,16,0"
+                <StackPanel x:Name="TitleUpdatePanel" Grid.Column="2" Orientation="Horizontal" Margin="0,0,16,0"
                             VerticalAlignment="Center" IsVisible="{Binding #TitleUpdateText.IsVisible}">
                     <Path Classes="icon" Data="{StaticResource Icon.Download}" Stroke="{StaticResource Accent.Gold}" Margin="0,0,6,0"/>
                     <TextBlock x:Name="TitleUpdateText" Text="Update Available" IsVisible="False"
@@ -47,8 +57,9 @@
 
             <!-- LEFT SIDEBAR: General, Play (Launch and its runner pages), Library, and More kept at the bottom, then a
                  footer with GitHub, Questions & Requests and Quit. The menu button folds it into an icon rail. -->
-            <Border x:Name="SidebarPanel" Grid.Column="0" Width="256" Background="{StaticResource Surface.Sidebar}"
-                    BorderBrush="{StaticResource Border.Subtle}" BorderThickness="0,0,1,0" Padding="14,16">
+            <Border x:Name="SidebarPanel" Grid.Column="0" Width="256" Background="{StaticResource Surface.SidebarGlass}"
+                    BorderBrush="{StaticResource Border.SidebarRim}" BorderThickness="1" CornerRadius="18" Margin="8,0,0,8"
+                    ClipToBounds="True" Padding="14,16">
                 <Border.Transitions>
                     <Transitions><DoubleTransition Property="Width" Duration="0:0:0.18" Easing="CubicEaseOut"/></Transitions>
                 </Border.Transitions>
@@ -134,8 +145,9 @@
                                 <TextBlock Classes="nav-label" Text="Save" VerticalAlignment="Center"/>
                             </StackPanel>
                         </RadioButton>
-                        <!-- Coming later: no Apple Silicon runner loads mods yet -->
-                        <RadioButton x:Name="ModsNavButton" Classes="nav-radio" GroupName="Nav" IsEnabled="False"
+                        <!-- Coming later: no Apple Silicon runner loads mods yet. Hidden (Apple HIG: a sidebar lists places
+                             one can go); Home's Planned card says it is coming. -->
+                        <RadioButton x:Name="ModsNavButton" Classes="nav-radio" GroupName="Nav" IsEnabled="False" IsVisible="False"
                                      ToolTip.Tip="Coming soon: no Apple Silicon runner loads mods yet">
                             <StackPanel Orientation="Horizontal">
                                 <Path Classes="icon nav" Data="{StaticResource Icon.Mods}"/>
@@ -148,7 +160,6 @@
                             <StackPanel Orientation="Horizontal">
                                 <Path Classes="icon nav" Data="{StaticResource Icon.Folder}"/>
                                 <TextBlock Classes="nav-label" Text="Folders" VerticalAlignment="Center"/>
-                                <Border Classes="badge nav-badge"><TextBlock Text="New"/></Border>
                             </StackPanel>
                         </RadioButton>
                     </StackPanel>
@@ -372,10 +383,10 @@
                                 <TextBox x:Name="LogBox" Grid.Row="0" Classes="log-box" IsReadOnly="True"
                                          TextWrapping="Wrap" AcceptsReturn="True"
                                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                         FontFamily="Menlo" FontSize="12.5" Padding="12,10"/>
+                                         FontFamily="SF Mono, Menlo" FontSize="12.5" Padding="12,10"/>
                                 <Grid x:Name="LogInputPanel" Grid.Row="1" Margin="8,4,8,8" ColumnDefinitions="*,Auto">
                                     <TextBox x:Name="LogInputBox" Grid.Column="0" Classes="log-input"
-                                             FontFamily="Menlo" FontSize="12.5" Padding="8,5"
+                                             FontFamily="SF Mono, Menlo" FontSize="12.5" Padding="8,5"
                                              KeyDown="LogInputBox_KeyDown"/>
                                     <Button x:Name="LogInputSendButton" Grid.Column="1" Content="Send"
                                             Classes="patriot-blue-button" Padding="14,6" Margin="8,0,0,0"
@@ -386,143 +397,211 @@
                     </Grid>
                 </Grid>
 
-                <!-- VIEW: RUNNER (a sub-page of Launch). The same banner as Launch, then the runner's hints and game
-                     settings, then the log. Its buttons are the Launch page's, mirrored by binding. -->
-                <Grid x:Name="RunnerView" IsVisible="False" Margin="28,24,28,24" RowDefinitions="Auto,*">
-                    <Border x:Name="RunnerBanner" Grid.Row="0" CornerRadius="16" MinHeight="290" ClipToBounds="True"
+                <!-- VIEW: RUNNER (a sub-page of Launch). Apple HIG layout: a short header picture with the runner's name only,
+                     then the actions on the page itself (Launch first), the runner's options in grouped cards, tips and the
+                     labelled log. One scroll for the whole page. Its buttons are the Launch page's, mirrored by binding. -->
+                <ScrollViewer x:Name="RunnerView" IsVisible="False" VerticalScrollBarVisibility="Auto">
+                  <StackPanel Margin="28,24,28,28" Spacing="16">
+                    <Border x:Name="RunnerBanner" CornerRadius="16" Height="210" ClipToBounds="True"
                             Background="{StaticResource Surface.Card}">
                         <Grid>
                             <Image x:Name="RunnerBannerArt" Stretch="UniformToFill" IsHitTestVisible="False"
                                    RenderOptions.BitmapInterpolationMode="HighQuality"/>
                             <Border Background="{StaticResource Surface.BannerContent}"/>
-                            <Grid Margin="32,20,20,20" RowDefinitions="Auto,*,Auto">
+                            <Grid Margin="28,18,18,20" RowDefinitions="Auto,*,Auto">
                                 <Border Grid.Row="0" HorizontalAlignment="Left" Background="{StaticResource Surface.Glass}"
                                         CornerRadius="8" Padding="12,6" IsVisible="{Binding #StatusPill.IsVisible}">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center" Fill="{Binding #StatusDot.Fill}"/>
-                                        <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
+                                        <TextBlock FontSize="12" FontWeight="Medium" Foreground="{StaticResource Text.Heading}"
                                                    Text="{Binding #StatusText.Text}"/>
                                     </StackPanel>
                                 </Border>
                                 <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="720">
-                                    <TextBlock x:Name="RunnerPageTitle" FontSize="32" FontWeight="Bold" Foreground="{StaticResource Text.Heading}"
+                                    <TextBlock x:Name="RunnerPageTitle" FontSize="30" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
                                                TextTrimming="CharacterEllipsis"/>
-                                    <DockPanel Margin="0,6,0,0">
+                                    <DockPanel Margin="0,4,0,0">
                                         <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
-                                                 Fill="{Binding #RunnerBox.SelectedItem.StatusColor}"
-                                                 Stroke="{StaticResource Border.InputHover}" StrokeThickness="1"/>
+                                                 Fill="{Binding #RunnerBox.SelectedItem.StatusColor}"/>
                                         <TextBlock Text="{Binding #RunnerColorLegendText.Text}" FontSize="13"
-                                                   Foreground="{StaticResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                                   Foreground="{StaticResource Text.Body}" TextWrapping="Wrap"/>
                                     </DockPanel>
-                                    <TextBlock x:Name="RunnerPageDescription" FontSize="12" Foreground="{StaticResource Text.BodyMuted}"
-                                               TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left" Margin="0,4,0,0"/>
-                                    <TextBlock Text="{Binding #VersionText.Text}" FontSize="12" Foreground="{StaticResource Text.Muted}"
-                                               TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
-                                    <WrapPanel Margin="0,16,0,0">
-                                        <Button Classes="patriot-blue-button patriot-red-button" FontSize="15" Padding="28,11" MinWidth="160"
-                                                Margin="0,0,8,8" Content="{Binding #LaunchButton.Content}"
-                                                IsEnabled="{Binding #LaunchButton.IsEnabled}" Click="Launch_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #UpdateSourceButton.Content}"
-                                                IsVisible="{Binding #UpdateSourceButton.IsVisible}"
-                                                IsEnabled="{Binding #UpdateSourceButton.IsEnabled}" Click="UpdateSource_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #InstallButton.Content}"
-                                                IsEnabled="{Binding #InstallButton.IsEnabled}" Click="Install_Click"/>
-                                        <Grid x:Name="RunnerPageConsoleCard" Width="200" Height="44" Margin="0,0,8,8" IsVisible="False"
-                                              ToolTip.Tip="The console the game sees. Series S runs fastest; Series X is more demanding (more CPU and memory). Takes effect at the next start.">
-                                            <Border CornerRadius="22" Background="{StaticResource Surface.Input}" BorderBrush="{StaticResource Border.Input}" BorderThickness="1"/>
-                                            <Border x:Name="RunnerPageSeriesThumb" CornerRadius="18" Width="96" Height="36" Margin="3,0" HorizontalAlignment="Left"
-                                                    Background="{StaticResource Accent.Light}" IsHitTestVisible="False"/>
-                                            <Grid ColumnDefinitions="*,*">
-                                                <Button x:Name="RunnerPageSeriesS" Grid.Column="0" Background="Transparent" BorderThickness="0" Padding="0"
-                                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                                                        Foreground="{StaticResource Text.OnHero}" FontWeight="SemiBold" Content="Series S" Tag="series-s" Click="RunnerPageConsole_Click"/>
-                                                <Button x:Name="RunnerPageSeriesX" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="0"
-                                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                                                        Foreground="{StaticResource Text.OnHero}" FontWeight="SemiBold" Content="Series X" Tag="series-x" Click="RunnerPageConsole_Click"/>
-                                            </Grid>
-                                        </Grid>
-                                        <Button x:Name="RunnerPageConsoleButton" Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #ConsoleButton.Content}"
-                                                IsEnabled="{Binding #ConsoleButton.IsEnabled}" Click="Console_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #UpscalerButton.Content}"
-                                                IsEnabled="{Binding #UpscalerButton.IsEnabled}" Click="Upscaler_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #MemoryButton.Content}"
-                                                IsVisible="{Binding #MemoryButton.IsVisible}"
-                                                IsEnabled="{Binding #MemoryButton.IsEnabled}" Click="Memory_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #RayTracingButton.Content}"
-                                                IsVisible="{Binding #RayTracingButton.IsVisible}"
-                                                IsEnabled="{Binding #RayTracingButton.IsEnabled}" Click="RayTracing_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #LightingButton.Content}"
-                                                IsVisible="{Binding #LightingButton.IsVisible}"
-                                                IsEnabled="{Binding #LightingButton.IsEnabled}" Click="Lighting_Click"/>
-                                        <Button Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="{Binding #BenchButton.Content}"
-                                                IsVisible="{Binding #BenchButton.IsVisible}"
-                                                IsEnabled="{Binding #BenchButton.IsEnabled}" Click="Bench_Click"/>
-                                        <Button x:Name="RunnerPageGameSettingsButton" Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="Game Settings" IsVisible="False" Click="RunnerPageGameSettings_Click"
-                                                ToolTip.Tip="Resolution and the game's graphics settings: the options of the F10 menu."/>
-                                        <Button x:Name="RunnerPageUninstallButton" Classes="patriot-blue-button banner-button" Padding="16,11" Margin="0,0,8,8"
-                                                Content="Uninstall" IsVisible="False" Click="RunnerPageUninstall_Click"
-                                                ToolTip.Tip="Removes this runner's source and build. Your saves, data and settings stay; a copy you added yourself is never touched."/>
-                                    </WrapPanel>
-                                </StackPanel>
-                                <!-- Top right: the runner's links -->
-                                <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Classes="sidebar-icon glass" Margin="0,0,6,0" Click="RunnerPageLaunchOptions_Click"
-                                            ToolTip.Tip="Launch options" AutomationProperties.Name="Launch options">
-                                        <Path Classes="icon" Data="{StaticResource Icon.Settings}"/>
-                                    </Button>
-                                    <Button x:Name="RunnerPageGitHubButton" Classes="sidebar-icon glass" Margin="0,0,6,0"
-                                            Click="RunnerPageGitHub_Click" ToolTip.Tip="GitHub" AutomationProperties.Name="GitHub">
-                                        <Path Classes="icon filled" Data="{StaticResource Icon.GitHub}" Stretch="Uniform" Width="15" Height="15"/>
-                                    </Button>
-                                    <Button Classes="sidebar-icon glass" Click="RunnerPageFolder_Click"
-                                            ToolTip.Tip="Show in Finder" AutomationProperties.Name="Show in Finder">
-                                        <Path Classes="icon" Data="{StaticResource Icon.Folder}"/>
-                                    </Button>
                                 </StackPanel>
                             </Grid>
                         </Grid>
                     </Border>
 
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
-                        <StackPanel>
-                            <Border Classes="settings-card" Padding="20,14" Margin="0,0,0,12">
-                                <StackPanel Spacing="6">
-                                    <TextBlock x:Name="RunnerPageF10Hint" Foreground="{StaticResource Status.Success}" FontSize="12.5" TextWrapping="Wrap"
-                                               Text="F10 (fn+F10 on a Mac keyboard) shows the settings menu over the game: resolution, upscaler, frame generation and more, kept for the next launch."/>
-                                    <TextBlock Foreground="{StaticResource Status.Warning}" FontSize="12.5" TextWrapping="Wrap"
-                                               Text="First launch only: the runner translates the game's shaders, which can take several minutes, and the first minutes in the world are slower."/>
+                    <!-- The actions: Launch is the one prominent button; Update and Build sit beside it -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <WrapPanel Grid.Column="0" VerticalAlignment="Center">
+                            <Button Classes="patriot-blue-button patriot-red-button" FontSize="15" Padding="28,10" MinWidth="170"
+                                    Margin="0,0,10,0" Content="{Binding #LaunchButton.Content}"
+                                    IsEnabled="{Binding #LaunchButton.IsEnabled}" Click="Launch_Click"/>
+                            <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,0"
+                                    Content="{Binding #UpdateSourceButton.Content}"
+                                    IsVisible="{Binding #UpdateSourceButton.IsVisible}"
+                                    IsEnabled="{Binding #UpdateSourceButton.IsEnabled}" Click="UpdateSource_Click"/>
+                            <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,0"
+                                    Content="{Binding #InstallButton.Content}"
+                                    IsEnabled="{Binding #InstallButton.IsEnabled}" Click="Install_Click"/>
+                            <!-- A first-run step (Install FSR 4): here until it is done, then in the More menu -->
+                            <Button x:Name="RunnerPageToolButton" Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,0"
+                                    IsVisible="False" Click="RunnerPageTool_Click"/>
+                            <!-- The rarely needed: re-install, prepare pipelines, benchmark, uninstall -->
+                            <Button x:Name="RunnerPageMoreButton" Classes="patriot-blue-button" Padding="12,9" MinWidth="40"
+                                    ToolTip.Tip="More" AutomationProperties.Name="More" Click="RunnerPageMore_Click">
+                                <Path Classes="icon" Data="M3,8 L3.01,8 M8,8 L8.01,8 M13,8 L13.01,8" StrokeThickness="2.4"/>
+                            </Button>
+                        </WrapPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="16,0,0,0">
+                            <TextBlock x:Name="RunnerPageDescription" FontSize="12" Foreground="{StaticResource Text.Muted}"
+                                       TextWrapping="Wrap" MaxWidth="460" TextAlignment="Right"/>
+                            <TextBlock Text="{Binding #VersionText.Text}" FontSize="11.5" Foreground="{StaticResource Text.Tertiary}"
+                                       TextTrimming="CharacterEllipsis" TextAlignment="Right" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Play with: the device the game is played with, first (WinMac) -->
+                    <StackPanel x:Name="RunnerPagePlayCard" IsVisible="False">
+                        <TextBlock Classes="section-label" Text="Play with"/>
+                        <Border Classes="settings-card" Padding="16,14">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel>
+                                    <Border Classes="segment-bar" HorizontalAlignment="Left">
+                                        <WrapPanel x:Name="RunnerPagePlayWithBar"/>
+                                    </Border>
+                                    <TextBlock x:Name="RunnerPagePlayWithHint" Classes="card-note" TextWrapping="Wrap" Margin="2,8,0,0"/>
+                                </StackPanel>
+                                <Button x:Name="RunnerPageControlsButton" Grid.Column="1" Classes="patriot-blue-button" Padding="16,9"
+                                        Margin="12,0,0,0" VerticalAlignment="Top" Content="Button mappings…" IsVisible="False"
+                                        Click="RunnerPageControls_Click"
+                                        ToolTip.Tip="Which keys, mouse buttons and controller buttons do what in the game."/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Game: the runner's own switches (console, lighting, upscaler...), when it has any -->
+                    <StackPanel x:Name="RunnerPageGameCard">
+                        <TextBlock Classes="section-label" Text="Game"/>
+                        <Border Classes="settings-card" Padding="16,14,8,6">
+                            <WrapPanel x:Name="RunnerPageGameToggles">
+
+                                <Grid x:Name="RunnerPageConsoleCard" Width="200" Height="36" Margin="0,0,8,8" IsVisible="False"
+                                      ToolTip.Tip="The console the game sees. Series S runs fastest; Series X is more demanding (more CPU and memory). Takes effect at the next start.">
+                                    <Border CornerRadius="18" Background="{StaticResource Surface.Input}" BorderBrush="{StaticResource Border.Input}" BorderThickness="1"/>
+                                    <Border x:Name="RunnerPageSeriesThumb" CornerRadius="15" Width="96" Height="30" Margin="3,0" HorizontalAlignment="Left"
+                                            Background="{StaticResource Accent.Light}" IsHitTestVisible="False"/>
+                                    <Grid ColumnDefinitions="*,*">
+                                        <Button x:Name="RunnerPageSeriesS" Grid.Column="0" Background="Transparent" BorderThickness="0" Padding="0"
+                                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                Foreground="{StaticResource Text.OnHero}" FontWeight="Medium" Content="Series S" Tag="series-s" Click="RunnerPageConsole_Click"/>
+                                        <Button x:Name="RunnerPageSeriesX" Grid.Column="1" Background="Transparent" BorderThickness="0" Padding="0"
+                                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                Foreground="{StaticResource Text.OnHero}" FontWeight="Medium" Content="Series X" Tag="series-x" Click="RunnerPageConsole_Click"/>
+                                    </Grid>
+                                </Grid>
+                                <Button x:Name="RunnerPageConsoleButton" Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #ConsoleButton.Content}"
+                                        IsEnabled="{Binding #ConsoleButton.IsEnabled}" Click="Console_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #UpscalerButton.Content}"
+                                        IsVisible="{Binding #UpscalerButton.IsEnabled}" Click="Upscaler_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #MemoryButton.Content}"
+                                        IsVisible="{Binding #MemoryButton.IsVisible}"
+                                        IsEnabled="{Binding #MemoryButton.IsEnabled}" Click="Memory_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #RayTracingButton.Content}"
+                                        IsVisible="{Binding #RayTracingButton.IsVisible}"
+                                        IsEnabled="{Binding #RayTracingButton.IsEnabled}" Click="RayTracing_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #LightingButton.Content}"
+                                        IsVisible="{Binding #LightingButton.IsVisible}"
+                                        IsEnabled="{Binding #LightingButton.IsEnabled}" Click="Lighting_Click"/>
+                            </WrapPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Game settings: the runner's F10 options, right on the page (shown for a runner that has them) -->
+                    <StackPanel x:Name="GameSettingsCard" IsVisible="False">
+                        <TextBlock Classes="section-label" Text="Game settings"/>
+                        <Border Classes="settings-card" Padding="20,16">
+                            <StackPanel x:Name="GameSettingsBody">
+                                <TextBlock Text="The runner's settings for the game, the same as its F10 menu. Changes apply at the next start; &quot;default&quot; keeps the runner's own choice."
+                                           Classes="card-note" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <StackPanel x:Name="GameSettingsPanel" Spacing="6"/>
+                                <TextBlock x:Name="GameSettingsStatusText" Classes="card-note" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Good to know: plain text, a symbol for each line -->
+                    <Border Classes="notice">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Path Classes="icon" Data="{StaticResource Icon.Info}" Stroke="{StaticResource Accent.Light}" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                <TextBlock x:Name="RunnerPageF10Hint" Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource Text.BodyMuted}"
+                                           Text="F10 (fn+F10 on a Mac keyboard) shows the settings menu over the game: resolution, upscaler, frame generation and more, kept for the next launch."/>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Path Classes="icon" Data="{StaticResource Icon.Info}" Stroke="{StaticResource Accent.Light}" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                <TextBlock Grid.Column="1" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource Text.BodyMuted}"
+                                           Text="First launch only: the runner translates the game's shaders, which can take several minutes, and the first minutes in the world are slower."/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Advanced: the runner's launch options (extra arguments, environment variables), folded away -->
+                    <Expander x:Name="RunnerPageAdvanced" HorizontalAlignment="Stretch" IsVisible="False">
+                        <!-- A plain disclosure row, as in macOS: no box around the header or the opened content -->
+                        <Expander.Resources>
+                            <SolidColorBrush x:Key="ExpanderContentBackground" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="#0AFFFFFF"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#14FFFFFF"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="#0AFFFFFF"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="#12FFFFFF"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="#1AFFFFFF"/>
+                            <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="#12FFFFFF"/>
+                            <Thickness x:Key="ExpanderContentPadding">0,12,0,0</Thickness>
+                        </Expander.Resources>
+                        <Expander.Header>
+                            <StackPanel>
+                                <TextBlock Text="Advanced" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
+                                <TextBlock Text="Launch options for experienced users: extra arguments and environment variables" FontSize="12"
+                                           Foreground="{StaticResource Text.Muted}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Expander.Header>
+                        <StackPanel Spacing="12">
+                            <Border Classes="settings-card" Padding="20,4,20,18">
+                                <StackPanel>
+                                    <TextBlock x:Name="RecommendedTitleText" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
+                                               Margin="0,14,0,4"/>
+                                    <TextBlock Text="What the runner's project recommends; the launcher uses it at every start unless Recommended settings is off in Settings."
+                                               Classes="card-note" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="RecommendedBodyText" Classes="code-box" IsReadOnly="True" TextWrapping="Wrap"
+                                             FontFamily="SF Mono, Menlo" FontSize="11.5" Padding="10,8" MaxHeight="220"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"/>
                                 </StackPanel>
                             </Border>
+                            <Border x:Name="RunnerPageAdvancedHost" Classes="settings-card"/>
+                        </StackPanel>
+                    </Expander>
 
-                            <!-- Game settings host: never shown here. The Game Settings button moves its body into a pop-up and back. -->
-                            <Border x:Name="GameSettingsCard" IsVisible="False">
-                                <StackPanel x:Name="GameSettingsBody">
-                                    <TextBlock Text="The options of the runner's settings menu over the game (F10, or fn+F10 on a Mac keyboard). They are saved to the same settings.ini the menu writes, so what you pick here is what the game starts with, and a change made in the menu shows here next time. &quot;default&quot; leaves the runner's own choice. Hover over an option for what it does."
-                                               Classes="card-note" TextWrapping="Wrap" Margin="0,0,0,10"/>
-                                    <StackPanel x:Name="GameSettingsPanel" Spacing="6"/>
-                                    <TextBlock x:Name="GameSettingsStatusText" Classes="card-note" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                </StackPanel>
-                            </Border>
-
-                        <!-- The log: the Launch page's, mirrored -->
-                        <Border Height="200" Classes="console" Margin="0,12,0,0">
+                    <!-- The log: the Launch page's, mirrored, with a name and what it is for -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="section-label" Text="Activity log" Margin="0"/>
+                        <TextBlock Text="What the runner prints while it downloads, builds and runs" FontSize="12"
+                                   Foreground="{StaticResource Text.Muted}" Margin="0,2,0,10"/>
+                        <Border Height="220" Classes="console">
                             <TextBox x:Name="RunnerPageLog" Classes="log-box" IsReadOnly="True" TextWrapping="Wrap"
                                      AcceptsReturn="True" Text="{Binding #LogBox.Text}"
                                      ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                     FontFamily="Menlo" FontSize="12.5" Padding="12,10"/>
+                                     FontFamily="SF Mono, Menlo" FontSize="12.5" Padding="12,10"/>
                         </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
 
                 <!-- VIEW: HOME. A banner with Quick Play over the game's picture, then the recommended runners and what
                      is coming next. -->
@@ -553,7 +632,7 @@
                                     <!-- Bottom strip: what is set up on the left, the actions on the right -->
                                     <Grid Grid.Row="1" VerticalAlignment="Bottom" ColumnDefinitions="*,Auto">
                                         <StackPanel Grid.Column="0" VerticalAlignment="Bottom" Margin="0,0,24,0">
-                                            <TextBlock Text="Quick Play" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Text.Heading}"/>
+                                            <TextBlock Text="Quick Play" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
                                             <TextBlock x:Name="OneClickInfoText" FontSize="13" Foreground="{StaticResource Text.BodyMuted}"
                                                        TextWrapping="Wrap" Margin="0,2,0,0"/>
                                             <TextBlock x:Name="QuickPlayImageHint" FontSize="12" Foreground="{StaticResource Text.Muted}"
@@ -587,12 +666,12 @@
                                 <Path Classes="icon" Data="{StaticResource Icon.Warning}" Stroke="{StaticResource Accent.Gold}"
                                       Margin="0,0,10,0" VerticalAlignment="Top"/>
                                 <TextBlock Grid.Column="1" Text="Runners can be taken down from GitHub at any moment (for example by DMCA requests), and many already have been. A runner listed here may stop downloading or updating without warning; keep a copy of the one that works for you."
-                                           FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                           FontSize="13" TextWrapping="Wrap"/>
                             </Grid>
                         </Border>
 
                         <!-- Below the banner: the runners to try by the Mac's memory, and what is coming next -->
-                        <Grid Margin="0,28,0,0" ColumnDefinitions="*,16,*" RowDefinitions="Auto,*,Auto,Auto">
+                        <Grid Margin="0,28,0,0" ColumnDefinitions="*,16,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0" Classes="section-label" Text="Recommended Runners for now"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Classes="section-label" Text="Planned / Future Updates"/>
                             <Border x:Name="HomeRecommended" Grid.Row="1" Grid.Column="0" Classes="settings-card" Padding="20" VerticalAlignment="Top">
@@ -643,7 +722,7 @@
                                 </StackPanel>
                             </Border>
                             <!-- The free-forever note under the runners -->
-                            <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Bottom" Margin="0,16,0,0"
+                            <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,20,0,0"
                                        Text="Install a runner, choose your settings and launch your own copy of the game. The Launcher is free and will always remain free."
                                        FontSize="12" Foreground="{StaticResource Text.Muted}" TextWrapping="Wrap"/>
 
@@ -806,7 +885,7 @@
                                     <Grid ColumnDefinitions="Auto,*">
                                         <Ellipse x:Name="SaveDot" Classes="status-dot" Margin="0,0,12,0" Fill="{StaticResource Status.Idle}"/>
                                         <TextBox x:Name="SavePathBox" Grid.Column="1" Classes="code-box" IsReadOnly="True"
-                                                 FontFamily="Menlo" FontSize="12" Padding="10,8"/>
+                                                 FontFamily="SF Mono, Menlo" FontSize="12" Padding="10,8"/>
                                     </Grid>
                                 </Border>
                                 <TextBlock x:Name="SaveInfoText" Classes="card-note" Margin="0,0,0,12" IsVisible="False"/>
@@ -1042,7 +1121,7 @@
                                 <Path Classes="icon" Data="{StaticResource Icon.Warning}" Stroke="{StaticResource Accent.Gold}"
                                       Margin="0,0,10,0" VerticalAlignment="Top"/>
                                 <TextBlock Grid.Column="1" Text="Runners can be taken down from GitHub at any moment (for example by DMCA requests), and many already have been. A runner listed here may stop downloading or updating without warning; keep a copy of the one that works for you."
-                                           FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                           FontSize="13" TextWrapping="Wrap"/>
                             </Grid>
                         </Border>
                     </StackPanel>
@@ -1117,11 +1196,19 @@
                                                         Margin="0,0,8,8" Click="CheckLauncherUpdate_Click"/>
                                                 <Button x:Name="OpenReleaseButton" Classes="patriot-blue-button patriot-red-button"
                                                         Content="Update Now" IsVisible="False" Margin="0,0,8,8" Click="OpenRelease_Click"/>
-                                                <ToggleButton x:Name="AutoUpdateToggle" Classes="switch-toggle" Margin="8,0,0,8"
-                                                              Content="Auto Update: OFF" IsChecked="False" IsCheckedChanged="AutoUpdate_Changed"
-                                                              ToolTip.Tip="On: a new version is installed as soon as the launcher opens."/>
                                             </WrapPanel>
                                         </StackPanel>
+                                    </Grid>
+                                    <Border Height="1" Background="{StaticResource Border.Divider}"/>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,14">
+                                        <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Refresh}"/></Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                            <TextBlock Text="Install updates automatically" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
+                                            <TextBlock Classes="card-note" Margin="0,2,0,0" TextWrapping="Wrap"
+                                                       Text="A new version is installed as soon as the launcher opens."/>
+                                        </StackPanel>
+                                        <ToggleButton x:Name="AutoUpdateToggle" Grid.Column="2" Classes="switch-toggle" VerticalAlignment="Center"
+                                                      IsChecked="False" IsCheckedChanged="AutoUpdate_Changed" AutomationProperties.Name="Install updates automatically"/>
                                     </Grid>
                                     <!-- A red warning when this launcher is two or more releases behind (LauncherAge) -->
                                     <Border x:Name="LauncherVeryOldNotice" Classes="notice danger" Margin="0,0,0,14" IsVisible="False">
@@ -1152,28 +1239,26 @@
                                                   ToolTip.Tip="Language" SelectionChanged="Language_Changed"/>
                                     </Grid>
                                     <Border Height="1" Background="{StaticResource Border.Divider}"/>
-                                    <Grid ColumnDefinitions="Auto,*" Margin="0,14">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,14">
                                         <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Code}"/></Border>
-                                        <StackPanel Grid.Column="1">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                                             <TextBlock Text="Review Before Build" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
-                                            <TextBlock Classes="card-note" Margin="0,2,0,10"
+                                            <TextBlock Classes="card-note" Margin="0,2,0,0" TextWrapping="Wrap"
                                                        Text="Splits Install / Update into Update Source (downloads the runner with git, builds and runs nothing) and Build (builds the downloaded source without updating it), so a runner's new code can be checked before it is built."/>
-                                            <ToggleButton x:Name="ReviewBeforeBuildToggle" Classes="switch-toggle"
-                                                          Content="Review Before Build: OFF" IsChecked="False"
-                                                          IsCheckedChanged="ReviewBeforeBuild_Changed"/>
                                         </StackPanel>
+                                        <ToggleButton x:Name="ReviewBeforeBuildToggle" Grid.Column="2" Classes="switch-toggle" VerticalAlignment="Center"
+                                                      IsChecked="False" IsCheckedChanged="ReviewBeforeBuild_Changed" AutomationProperties.Name="Review Before Build"/>
                                     </Grid>
                                     <Border Height="1" Background="{StaticResource Border.Divider}"/>
-                                    <Grid ColumnDefinitions="Auto,*" Margin="0,14">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,14">
                                         <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Info}"/></Border>
-                                        <StackPanel Grid.Column="1">
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                                             <TextBlock Text="Pre-launch Tips" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
-                                            <TextBlock Classes="card-note" Margin="0,2,0,10"
+                                            <TextBlock Classes="card-note" Margin="0,2,0,0" TextWrapping="Wrap"
                                                        Text="Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time."/>
-                                            <ToggleButton x:Name="ShowPreLaunchTipsToggle" Classes="switch-toggle"
-                                                          Content="Show Pre-launch Tips: ON" IsChecked="True"
-                                                          IsCheckedChanged="ShowPreLaunchTips_Changed"/>
                                         </StackPanel>
+                                        <ToggleButton x:Name="ShowPreLaunchTipsToggle" Grid.Column="2" Classes="switch-toggle" VerticalAlignment="Center"
+                                                      IsChecked="True" IsCheckedChanged="ShowPreLaunchTips_Changed" AutomationProperties.Name="Pre-launch Tips"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -1190,7 +1275,7 @@
                                             <TextBlock Text="Game Folder" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}" Margin="0,0,0,8"/>
                                             <Grid ColumnDefinitions="*,Auto">
                                                 <TextBox x:Name="GameFolderBox" Grid.Column="0" Classes="modern-text-box" IsReadOnly="True"/>
-                                                <Button Grid.Column="1" Classes="patriot-blue-button" Content="Select Game Folder"
+                                                <Button Grid.Column="1" Classes="patriot-blue-button secondary-button" Content="Choose…" MinWidth="96" ToolTip.Tip="Select Game Folder"
                                                         Margin="8,0,0,0" Click="BrowseFolder_Click"/>
                                             </Grid>
                                         </StackPanel>
@@ -1202,7 +1287,7 @@
                                             <TextBlock Text="Game Executable" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}" Margin="0,0,0,8"/>
                                             <Grid ColumnDefinitions="*,Auto">
                                                 <TextBox x:Name="GameExeBox" Grid.Column="0" Classes="modern-text-box" IsReadOnly="True"/>
-                                                <Button Grid.Column="1" Classes="patriot-blue-button" Content="Select Game Exe"
+                                                <Button Grid.Column="1" Classes="patriot-blue-button secondary-button" Content="Choose…" MinWidth="96" ToolTip.Tip="Select Game Exe"
                                                         Margin="8,0,0,0" Click="BrowseExe_Click"/>
                                             </Grid>
                                         </StackPanel>
@@ -1214,58 +1299,52 @@
                         <!-- RUNNERS: the Custom Runners and the recommended settings -->
                         <StackPanel x:Name="SettingsRunnersGroup" IsVisible="False">
                             <TextBlock Classes="settings-group" Text="Runners"/>
+                            <!-- Recommended settings: one switch; what a runner recommends is on its page, under Advanced -->
+                            <Border Classes="settings-card" Padding="20,4" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,14">
+                                        <Border Classes="icon-tile"><Path Classes="icon" Data="{StaticResource Icon.Check}"/></Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                            <TextBlock Text="Recommended settings" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
+                                            <TextBlock Classes="card-note" Margin="0,2,0,0" TextWrapping="Wrap"
+                                                       Text="Each runner's project recommends settings for running the game on a Mac, and the launcher uses them at every start. What a runner recommends is on its page, under Advanced; your own launch options win over it."/>
+                                        </StackPanel>
+                                        <ToggleButton x:Name="UseRecommendedToggle" Grid.Column="2" Classes="switch-toggle" VerticalAlignment="Center"
+                                                      IsCheckedChanged="UseRecommended_Changed" AutomationProperties.Name="Recommended settings"/>
+                                    </Grid>
+                            </Border>
                             <!-- Custom Runners 1-3: GitHub URL without .git -->
                             <Border x:Name="CustomRunnerCard" Classes="settings-card" Margin="0,0,0,12">
                                 <StackPanel Margin="20,18,20,20">
-                                    <TextBlock Text="Custom Runners" Classes="card-title"/>
-                                    <TextBlock Text="Three slots for your own runners. Enter the GitHub repository URL without .git at the end. Example: https://github.com/Marvisak/VIctory"
+                                    <TextBlock Text="Your own runners" Classes="card-title"/>
+                                    <TextBlock Text="Up to three runners from GitHub that are not in the list. Paste the repository's address, for example https://github.com/Marvisak/VIctory; each one gets a page under Launch."
                                                Classes="card-note" Margin="0,4,0,14"/>
-
-                                    <TextBlock Text="1. Custom Runner 1" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
-                                    <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto">
-                                        <TextBox x:Name="CustomRunnerUrlBox" Grid.Column="0" Classes="url-box"/>
-                                        <Button x:Name="CustomRunner1SaveButton" Grid.Column="1" Content="Save" Tag="custom"
+                                    <Grid Margin="0,0,0,0" ColumnDefinitions="64,*,Auto">
+                                        <TextBlock Text="Slot 1" VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Text.BodyMuted}"/>
+                                        <TextBox x:Name="CustomRunnerUrlBox" Grid.Column="1" Classes="url-box" Watermark="https://github.com/owner/repository"/>
+                                        <Button x:Name="CustomRunner1SaveButton" Grid.Column="2" Content="Save" Tag="custom"
                                                 Classes="patriot-blue-button" Margin="8,0,0,0" Padding="18,8"
                                                 Click="CustomRunnerUrlSave_Click"/>
                                     </Grid>
-                                    <TextBlock x:Name="CustomRunnerUrlStatusText" Classes="card-note" Margin="0,6,0,0"/>
-
-                                    <TextBlock Text="2. Custom Runner 2" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}" Margin="0,18,0,0"/>
-                                    <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto">
-                                        <TextBox x:Name="CustomRunner2UrlBox" Grid.Column="0" Classes="url-box"/>
-                                        <Button x:Name="CustomRunner2SaveButton" Grid.Column="1" Content="Save" Tag="custom2"
+                                    <TextBlock x:Name="CustomRunnerUrlStatusText" Classes="card-note" Margin="64,4,0,0"/>
+                                    <Grid Margin="0,10,0,0" ColumnDefinitions="64,*,Auto">
+                                        <TextBlock Text="Slot 2" VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Text.BodyMuted}"/>
+                                        <TextBox x:Name="CustomRunner2UrlBox" Grid.Column="1" Classes="url-box" Watermark="https://github.com/owner/repository"/>
+                                        <Button x:Name="CustomRunner2SaveButton" Grid.Column="2" Content="Save" Tag="custom2"
                                                 Classes="patriot-blue-button" Margin="8,0,0,0" Padding="18,8"
                                                 Click="CustomRunnerUrlSave_Click"/>
                                     </Grid>
-                                    <TextBlock x:Name="CustomRunner2UrlStatusText" Classes="card-note" Margin="0,6,0,0"/>
-
-                                    <TextBlock Text="3. Custom Runner 3" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}" Margin="0,18,0,0"/>
-                                    <Grid Margin="0,8,0,0" ColumnDefinitions="*,Auto">
-                                        <TextBox x:Name="CustomRunner3UrlBox" Grid.Column="0" Classes="url-box"/>
-                                        <Button x:Name="CustomRunner3SaveButton" Grid.Column="1" Content="Save" Tag="custom3"
+                                    <TextBlock x:Name="CustomRunner2UrlStatusText" Classes="card-note" Margin="64,4,0,0"/>
+                                    <Grid Margin="0,10,0,0" ColumnDefinitions="64,*,Auto">
+                                        <TextBlock Text="Slot 3" VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Text.BodyMuted}"/>
+                                        <TextBox x:Name="CustomRunner3UrlBox" Grid.Column="1" Classes="url-box" Watermark="https://github.com/owner/repository"/>
+                                        <Button x:Name="CustomRunner3SaveButton" Grid.Column="2" Content="Save" Tag="custom3"
                                                 Classes="patriot-blue-button" Margin="8,0,0,0" Padding="18,8"
                                                 Click="CustomRunnerUrlSave_Click"/>
                                     </Grid>
-                                    <TextBlock x:Name="CustomRunner3UrlStatusText" Classes="card-note" Margin="0,6,0,0"/>
+                                    <TextBlock x:Name="CustomRunner3UrlStatusText" Classes="card-note" Margin="64,4,0,0"/>
                                 </StackPanel>
                             </Border>
 
-                            <!-- Recommended settings: what each runner's own project recommends -->
-                            <Border Classes="settings-card">
-                                <StackPanel Margin="20,18,20,20">
-                                    <TextBlock Text="Recommended Settings" Classes="card-title"/>
-                                    <TextBlock Text="Each runner's own project recommends settings for how to run the game. They are applied every time you launch. Your own Launch Options below win over them. On Apple Silicon a runner's general recommendations are used."
-                                               Classes="card-note" Margin="0,4,0,12"/>
-                                    <ToggleButton x:Name="UseRecommendedToggle" Classes="switch-toggle"
-                                                  Content="Recommended settings: ON" HorizontalAlignment="Left"
-                                                  IsCheckedChanged="UseRecommended_Changed"/>
-                                    <TextBlock x:Name="RecommendedTitleText" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"
-                                               Margin="0,14,0,6"/>
-                                    <TextBox x:Name="RecommendedBodyText" Classes="code-box" IsReadOnly="True" TextWrapping="Wrap"
-                                             FontFamily="Menlo" FontSize="11.5" Padding="10,8" MaxHeight="260"
-                                             ScrollViewer.VerticalScrollBarVisibility="Auto"/>
-                                </StackPanel>
-                            </Border>
                         </StackPanel>
 
                         <!-- LAUNCH OPTIONS: per-runner environment variables and extra arguments, saved automatically -->
@@ -1276,7 +1355,7 @@
                                     <TextBlock Text="Extra settings for each runner. Used every time it starts. Saved automatically."
                                                Classes="card-note" Margin="0,0,0,16"/>
 
-                                    <TextBlock Text="RUNNER" Classes="field-label"/>
+                                    <TextBlock x:Name="LaunchOptionsRunnerLabel" Text="RUNNER" Classes="field-label"/>
                                     <ComboBox x:Name="LaunchOptionsRunnerBox" Classes="modern-combo-box"
                                               AutomationProperties.Name="Runner" Margin="0,0,0,16"
                                               SelectionChanged="LaunchOptionsRunner_SelectionChanged">
@@ -1288,7 +1367,7 @@
                                     </ComboBox>
 
                                     <TextBlock Text="EXTRA ARGUMENTS" Classes="field-label"/>
-                                    <TextBox x:Name="LaunchOptionsArgsBox" Classes="modern-text-box" FontFamily="Menlo"
+                                    <TextBox x:Name="LaunchOptionsArgsBox" Classes="modern-text-box" FontFamily="SF Mono, Menlo"
                                              AutomationProperties.Name="Extra arguments"
                                              ToolTip.Tip="Added after the runner's own arguments, e.g. --console series-s"
                                              Margin="0,0,0,16" TextChanged="LaunchOptionsArgs_TextChanged"/>
@@ -1307,7 +1386,7 @@
                                                              Classes.error="{Binding HasError}"
                                                              AutomationProperties.Name="Variable name"
                                                              Text="{Binding Name, Mode=TwoWay}"/>
-                                                    <TextBlock Grid.Column="1" Text="=" FontFamily="Menlo" FontSize="14"
+                                                    <TextBlock Grid.Column="1" Text="=" FontFamily="SF Mono, Menlo" FontSize="14"
                                                                Foreground="{StaticResource Text.Tertiary}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                     <TextBox Grid.Column="2" Classes="modern-text-box env-row-box"
                                                              Classes.error="{Binding HasError}"
@@ -1349,14 +1428,6 @@
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBlock Classes="settings-group" Text="Storage &amp; Cache"/>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Button Classes="patriot-blue-button danger-button" Content="Cool Start (Reset)"
-                                            Padding="12,6" Margin="0,0,8,0"
-                                            ToolTip.Tip="Delete all runners, cache, and Americas Launcher local files to start fresh"
-                                            Click="CoolStart_Click"/>
-                                    <Button x:Name="ClearAllCachesButton" Classes="patriot-blue-button danger-button"
-                                            Content="Clear All Caches" Padding="12,6" Margin="0,0,8,0"
-                                            ToolTip.Tip="Delete every runner's shader and pipeline cache. Runners, the lifted title and saves are kept"
-                                            Click="ClearAllCaches_Click"/>
                                     <Button Classes="patriot-blue-button" Content="Refresh Sizes"
                                             Padding="12,6" Click="RefreshStorage_Click"/>
                                 </StackPanel>
@@ -1424,6 +1495,7 @@
                                     <Border Height="1" Background="{StaticResource Border.Divider}" Margin="0,16"/>
 
                                     <TextBlock Text="Installed Runners" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="RunnerStorageEmptyText" Classes="card-note" Text="Calculating sizes…"/>
                                     <ItemsControl x:Name="RunnerStorageList">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
@@ -1441,6 +1513,32 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Reset: the big hammers, apart, each saying what it removes and what it keeps -->
+                            <TextBlock Classes="settings-group" Text="Reset" Margin="0,24,0,12"/>
+                            <Border Classes="settings-card" Padding="20,4">
+                                <StackPanel>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,14">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                            <TextBlock Text="Clear All Caches" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
+                                            <TextBlock Classes="card-note" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                       Text="Deletes every runner's shader and pipeline cache. Runners, the game and saves are kept; the next starts translate shaders again."/>
+                                        </StackPanel>
+                                        <Button x:Name="ClearAllCachesButton" Grid.Column="1" Classes="patriot-blue-button danger-button"
+                                                Content="Clear All Caches…" Padding="14,7" VerticalAlignment="Center" Click="ClearAllCaches_Click"/>
+                                    </Grid>
+                                    <Border Height="1" Background="{StaticResource Border.Divider}"/>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,14">
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                            <TextBlock Text="Start Over" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text.Heading}"/>
+                                            <TextBlock Classes="card-note" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                       Text="Deletes all runners with their game data and saves, the caches, the save backups and the launcher's settings, as on a first start. The game files you chose are not touched. Copy any save you want to keep first."/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Classes="patriot-blue-button danger-button" Content="Start Over…"
+                                                Padding="14,7" VerticalAlignment="Center" Click="CoolStart_Click"/>
+                                    </Grid>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -1560,10 +1658,10 @@
                         <Border Grid.Row="1" Classes="console">
                             <TextBox x:Name="SessionLogBox" Classes="log-box" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
                                      Text="{Binding #LogBox.Text}" ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                     FontFamily="Menlo" FontSize="12" Padding="12,10"/>
+                                     FontFamily="SF Mono, Menlo" FontSize="12" Padding="12,10"/>
                         </Border>
                         <Grid Grid.Row="2" Margin="0,10,0,0" ColumnDefinitions="*,Auto">
-                            <TextBox x:Name="SessionInputBox" Classes="log-input" FontFamily="Menlo" FontSize="12.5" Padding="10,8"
+                            <TextBox x:Name="SessionInputBox" Classes="log-input" FontFamily="SF Mono, Menlo" FontSize="12.5" Padding="10,8"
                                      ToolTip.Tip="Type here to answer a question from the runner, then press Return."
                                      AutomationProperties.Name="Input to the runner" KeyDown="SessionInput_KeyDown"/>
                             <Button Grid.Column="1" Classes="patriot-blue-button" Content="Send" Padding="18,8" Margin="8,0,0,0"
