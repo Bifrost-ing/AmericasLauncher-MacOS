@@ -62,4 +62,45 @@ public class RunnerSourceUpdateTests
             try { RunnerService.DeleteDirectorySafe(root.FullName); } catch (IOException) { }
         }
     }
+
+    // Vodka macOS moved from JzM1ckey/vodka-macos to mathiash98/vodka-macos: the old checkout is kept aside
+    // and the new repository downloaded, instead of fetching from the old (deleted) origin.
+    [Fact]
+    public async Task A_Runner_Whose_Repository_Moved_Keeps_The_Old_Copy_And_Downloads_The_New()
+    {
+        var root = Directory.CreateTempSubdirectory("moved-repo-");
+        var oldRoot = RunnerService.CustomRunnersRoot;
+        try
+        {
+            string Repo(string name, string text)
+            {
+                var dir = root.CreateSubdirectory(name).FullName;
+                Git(dir, "init", "-q", "-b", "main");
+                File.WriteAllText(Path.Combine(dir, "a.txt"), text);
+                Git(dir, "add", "."); Git(dir, "commit", "-qm", text);
+                return new Uri(dir).AbsoluteUri;
+            }
+            var oldUrl = Repo("old", "old");
+            var newUrl = Repo("new", "new");
+
+            RunnerService.CustomRunnersRoot = root.CreateSubdirectory("runners").FullName;
+            var service = new RunnerService();
+            var log = new List<string>();
+            var p = new RunnerProfile { Id = "vodka-macos", Name = "Vodka macOS", GitUrl = oldUrl };
+            Assert.True(await service.UpdateSourceAsync(p, log.Add), string.Join("\n", log));
+
+            p.GitUrl = newUrl;
+            log.Clear();
+            Assert.True(await service.UpdateSourceAsync(p, log.Add), string.Join("\n", log));
+            var dir = RunnerService.SourceDir(p);
+            Assert.Equal("new", File.ReadAllText(Path.Combine(dir, "a.txt")));
+            var aside = Assert.Single(Directory.GetDirectories(Path.GetDirectoryName(dir)!, "vodka-macos.old-*"));
+            Assert.Equal("old", File.ReadAllText(Path.Combine(aside, "a.txt")));
+        }
+        finally
+        {
+            RunnerService.CustomRunnersRoot = oldRoot;
+            try { RunnerService.DeleteDirectorySafe(root.FullName); } catch (IOException) { }
+        }
+    }
 }

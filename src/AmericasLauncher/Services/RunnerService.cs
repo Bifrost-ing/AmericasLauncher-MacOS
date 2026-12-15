@@ -675,6 +675,31 @@ public sealed class RunnerService
             "rename the folder to keep it, then use Update Source to download a fresh copy: " + dir;
     }
 
+    /// <summary>
+    /// A built-in runner whose repository moved in the catalog (Vodka macOS: JzM1ckey to mathiash98): the old
+    /// checkout's origin is another repository, so it is renamed aside (kept, never deleted) and a fresh copy is
+    /// downloaded. Custom runners are left to <see cref="CustomSourceProblemAsync"/>.
+    /// </summary>
+    private static async Task<bool> SetAsideMovedSourceAsync(RunnerProfile p, string dir, Action<string> log, CancellationToken ct)
+    {
+        if (p.IsCustom || !HasSource(p) || string.IsNullOrWhiteSpace(p.GitUrl)) return true;
+        var origin = (await ProcessRunner.RunAndCaptureAsync("git", "remote get-url --all origin", dir, ct)).Trim();
+        if (origin.Length == 0 || origin.Contains('\n') || SameRepository(p.GitUrl, origin)) return true;
+        var aside = $"{dir}.old-{DateTime.Now:yyyyMMdd-HHmmss}";
+        try
+        {
+            Directory.Move(dir, aside);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            log($"[!!] {p.Name} now comes from another repository, and the old copy could not be moved aside: {ex.Message}. " +
+                "Rename or delete it, then try again: " + dir);
+            return false;
+        }
+        log($"{p.Name} now comes from another repository. The old copy was kept as {aside}; downloading the new one.");
+        return true;
+    }
+
     private static bool SameRepository(string configured, string origin)
     {
         // Settings removes the trailing slash and .git. GitHub owner and repository names ignore
@@ -825,6 +850,7 @@ public sealed class RunnerService
             log("[!!] " + problem);
             return false;
         }
+        if (!await SetAsideMovedSourceAsync(p, dir, log, ct)) return false;
         var before = "";
         if (HasSource(p))
         {
