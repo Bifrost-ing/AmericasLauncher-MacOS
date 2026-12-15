@@ -64,12 +64,12 @@ public class MacGameSettingsTests
     }
 
     [Fact]
-    public void Vodka_Macos_Settings_Are_The_Layers_And_Show_The_Untested_Too()
+    public void Vodka_Macos_Settings_Are_In_Its_Cache_Home_And_Show_The_Untested_Too()
     {
         var catalog = MacRunnerCatalog.Load();
         var p = catalog.Profiles.First(x => x.Id == "vodka-macos");
         var path = MacGameSettings.FilePath(p, catalog.Extras(p))!;
-        Assert.EndsWith(Path.Combine("target", "macos-layer", "user", "data", "7952987A", "settings.ini"), path);
+        Assert.EndsWith(Path.Combine(".cache", "vodka-macos", "data", "7952987A", "settings.ini"), path);
         Assert.Contains(MacGameSettings.For(p), o => o.Key == "texture_detail");
         Assert.True(MacGameSettings.ShowsUntested(p));
         var winmac = catalog.Profiles.First(x => x.Id == "winmac");

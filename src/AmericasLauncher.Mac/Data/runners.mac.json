@@ -441,27 +441,25 @@
   {
     "id": "vodka-macos",
     "name": "Vodka macOS",
-    "gitUrl": "https://github.com/JzM1ckey/vodka-macos",
+    "gitUrl": "https://github.com/mathiash98/vodka-macos",
     "dependencies": [],
     "buildCommands": [
-      "bash tools/macos/setup.sh --yes"
+      "./start-macos.sh --setup \"{gameFolder}\""
     ],
-    "exe": "tools/macos/run.sh",
-    "launchArgs": "",
-    "notes": "Experimental. Vodka with the macOS fixes of larp-macos ported to it, run through CrossOver Preview and Rosetta 2. Its source is a frozen copy of Vodka (0585b40, 2026-12-14) with the port, so it does not change under you. Install the larp-macos runner first: its CrossOver layer (bottle, shader compiler, runtime files) is what this one runs in. Made for the same Macs as larp-macos (Apple M3 or newer, 24 GB or more, macOS 27, CrossOver Preview 27.0.0.41428 or newer); the launcher runs it on other Macs too (LARP_SKIP_CHECKS=1: its checks only warn). Not tested on the game yet.",
+    "exe": "start-macos.sh",
+    "launchArgs": "\"{gameFolder}\"",
+    "notes": "Experimental. mathiash98's port of VODKA (skuza-oss/vodka) to Apple silicon: it runs through Wine (CrossOver) and Apple's D3DMetal 4 (Game Porting Toolkit 4.0 beta 3 or newer) under Rosetta 2. Self-contained: it builds vodka.exe itself and needs no other runner. Needs Apple's Command Line Tools and Homebrew (it offers LLVM, lld, MinGW-w64 and rustup). Setup asks for CrossOver and GPTK when it cannot find them. Made for a Mac with hardware ray tracing (M3 or newer), tested on an M5 Pro with macOS 27.2.1; other Macs are unverified. Saves, caches and settings live in ~/.cache/vodka-macos.",
     "mac": {
-      "env": {
-        "LARP_SKIP_CHECKS": "1"
-      },
-      "builtFile": "target/macos-layer/ready",
+      "env": {},
+      "builtFile": "target/x86_64-pc-windows-gnullvm/macdev/vodka.exe",
       "checks": [
         "arm64",
         "rosetta"
       ],
       "upscalers": [],
       "winePrefix": "",
-      "console": "off",
-      "gameDirIni": "target/macos-layer/config/macos.ini"
+      "console": "s",
+      "consoleFirst": true
     }
   },
   {

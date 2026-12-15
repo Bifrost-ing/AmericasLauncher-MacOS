@@ -63,7 +63,10 @@ public sealed class MacRunnerInstaller(
                 foreach (var (name, value) in catalog.Extras(p).AlwaysEnv) env[name] = value;
                 if (catalog.Extras(p).ShaderConverterEnv is { Length: > 0 } mscVar && MacShaderConverter.Find() is { } msc)
                     env[mscVar] = msc;
-                var code = await ProcessRunner.RunAsync("/bin/zsh", $"-c \"{Escape(command)}\"", dir, log, ct, env);
+                // {gameFolder}: the game folder, through a variable so no path breaks the quoting (Vodka macOS's --setup).
+                env["AL_GAME_FOLDER"] = config.GameFolder;
+                var code = await ProcessRunner.RunAsync("/bin/zsh",
+                    $"-c \"{Escape(command).Replace("{gameFolder}", "$AL_GAME_FOLDER")}\"", dir, log, ct, env);
                 if (code != 0)
                 {
                     log($"[!!] Setup failed (exit code {code}). Fix what it says above and press Install again.");

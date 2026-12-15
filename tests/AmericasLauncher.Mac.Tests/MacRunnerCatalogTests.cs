@@ -125,15 +125,18 @@ public class MacRunnerCatalogTests
     }
 
     [AvaloniaFact]
-    public void Vodka_Macos_Is_Its_Own_Frozen_Repository_With_The_Layers_Config()
+    public void Vodka_Macos_Is_Mathiash98s_Self_Contained_Port()
     {
         var catalog = MacRunnerCatalog.Load();
         var p = catalog.Profiles.Single(p => p.Id == "vodka-macos");
         Assert.Equal("Vodka macOS", p.Name);
-        Assert.Equal("https://github.com/JzM1ckey/vodka-macos", p.GitUrl);
+        Assert.Equal("https://github.com/mathiash98/vodka-macos", p.GitUrl);
         Assert.Empty(p.Patches);
-        Assert.Equal("tools/macos/run.sh", p.Exe);
-        Assert.Equal("target/macos-layer/config/macos.ini", catalog.Extras(p).GameDirIni);
-        Assert.False(catalog.IsInstalled(p));   // only the setup's ready mark counts
+        Assert.Equal("start-macos.sh", p.Exe);
+        Assert.Equal(["./start-macos.sh --setup \"{gameFolder}\""], p.BuildCommands);
+        Assert.Equal("", catalog.Extras(p).GameDirIni);
+        Assert.True(catalog.SupportsConsole(p));   // --console series-s|series-x before the game folder
+        Assert.Equal("target/x86_64-pc-windows-gnullvm/macdev/vodka.exe", catalog.Extras(p).BuiltFile);
+        Assert.False(catalog.IsInstalled(p));
     }
 }

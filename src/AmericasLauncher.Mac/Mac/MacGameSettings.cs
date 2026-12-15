@@ -76,11 +76,16 @@ public static class MacGameSettings
         _ => [],
     };
 
+    private static string VodkaMacosHome() =>
+        Environment.GetEnvironmentVariable("LARP_MACOS_HOME") is { Length: > 0 } home
+            ? home
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache", "vodka-macos");
+
     /// <summary>The runner's settings.ini: the one that exists, else where the runner will write it.</summary>
     public static string? FilePath(RunnerProfile p, MacRunnerExtras extras)
     {
-        if (DataName(p) == "vodka-macos")   // the layer's folder (outside the source, linked as target/macos-layer)
-            return Path.Combine(RunnerService.SourceDir(p), "target", "macos-layer", "user", "data", TitleId, "settings.ini");
+        if (DataName(p) == "vodka-macos")   // its LARP_DATA_DIR: $LARP_MACOS_HOME/data, ~/.cache/vodka-macos by default
+            return Path.Combine(VodkaMacosHome(), "data", TitleId, "settings.ini");
         if (DataName(p) is not { } name || extras.WinePrefix == "") return null;
         var prefix = Path.IsPathRooted(extras.WinePrefix)
             ? extras.WinePrefix
