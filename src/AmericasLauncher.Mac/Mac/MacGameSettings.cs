@@ -79,6 +79,7 @@ public static class MacGameSettings
     private static readonly Dictionary<string, string> UpscalerChoices = Named(
         ("FSR 4 Lite", "temporal"), ("FSR 4 Lite + pixel fix", "temporal"), ("FSR 4.1.1 full model", "temporal"),
         ("FSR 4.1.1 full, exact math", "temporal"), ("FSR 4.1.1 full, lossy", "temporal"),
+        ("FSR 4 Lite, reduced grid", "temporal"), ("FSR 4.1.1 full, reduced grid", "temporal"),
         ("MetalFX temporal", "temporal"), ("MetalFX spatial", "spatial"), ("bilinear", "bilinear"), ("the game's own", "0"));
 
     private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> UpscalerAlso =
@@ -88,7 +89,8 @@ public static class MacGameSettings
             ["WINMAC_FSR4_MODE"] = c switch
             {
                 "FSR 4 Lite" => "lite", "FSR 4 Lite + pixel fix" => "lite-pixfix", "FSR 4.1.1 full model" => "full",
-                "FSR 4.1.1 full, exact math" => "full-exact", "FSR 4.1.1 full, lossy" => "full-lossy", _ => null,
+                "FSR 4.1.1 full, exact math" => "full-exact", "FSR 4.1.1 full, lossy" => "full-lossy",
+                "FSR 4 Lite, reduced grid" => "lite-rg", "FSR 4.1.1 full, reduced grid" => "full-rg", _ => null,
             },
             [IniPrefix + "upscaler"] = "default",
         }, StringComparer.OrdinalIgnoreCase);
@@ -108,7 +110,8 @@ public static class MacGameSettings
     /// <summary>"Play with": the button prompts (WINMAC_PROMPTS) and, with them, whether the game sees controllers.</summary>
     private static readonly Dictionary<string, string> PlayWith = Named(
         ("keyboard and mouse", "keyboard"), ("Xbox controller", "xbox"),
-        ("DualSense / PlayStation controller", "playstation"), ("Nintendo controller", "nintendo"));
+        ("DualSense / PlayStation controller", "playstation"), ("Nintendo controller", "nintendo"),
+        ("whatever I used last", "auto"));
 
     private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> PlayWithPads = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -116,6 +119,7 @@ public static class MacGameSettings
         ["Xbox controller"] = new Dictionary<string, string?> { ["WINMAC_HOST_PADS"] = null },
         ["DualSense / PlayStation controller"] = new Dictionary<string, string?> { ["WINMAC_HOST_PADS"] = null },
         ["Nintendo controller"] = new Dictionary<string, string?> { ["WINMAC_HOST_PADS"] = null },
+        ["whatever I used last"] = new Dictionary<string, string?> { ["WINMAC_HOST_PADS"] = null },
     };
 
     /// <summary>The upscaler modes as WinMac 16 GB's render scale (the part of the output size drawn a side).</summary>
@@ -132,6 +136,31 @@ public static class MacGameSettings
     public const string CounterGroup = "Picture/Frame-rate counter and F10 menu: launch variables";
     public const string MemoryGroup = "Memory/Memory: launch variables";
     public const string RaysGroup = "Ray tracing/Compute and hybrid rays: launch variables";
+    public const string FixesGroup = "Picture/Flicker and flash fixes: launch variables";
+    public const string EffectsGroup = "Picture/Screen effects: launch variables";
+    public const string PadRouteGroup = "DualSense/Input and prompts: launch variables";
+    public const string PadVibrationGroup = "DualSense/Vibration: launch variables";
+    public const string PadDrivingGroup = "DualSense/Driving and game effects: launch variables";
+    public const string PadUsbGroup = "DualSense/Touchpad, light and USB: launch variables";
+    public const string PadSpeakerGroup = "DualSense/Controller speaker and radio: launch variables";
+
+    /// <summary>0..10, the strength steps of WinMac's DualSense rows.</summary>
+    private static readonly string[] Steps = [.. Enumerable.Range(0, 11).Select(n => n.ToString())];
+
+    /// <summary>The wired speaker needs WinMac's second bridge (target/metal-speaker-trial, built by setup.sh).</summary>
+    private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> SpeakerBridge = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["on"] = new Dictionary<string, string?> { ["BRIDGE_DIR"] = "metal-speaker-trial" },
+        ["off"] = new Dictionary<string, string?> { ["BRIDGE_DIR"] = null },
+    };
+
+    /// <summary>The Controller speaker switch turns on what it needs, as WinMac.app's does.</summary>
+    private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> SpeakerAll = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["on"] = new Dictionary<string, string?>
+            { ["WINMAC_DUALSENSE_AUDIO"] = "1", ["WINMAC_DUALSENSE_SPEAKER"] = "1", ["BRIDGE_DIR"] = "metal-speaker-trial" },
+        ["off"] = new Dictionary<string, string?>(),
+    };
 
     /// <summary>WinMac's (sahib453) launch variables, from its README and docs/tuning.md (v0.1.7): Resolution,
     /// Frame-rate cap and Upscaler mode (no longer F10 options), FSR 4, the window, the world's density, shader
@@ -160,7 +189,7 @@ public static class MacGameSettings
             "on (the default): F10, fn+F10 or View + Menu on a pad opens WinMac's settings over the game. off hides it.",
             ["on", "off"], false, OnOff, CounterGroup),
         new(LaunchSection, "WINMAC_FIDELITYFX_METALFX", "Upscaler",
-            "What scales the picture up to the output size. MetalFX temporal (WinMac's default here) is sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion: install it first with the Install FSR 4 button; fast on M5, experimental and slower on M1 to M4, needs 1920x1080 output; Lite is the fastest model, the full models cost more GPU time. Without FSR 4 installed, MetalFX temporal upscales. Picking here clears the upscaler chosen in the F10 menu, which would win over it.",
+            "What scales the picture up to the output size. FSR 4 Lite is WinMac's default on every Mac once FSR 4 is installed (the Install FSR 4 button), else MetalFX temporal, sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion and needs 1920x1080 output; on M1 to M4 it costs more GPU time than on M5, so choose MetalFX temporal there if the frame rate matters more. The full models cost more than Lite; the reduced-grid ones cost less and lose some detail, and need FSR 4 installed again (Reinstall FSR 4) if it was installed before WinMac 0.1.8. Picking here clears the upscaler chosen in the F10 menu, which would win over it.",
             [.. UpscalerChoices.Keys], false, UpscalerChoices, UpscalerGroup, UpscalerAlso),
         new(LaunchSection, "WINMAC_CROWD_DENSITY", "Crowd density",
             "How many people are about, as a part of the title's own crowd. WinMac's default is 50 %; 100 % is the title's own. Lower is lighter on the CPU.",
@@ -171,6 +200,24 @@ public static class MacGameSettings
         new(LaunchSection, "WINMAC_DRAW_SCALE", "Draw distance",
             "How far the world's detail is drawn, as a part of the title's own. WinMac's default is 70 %; 100 % leaves it alone. Lower is lighter, and far things appear later.",
             [.. Distance.Keys], false, Distance, WorldGroup),
+        new(LaunchSection, "WINMAC_METAL_INIT_PROBE_RAYS", "Reflection speckle fix",
+            "on: clears stale ray directions, so reflections show no colored flashes with stand-in lighting. Off by default.",
+            ["on", "off"], false, OnOff, FixesGroup),
+        new(LaunchSection, "WINMAC_WAIT_FOR_CULL", "Scenery flicker fix",
+            "on: waits for the GPU before culling distant scenery. Can stop trees and buildings blinking out for a frame, but may lower the frame rate. Off by default.",
+            ["on", "off"], false, OnOff, FixesGroup),
+        new(LaunchSection, "WINMAC_DEPTH_OF_FIELD", "Depth of field",
+            "off keeps the whole picture in focus, backgrounds in cutscenes and when aiming included. A change translates those shaders again on the next start.",
+            ["on", "off"], false, OnOff, EffectsGroup),
+        new(LaunchSection, "WINMAC_DARK_EDGES", "Dark screen edges",
+            "off removes the dark gradient at the top and bottom of the screen. It is strongest at night.",
+            ["on", "off"], false, OnOff, EffectsGroup),
+        new(LaunchSection, "WINMAC_VIGNETTE", "Vignette",
+            "off removes the darker corners.",
+            ["on", "off"], false, OnOff, EffectsGroup),
+        new(LaunchSection, "WINMAC_HEAT_HAZE", "Heat haze",
+            "off removes heat shimmer. The sky and haze stay.",
+            ["on", "off"], false, OnOff, EffectsGroup),
         new(LaunchSection, "WINMAC_PREWARM", "Shader preparation",
             "automatic (the default) translates the shader pack before the game starts when it changed, and skips it after a finished pass. rescan before launch checks the pack again. prepare only prepares the shaders and exits without starting the game. off skips preparation and uses what is already in the cache.",
             ["automatic", "rescan before launch", "prepare only", "off"], false,
@@ -185,7 +232,7 @@ public static class MacGameSettings
             "on (the default): the launcher presses Enter 20, 30 and 40 seconds in, so the game passes its first screens by itself. off leaves them to you.",
             ["off"], false, Named(("off", "")), StartupGroup),
         new(LaunchSection, "WINMAC_PROMPTS", "Play with",
-            "What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. The xbox control layout always shows Xbox buttons.",
+            "What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. whatever I used last: the prompts follow the last device used (with a DualSense on native input, the DualSense tab). The xbox control layout always shows Xbox buttons.",
             [.. PlayWith.Keys], false, PlayWith, ControlsGroup, PlayWithPads),
         new(LaunchSection, "WINMAC_ONE_PAD", "Combine keyboard and controllers",
             "on (the default): the keyboard, mouse and every controller act as one player. off: each controller is a player of its own.",
@@ -208,9 +255,91 @@ public static class MacGameSettings
         new(LaunchSection, "WINMAC_STEER_RAMP", "Gradual steering",
             "on (the default): A and D steer to full lock in about a tenth of a second, so cars do not jerk. off steers at once.",
             ["on", "off"], false, OnOff, MouseGroup),
-        new(LaunchSection, "WINMAC_PAD_RUMBLE", "Controller rumble",
-            "Vibration of a paired game controller; off by default.",
+        new(LaunchSection, "WINMAC_PAD_RUMBLE", "Controller rumble (Wine)",
+            "Vibration of Xbox and other controllers through Wine; off by default. A DualSense on native input vibrates through its own settings (the DualSense tab).",
             ["off", "on"], false, OnOff, ControlsGroup),
+        // WinMac 0.1.8's native DualSense (tools/macos/launcher/Launch.swift, PadOptions): USB or Bluetooth with Metal.
+        new(LaunchSection, "WINMAC_DUALSENSE", "Native DualSense input",
+            "on: a DualSense paired over USB or Bluetooth goes straight to the game through Metal, with its own vibration, adaptive triggers, light bar and touchpad. Off by default. Needs Game controllers on (Controls). Every other row of this tab needs it.",
+            ["on", "off"], false, OnOff, PadRouteGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_FEEDBACK", "Native feedback",
+            "on (the default): vibration, triggers and light. input only: buttons and sticks alone. The DualSense page of the F10 menu needs it.",
+            ["on", "input only"], false, Named(("on", "1"), ("input only", "0")), PadRouteGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_TRACE", "Diagnostic trace",
+            "on: writes controller activity summaries to the game log.",
+            ["on", "off"], false, OnOff, PadRouteGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_GRIP", "Grip vibration",
+            "Strength of the grips' vibration, 0 to 10 (10 by default).", Steps, false, null, PadVibrationGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_BOOST", "Soft vibration boost",
+            "Lifts faint effects while keeping silence silent and full impacts as they are. Off by default.",
+            ["off", "light", "medium", "high"], false, Named(("off", "0"), ("light", "1"), ("medium", "2"), ("high", "3")), PadVibrationGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_PULSES", "Short grip pulses",
+            "on: short pulses in the grips. Off by default.",
+            ["on", "off"], false, OnOff, PadVibrationGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_SPLIT", "Grip routing",
+            "combined (the default) or split: low and high tones in separate grips when both are available.",
+            ["combined", "split"], false, Named(("combined", "0"), ("split", "1")), PadVibrationGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_TRIGGER", "Trigger vibration",
+            "Strength of the triggers' vibration, 0 to 10 (10 by default). Resistance takes priority during a vehicle stop.",
+            Steps, false, null, PadVibrationGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_NOTCH", "Adaptive triggers for driving",
+            "on: R2 gets a stop at 70 % of its travel. Off by default. The other driving rows need it.",
+            ["on", "off"], false, OnOff, PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_BRAKE", "Brake resistance",
+            "on: an L2 stop for the braking effects WinMac recognizes.",
+            ["on", "off"], false, OnOff, PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_EFFECTS", "Game effects",
+            "on: the game's own light bar colors, adaptive triggers and more brake detection.",
+            ["on", "off"], false, OnOff, PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_EARLY_BRAKE", "Early braking",
+            "on: readies L2 after acceleration and between quick brake taps, and retries short L2 pulls. Needs Brake resistance and Game effects.",
+            ["on", "off"], false, OnOff, PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_SPEED_LIMITER", "Adaptive speed limiter",
+            "allow: changes driving input. Brake or squeeze R2 to 88 % to override; F10 can pause it. Off by default.",
+            ["allow", "off"], false, Named(("allow", "1"), ("off", "0")), PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_RESISTANCE", "Vehicle resistance",
+            "How hard R2 pushes back in a vehicle (20 % by default).",
+            ["0%", "10%", "15%", "20%", "25%", "30%", "35%", "40%"], false,
+            Named(("0%", "0"), ("10%", "10"), ("15%", "15"), ("20%", "20"), ("25%", "25"), ("30%", "30"), ("35%", "35"), ("40%", "40")), PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_ADAPTIVE", "Adaptive resistance",
+            "The game's trigger effects outside vehicles, 0 to 10 (5 with Game effects, else 0). Needs Game effects.",
+            Steps, false, null, PadDrivingGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_TOUCHPAD", "Touchpad",
+            "click (the default): a click sends View. map: drag and pinch the map (needs Map gestures). swipes: swipes tap the D-pad. both: map and swipes.",
+            ["click", "map", "swipes", "both"], false, Named(("click", "0"), ("map", "1"), ("swipes", "2"), ("both", "3")), PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_MAP", "Map gestures",
+            "on: map drag and pinch on the touchpad. A touchpad click always sends View.",
+            ["on", "off"], false, OnOff, PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_LIGHT_MODE", "Light bar",
+            "system: macOS's color (the default; game with Game effects on). game: the game's colors, needs Game effects. Or a fixed color, or off.",
+            ["system", "game", "off", "blue", "red", "amber", "white"], false,
+            Named(("system", "0"), ("game", "1"), ("off", "3"), ("blue", "4"), ("red", "5"), ("amber", "6"), ("white", "7")), PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_AUDIO", "USB audio observer",
+            "on: USB playback of the game's haptics by default. A muted or missing controller output falls back to ordinary vibration. The USB rows below need it.",
+            ["on", "off"], false, OnOff, PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_AUDIO_MODE", "USB haptics",
+            "off, trace only or USB playback (the default with the USB audio observer on). One compatible wired DualSense; F10 shows what is available.",
+            ["off", "trace only", "USB playback"], false, Named(("off", "0"), ("trace only", "1"), ("USB playback", "2")), PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_GAIN", "USB strength",
+            "Strength of USB vibration, 0 to 10 (10 by default). 0 also mutes the controller speaker.", Steps, false, null, PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_USB_DETAIL", "USB detail enhancement",
+            "Boosts quiet wired effects: standard up to 2.5×, strong (the default) up to 6×. Both keep full-scale impacts.",
+            ["standard", "strong", "off"], false, Named(("standard", "1"), ("strong", "2"), ("off", "0")), PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_USB_VOLUME", "Temporary USB volume",
+            "on: raises a silent controller to −12 dB for USB playback and restores the old level after. Keep headphones unplugged.",
+            ["on", "off"], false, OnOff, PadUsbGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_CONTROLLER_SPEAKER", "Controller speaker",
+            "USB only. on: GPS and phone ringing play from the controller (turns on the USB audio observer and the speaker trial with it). Bluetooth keeps sound on the Mac. Off by default.",
+            ["on", "off"], false, OnOff, PadSpeakerGroup, SpeakerAll),
+        new(LaunchSection, "WINMAC_DUALSENSE_SPEAKER", "USB speaker trial",
+            "on: the wired speaker controls in F10, through WinMac's speaker bridge (setup builds it). Needs the USB audio observer and USB playback.",
+            ["on", "off"], false, OnOff, PadSpeakerGroup, SpeakerBridge),
+        new(LaunchSection, "WINMAC_DUALSENSE_SCANNER", "Police scanner",
+            "dispatch plays when the game sends it; automatic adds nearby radio when it is quiet; off mutes only the scanner. Needs the controller speaker.",
+            ["off", "dispatch", "environmental radio", "automatic"], false,
+            Named(("off", "0"), ("dispatch", "1"), ("environmental radio", "2"), ("automatic", "3")), PadSpeakerGroup),
+        new(LaunchSection, "WINMAC_DUALSENSE_SPEAKER_LEVEL", "Speaker volume",
+            "Controller speaker volume, 0 to 10 (3 by default). 0 mutes only the controller speaker.", Steps, false, null, PadSpeakerGroup),
         new(LaunchSection, "WINMAC_SET", "Memory preset",
             "16 GB Mac: WinMac's set for Macs with 16 GB of memory (textures given up earlier, shader containers kept on disk). The launcher's recommended settings already pick it on 16 and 18 GB Macs.",
             ["16 GB Mac"], false, Named(("16 GB Mac", "16gb")), MemoryGroup),
@@ -271,7 +400,7 @@ public static class MacGameSettings
                 ["WINMAC_FSR4"] = null, ["WINMAC_FSR4_MODE"] = null,
                 ["WINMAC_CROWD_DENSITY"] = "0.3", ["WINMAC_TRAFFIC_DENSITY"] = "0.3", ["WINMAC_DRAW_SCALE"] = "0.5",
             }),
-        new("Balanced", "WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with MetalFX.",
+        new("Balanced", "WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with FSR 4 Lite where it is installed, else MetalFX.",
             new Dictionary<string, string?>
             {
                 ["WINMAC_OUTPUT"] = null, ["WINMAC_UPSCALER_MODE"] = null, ["WINMAC_FIDELITYFX_METALFX"] = null,
@@ -288,6 +417,19 @@ public static class MacGameSettings
         new("Reset all", "Every option on this page back to default: WinMac's own choices and the launcher's recommended settings.",
             new Dictionary<string, string?>()),
     ];
+
+    /// <summary>WinMac.app's default upscaler since 0.1.8: FSR 4 Lite on every Mac where its bridge is installed
+    /// (the runner's tool), when no upscaler is chosen. repro-native.sh itself turns FSR 4 on only when asked.</summary>
+    public static void DefaultUpscaler(RunnerProfile p, string sourceDir, string? toolDone, IDictionary<string, string> env, Action<string> log)
+    {
+        if (!p.Id.Equals("winmac", StringComparison.OrdinalIgnoreCase) || env.ContainsKey("WINMAC_FIDELITYFX_METALFX")
+            || env.ContainsKey("WINMAC_FSR4") || string.IsNullOrEmpty(toolDone) || !File.Exists(Path.Combine(sourceDir, toolDone)))
+            return;
+        env["WINMAC_FIDELITYFX_METALFX"] = "temporal";
+        env["WINMAC_FSR4"] = "412";
+        env["WINMAC_FSR4_MODE"] = "lite";
+        log("Upscaler: FSR 4 Lite (WinMac's default where FSR 4 is installed)");
+    }
 
     /// <summary>True for a runner whose launcher takes WINMAC_PREWARM=recent (WinMac).</summary>
     public static bool PreparesRecentPipelines(RunnerProfile p) => p.Id.Equals("winmac", StringComparison.OrdinalIgnoreCase);
@@ -569,7 +711,7 @@ public static class MacGameSettings
 
     /// <summary>The tabs in the order they are shown.</summary>
     public static readonly string[] Tabs =
-        ["Picture", "World", "Controls", "Start-up", "Memory", "Ray tracing", "Ray tracing and shadows", "Lighting and effects", "Textures and detail", "Water and volumetrics"];
+        ["Picture", "World", "Controls", "DualSense", "Start-up", "Memory", "Ray tracing", "Ray tracing and shadows", "Lighting and effects", "Textures and detail", "Water and volumetrics"];
 
     private static (string Key, string Value)? Entry(string line)
     {

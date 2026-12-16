@@ -362,7 +362,7 @@
         "reinstallLabel": "Reinstall FSR 4",
         "command": "sh tools/macos/fsr4/install.sh",
         "done": "target/metal-fsr4/x86_64-windows/winmac_metal.dll",
-        "hint": "Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4."
+        "hint": "Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port (its v4.7 release): a 31 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Once installed, FSR 4 Lite upscales by default; Game Settings, Picture, Upscaler picks another model."
       },
       "console": "off"
     }

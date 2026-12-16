@@ -622,7 +622,6 @@ Shader preparation ||| Préparation des shaders
 Preparation workers ||| Tâches de préparation
 Intro movies ||| Vidéos d'intro
 Control layout ||| Disposition des commandes
-Controller rumble ||| Vibration de la manette
 on ||| activé
 off ||| désactivé
 fit 16:9 ||| ajuster en 16:9
@@ -647,8 +646,6 @@ automatic (the default) translates the shader pack before the game starts when i
 How many shaders are prepared at once (WinMac's default is 4). More is faster on Macs with more cores and memory. ||| Combien de shaders sont préparés à la fois (4 par défaut dans WinMac). Plus est plus rapide sur les Mac avec plus de cœurs et de mémoire.
 skip tells the game its intro movies are not there, so it goes straight on. If a start hangs at a black screen with it on, set it back to default. ||| « passer » dit au jeu que ses vidéos d'intro sont absentes, il continue donc directement. Si un démarrage reste bloqué sur un écran noir avec cette option, remettez default.
 pc (the default): the PC layout with mouse look. legacy: the older keyboard table. xbox: the layout from before WinMac's PR #21, with Xbox prompts, stick-based mouse look and F8 to release the mouse. ||| pc (par défaut) : la disposition PC avec la visée à la souris. legacy : l'ancienne table du clavier. xbox : la disposition d'avant la PR #21 de WinMac, avec les icônes Xbox, la visée au stick et F8 pour libérer la souris.
-Vibration of a paired game controller; off by default. ||| Vibration d'une manette appairée ; désactivée par défaut.
-Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4. ||| Installe l'upscaler FSR 4 d'AMD pour WinMac via un portage Metal communautaire : 30 Mo à télécharger et environ une minute de compilation. Nécessite macOS 26 ou plus récent et la chaîne d'outils Metal de Xcode. Activez-le ensuite dans Paramètres du jeu, Image, FSR 4.
 Play with ||| Jouer avec
 Combine keyboard and controllers ||| Combiner clavier et manettes
 Mouse speed ||| Vitesse de la souris
@@ -656,7 +653,6 @@ keyboard and mouse ||| clavier et souris
 Xbox controller ||| manette Xbox
 DualSense / PlayStation controller ||| manette DualSense / PlayStation
 Nintendo controller ||| manette Nintendo
-What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. The xbox control layout always shows Xbox buttons. ||| Ce avec quoi vous jouez. clavier et souris : le jeu ne voit aucune manette et affiche vos touches dans ses indications. Une manette : appairez-la d'abord avec macOS ; le jeu affiche ses boutons (Xbox, DualSense / PlayStation ou Nintendo) et le clavier et la souris fonctionnent toujours. La disposition xbox affiche toujours les boutons Xbox.
 on (the default): the keyboard, mouse and every controller act as one player. off: each controller is a player of its own. ||| « activé » (par défaut) : le clavier, la souris et toutes les manettes agissent comme un seul joueur. « désactivé » : chaque manette est un joueur distinct.
 Camera speed for the mouse and trackpad (1 is the default). ||| Vitesse de la caméra pour la souris et le trackpad (1 par défaut).
 # ---- WinMac.app options, quick sets, button mappings
@@ -696,7 +692,6 @@ the game's own ||| celui du jeu
 previous ||| précédent
 standard ||| standard
 experimental ||| expérimental
-What scales the picture up to the output size. MetalFX temporal (WinMac's default here) is sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion: install it first with the Install FSR 4 button; fast on M5, experimental and slower on M1 to M4, needs 1920x1080 output; Lite is the fastest model, the full models cost more GPU time. Without FSR 4 installed, MetalFX temporal upscales. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Ce qui agrandit l'image à la taille de sortie. MetalFX temporel (par défaut ici dans WinMac) est net et rapide. FSR 4 garde stables en mouvement les éléments fins comme les câbles : installez-le d'abord avec le bouton Installer FSR 4 ; rapide sur M5, expérimental et plus lent sur M1 à M4, nécessite une sortie 1920x1080 ; Lite est le modèle le plus rapide, les modèles complets coûtent plus de temps GPU. Sans FSR 4 installé, MetalFX temporel agrandit l'image. Choisir ici efface l'upscaler choisi dans le menu F10, qui sinon l'emporterait.
 How big the frame-rate counter at the top is drawn, 1 to 6. ||| La taille du compteur d'images en haut, de 1 à 6.
 on (the default): F10, fn+F10 or View + Menu on a pad opens WinMac's settings over the game. off hides it. ||| « activé » (par défaut) : F10, fn+F10 ou View + Menu sur une manette ouvrent les réglages de WinMac par-dessus le jeu. « désactivé » les masque.
 on (the default): the launcher presses Enter 20, 30 and 40 seconds in, so the game passes its first screens by itself. off leaves them to you. ||| « activé » (par défaut) : Entrée est pressée à 20, 30 et 40 secondes, le jeu passe donc seul ses premiers écrans. « désactivé » vous les laisse.
@@ -718,7 +713,6 @@ Balanced ||| Équilibré
 Best picture ||| Meilleure image
 Reset all ||| Tout réinitialiser
 720p output, balanced render quality, MetalFX, fewer people and cars, shorter draw distance. For any Mac, and the first choice on 16 GB. ||| Sortie 720p, qualité de rendu balanced, MetalFX, moins de passants et de voitures, distance d'affichage réduite. Pour tout Mac, et le premier choix à 16 Go.
-WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with MetalFX. ||| Les réglages par défaut de WinMac : sortie 1080p du jeu, qualité de rendu balanced (58 %) avec MetalFX.
 1080p at the game's own render size (quality), FSR 4 Lite where it is installed, the game's own crowds, traffic and draw distance. Needs a fast Mac (M3 Pro or newer, 24 GB or more). ||| 1080p à la taille de rendu propre au jeu (quality), FSR 4 Lite s'il est installé, foule, trafic et distance d'affichage du jeu. Nécessite un Mac rapide (M3 Pro ou plus récent, 24 Go ou plus).
 Every option on this page back to default: WinMac's own choices and the launcher's recommended settings. ||| Toutes les options de cette page reviennent par défaut : les choix de WinMac et les réglages recommandés du lanceur.
 Quick set-up: one click picks the main options for you. You can change any of them below. ||| Réglage rapide : un clic choisit les options principales pour vous. Vous pouvez les modifier ci-dessous.
@@ -786,5 +780,110 @@ Done. The launcher is as on a first start. ||| Terminé. Le lanceur est comme au
 Starting over ||| Réinitialisation
 Saved in the runner's settings.ini. ||| Enregistré dans le settings.ini du runner.
 Start the game once with this runner: it writes the file with every option. ||| Lancez le jeu une fois avec ce runner : il écrit le fichier avec toutes les options.
+# ---- WinMac 0.1.8: reduced-grid FSR 4, screen effects, native DualSense
+Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port (its v4.7 release): a 31 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Once installed, FSR 4 Lite upscales by default; Game Settings, Picture, Upscaler picks another model. ||| Installe l'upscaler FSR 4 d'AMD pour WinMac via un portage Metal de la communauté (sa version v4.7) : 31 Mo à télécharger et environ une minute de compilation. Nécessite macOS 26 ou plus récent et la chaîne d'outils Metal de Xcode. Une fois installé, FSR 4 Lite est l'upscaler par défaut ; Réglages du jeu, Image, Upscaler permet de choisir un autre modèle.
+What scales the picture up to the output size. FSR 4 Lite is WinMac's default on every Mac once FSR 4 is installed (the Install FSR 4 button), else MetalFX temporal, sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion and needs 1920x1080 output; on M1 to M4 it costs more GPU time than on M5, so choose MetalFX temporal there if the frame rate matters more. The full models cost more than Lite; the reduced-grid ones cost less and lose some detail, and need FSR 4 installed again (Reinstall FSR 4) if it was installed before WinMac 0.1.8. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Ce qui agrandit l'image à la taille de sortie. FSR 4 Lite est le choix par défaut de WinMac sur tous les Mac une fois FSR 4 installé (bouton Install FSR 4), sinon MetalFX temporel, net et rapide. FSR 4 garde stables en mouvement les éléments fins comme les câbles aériens et nécessite une sortie 1920x1080 ; sur M1 à M4 il coûte plus de temps GPU que sur M5, choisissez donc MetalFX temporel si la fréquence d'images compte davantage. Les modèles complets coûtent plus que Lite ; ceux à grille réduite coûtent moins et perdent un peu de détail, et demandent de réinstaller FSR 4 (Reinstall FSR 4) s'il a été installé avant WinMac 0.1.8. Choisir ici efface l'upscaler choisi dans le menu F10, qui sinon l'emporterait.
+WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with FSR 4 Lite where it is installed, else MetalFX. ||| Les réglages par défaut de WinMac : sortie 1080p du jeu en qualité de rendu équilibrée (58 %) avec FSR 4 Lite là où il est installé, sinon MetalFX.
+What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. whatever I used last: the prompts follow the last device used (with a DualSense on native input, the DualSense tab). The xbox control layout always shows Xbox buttons. ||| Ce avec quoi vous jouez. clavier et souris : le jeu ne voit aucune manette et affiche vos touches dans ses invites. Une manette : jumelez-la d'abord avec macOS ; le jeu affiche ses boutons (Xbox, DualSense / PlayStation ou Nintendo) et le clavier et la souris fonctionnent toujours. le dernier utilisé : les invites suivent le dernier appareil utilisé (avec une DualSense en entrée native, onglet DualSense). La disposition xbox affiche toujours les boutons Xbox.
+Controller rumble (Wine) ||| Vibration de la manette (Wine)
+Vibration of Xbox and other controllers through Wine; off by default. A DualSense on native input vibrates through its own settings (the DualSense tab). ||| Vibration des manettes Xbox et autres via Wine ; désactivée par défaut. Une DualSense en entrée native vibre selon ses propres réglages (onglet DualSense).
+Flicker and flash fixes: launch variables ||| Corrections du scintillement et des éclairs : variables de lancement
+Screen effects: launch variables ||| Effets d'écran : variables de lancement
+Input and prompts: launch variables ||| Entrée et invites : variables de lancement
+Vibration: launch variables ||| Vibration : variables de lancement
+Driving and game effects: launch variables ||| Conduite et effets du jeu : variables de lancement
+Touchpad, light and USB: launch variables ||| Pavé tactile, lumière et USB : variables de lancement
+Controller speaker and radio: launch variables ||| Haut-parleur de la manette et radio : variables de lancement
+FSR 4 Lite, reduced grid ||| FSR 4 Lite, grille réduite
+FSR 4.1.1 full, reduced grid ||| FSR 4.1.1 complet, grille réduite
+whatever I used last ||| le dernier utilisé
+Reflection speckle fix ||| Correction des points dans les reflets
+on: clears stale ray directions, so reflections show no colored flashes with stand-in lighting. Off by default. ||| activé : efface les directions de rayons périmées, pour que les reflets n'aient pas d'éclairs colorés avec l'éclairage de remplacement. Désactivé par défaut.
+Scenery flicker fix ||| Correction du scintillement du décor
+on: waits for the GPU before culling distant scenery. Can stop trees and buildings blinking out for a frame, but may lower the frame rate. Off by default. ||| activé : attend le GPU avant d'éliminer le décor lointain. Peut empêcher arbres et bâtiments de disparaître une image, mais peut réduire la fréquence d'images. Désactivé par défaut.
+Depth of field ||| Profondeur de champ
+off keeps the whole picture in focus, backgrounds in cutscenes and when aiming included. A change translates those shaders again on the next start. ||| désactivé garde toute l'image nette, y compris l'arrière-plan des cinématiques et pendant la visée. Un changement retraduit ces shaders au prochain démarrage.
+Dark screen edges ||| Bords d'écran sombres
+off removes the dark gradient at the top and bottom of the screen. It is strongest at night. ||| désactivé supprime le dégradé sombre en haut et en bas de l'écran. Il est plus fort la nuit.
+Vignette ||| Vignettage
+off removes the darker corners. ||| désactivé supprime les coins plus sombres.
+Heat haze ||| Brume de chaleur
+off removes heat shimmer. The sky and haze stay. ||| désactivé supprime le miroitement de chaleur. Le ciel et la brume restent.
+Native DualSense input ||| Entrée DualSense native
+on: a DualSense paired over USB or Bluetooth goes straight to the game through Metal, with its own vibration, adaptive triggers, light bar and touchpad. Off by default. Needs Game controllers on (Controls). Every other row of this tab needs it. ||| activé : une DualSense jumelée en USB ou Bluetooth va directement au jeu via Metal, avec ses propres vibrations, gâchettes adaptatives, barre lumineuse et pavé tactile. Désactivé par défaut. Nécessite les manettes activées (Commandes). Toutes les autres lignes de cet onglet en ont besoin.
+Native feedback ||| Retour natif
+on (the default): vibration, triggers and light. input only: buttons and sticks alone. The DualSense page of the F10 menu needs it. ||| activé (par défaut) : vibrations, gâchettes et lumière. entrée seule : boutons et sticks uniquement. La page DualSense du menu F10 en a besoin.
+input only ||| entrée seule
+Diagnostic trace ||| Trace de diagnostic
+on: writes controller activity summaries to the game log. ||| activé : écrit des résumés de l'activité de la manette dans le journal du jeu.
+Grip vibration ||| Vibration des poignées
+Strength of the grips' vibration, 0 to 10 (10 by default). ||| Force de la vibration des poignées, de 0 à 10 (10 par défaut).
+Soft vibration boost ||| Renfort des vibrations faibles
+Lifts faint effects while keeping silence silent and full impacts as they are. Off by default. ||| Renforce les effets faibles tout en laissant le silence silencieux et les chocs complets tels quels. Désactivé par défaut.
+light ||| léger
+medium ||| moyen
+high ||| fort
+Short grip pulses ||| Impulsions courtes des poignées
+on: short pulses in the grips. Off by default. ||| activé : impulsions courtes dans les poignées. Désactivé par défaut.
+Grip routing ||| Répartition entre poignées
+combined (the default) or split: low and high tones in separate grips when both are available. ||| combiné (par défaut) ou séparé : tons graves et aigus dans des poignées distinctes quand les deux sont disponibles.
+combined ||| combiné
+split ||| séparé
+Trigger vibration ||| Vibration des gâchettes
+Strength of the triggers' vibration, 0 to 10 (10 by default). Resistance takes priority during a vehicle stop. ||| Force de la vibration des gâchettes, de 0 à 10 (10 par défaut). La résistance a la priorité pendant un cran en véhicule.
+Adaptive triggers for driving ||| Gâchettes adaptatives pour la conduite
+on: R2 gets a stop at 70 % of its travel. Off by default. The other driving rows need it. ||| activé : R2 a un cran à 70 % de sa course. Désactivé par défaut. Les autres lignes de conduite en ont besoin.
+Brake resistance ||| Résistance du frein
+on: an L2 stop for the braking effects WinMac recognizes. ||| activé : un cran sur L2 pour les effets de freinage que WinMac reconnaît.
+Game effects ||| Effets du jeu
+on: the game's own light bar colors, adaptive triggers and more brake detection. ||| activé : les couleurs de barre lumineuse du jeu, des gâchettes adaptatives et une meilleure détection du freinage.
+Early braking ||| Freinage anticipé
+on: readies L2 after acceleration and between quick brake taps, and retries short L2 pulls. Needs Brake resistance and Game effects. ||| activé : prépare L2 après une accélération et entre des freinages rapides, et réessaie les courtes pressions sur L2. Nécessite Résistance du frein et Effets du jeu.
+Adaptive speed limiter ||| Limiteur de vitesse adaptatif
+allow: changes driving input. Brake or squeeze R2 to 88 % to override; F10 can pause it. Off by default. ||| autoriser : modifie l'entrée de conduite. Freinez ou pressez R2 à 88 % pour passer outre ; F10 peut le mettre en pause. Désactivé par défaut.
+allow ||| autoriser
+Vehicle resistance ||| Résistance en véhicule
+How hard R2 pushes back in a vehicle (20 % by default). ||| La force avec laquelle R2 résiste en véhicule (20 % par défaut).
+Adaptive resistance ||| Résistance adaptative
+The game's trigger effects outside vehicles, 0 to 10 (5 with Game effects, else 0). Needs Game effects. ||| Les effets de gâchettes du jeu hors véhicule, de 0 à 10 (5 avec Effets du jeu, sinon 0). Nécessite Effets du jeu.
+Touchpad ||| Pavé tactile
+click (the default): a click sends View. map: drag and pinch the map (needs Map gestures). swipes: swipes tap the D-pad. both: map and swipes. ||| clic (par défaut) : un clic envoie View. carte : glisser et pincer la carte (nécessite Gestes de carte). balayages : les balayages appuient sur la croix. les deux : carte et balayages.
+click ||| clic
+map ||| carte
+swipes ||| balayages
+both ||| les deux
+Map gestures ||| Gestes de carte
+on: map drag and pinch on the touchpad. A touchpad click always sends View. ||| activé : glisser et pincer la carte sur le pavé tactile. Un clic du pavé envoie toujours View.
+Light bar ||| Barre lumineuse
+system: macOS's color (the default; game with Game effects on). game: the game's colors, needs Game effects. Or a fixed color, or off. ||| système : la couleur de macOS (par défaut ; jeu avec Effets du jeu activé). jeu : les couleurs du jeu, nécessite Effets du jeu. Ou une couleur fixe, ou désactivé.
+system ||| système
+game ||| jeu
+blue ||| bleu
+red ||| rouge
+amber ||| ambre
+white ||| blanc
+USB audio observer ||| Observateur audio USB
+on: USB playback of the game's haptics by default. A muted or missing controller output falls back to ordinary vibration. The USB rows below need it. ||| activé : lecture USB des retours haptiques du jeu par défaut. Une sortie de manette coupée ou absente revient à la vibration ordinaire. Les lignes USB ci-dessous en ont besoin.
+USB haptics ||| Haptique USB
+off, trace only or USB playback (the default with the USB audio observer on). One compatible wired DualSense; F10 shows what is available. ||| désactivé, trace seule ou lecture USB (par défaut avec l'observateur audio USB activé). Une DualSense filaire compatible ; F10 montre ce qui est disponible.
+trace only ||| trace seule
+USB playback ||| lecture USB
+USB strength ||| Force USB
+Strength of USB vibration, 0 to 10 (10 by default). 0 also mutes the controller speaker. ||| Force de la vibration USB, de 0 à 10 (10 par défaut). 0 coupe aussi le haut-parleur de la manette.
+USB detail enhancement ||| Renfort des détails USB
+Boosts quiet wired effects: standard up to 2.5×, strong (the default) up to 6×. Both keep full-scale impacts. ||| Renforce les effets filaires faibles : standard jusqu'à 2,5×, fort (par défaut) jusqu'à 6×. Les deux gardent les chocs complets.
+strong ||| fort
+Temporary USB volume ||| Volume USB temporaire
+on: raises a silent controller to −12 dB for USB playback and restores the old level after. Keep headphones unplugged. ||| activé : monte une manette muette à −12 dB pour la lecture USB et rétablit l'ancien niveau ensuite. Laissez les écouteurs débranchés.
+Controller speaker ||| Haut-parleur de la manette
+USB only. on: GPS and phone ringing play from the controller (turns on the USB audio observer and the speaker trial with it). Bluetooth keeps sound on the Mac. Off by default. ||| USB uniquement. activé : le GPS et la sonnerie du téléphone sortent de la manette (active aussi l'observateur audio USB et l'essai du haut-parleur). En Bluetooth le son reste sur le Mac. Désactivé par défaut.
+USB speaker trial ||| Essai du haut-parleur USB
+on: the wired speaker controls in F10, through WinMac's speaker bridge (setup builds it). Needs the USB audio observer and USB playback. ||| activé : les commandes du haut-parleur filaire dans F10, via le pont haut-parleur de WinMac (setup le compile). Nécessite l'observateur audio USB et la lecture USB.
+Police scanner ||| Scanner de police
+dispatch plays when the game sends it; automatic adds nearby radio when it is quiet; off mutes only the scanner. Needs the controller speaker. ||| le dispatch joue quand le jeu l'envoie ; automatique ajoute la radio proche quand c'est calme ; désactivé coupe seulement le scanner. Nécessite le haut-parleur de la manette.
+dispatch ||| dispatch
+environmental radio ||| radio d'ambiance
+Speaker volume ||| Volume du haut-parleur
+Controller speaker volume, 0 to 10 (3 by default). 0 mutes only the controller speaker. ||| Volume du haut-parleur de la manette, de 0 à 10 (3 par défaut). 0 coupe seulement ce haut-parleur.
 """;
 }

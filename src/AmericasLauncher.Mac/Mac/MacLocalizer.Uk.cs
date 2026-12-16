@@ -622,7 +622,6 @@ Shader preparation ||| Підготовка шейдерів
 Preparation workers ||| Потоки підготовки
 Intro movies ||| Інтро-ролики
 Control layout ||| Розкладка керування
-Controller rumble ||| Вібрація геймпада
 on ||| увімк
 off ||| вимк
 fit 16:9 ||| вписати 16:9
@@ -647,8 +646,6 @@ automatic (the default) translates the shader pack before the game starts when i
 How many shaders are prepared at once (WinMac's default is 4). More is faster on Macs with more cores and memory. ||| Скільки шейдерів готується одночасно (типово у WinMac 4). Більше — швидше на Mac з більшою кількістю ядер і пам'яті.
 skip tells the game its intro movies are not there, so it goes straight on. If a start hangs at a black screen with it on, set it back to default. ||| «пропустити» каже грі, що інтро-роликів немає, тож вона йде одразу далі. Якщо з цим старт зависає на чорному екрані, поверніть default.
 pc (the default): the PC layout with mouse look. legacy: the older keyboard table. xbox: the layout from before WinMac's PR #21, with Xbox prompts, stick-based mouse look and F8 to release the mouse. ||| pc (типово): PC-розкладка з оглядом мишею. legacy: старіша таблиця клавіш. xbox: розкладка до PR #21 WinMac, з підказками Xbox, оглядом стіком і F8 для звільнення миші.
-Vibration of a paired game controller; off by default. ||| Вібрація підключеного геймпада; типово вимкнена.
-Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port: a 30 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Then turn it on under Game Settings, Picture, FSR 4. ||| Встановлює апскейлер AMD FSR 4 для WinMac через спільнотний порт на Metal: 30 МБ завантаження й близько хвилини збірки. Потрібні macOS 26 або новіша і Metal toolchain з Xcode. Потім увімкніть його в «Налаштуваннях гри» → «Картинка» → FSR 4.
 Play with ||| Грати на
 Combine keyboard and controllers ||| Об'єднати клавіатуру й геймпади
 Mouse speed ||| Швидкість миші
@@ -656,7 +653,6 @@ keyboard and mouse ||| клавіатура й миша
 Xbox controller ||| геймпад Xbox
 DualSense / PlayStation controller ||| геймпад DualSense / PlayStation
 Nintendo controller ||| геймпад Nintendo
-What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. The xbox control layout always shows Xbox buttons. ||| На чому ви граєте. Клавіатура й миша: гра не бачить геймпада й показує ваші клавіші в підказках. Геймпад: спершу під'єднайте його до macOS; гра показує його кнопки (Xbox, DualSense / PlayStation або Nintendo), а клавіатура й миша теж працюють. Розкладка керування xbox завжди показує кнопки Xbox.
 on (the default): the keyboard, mouse and every controller act as one player. off: each controller is a player of its own. ||| «увімк» (типово): клавіатура, миша й усі геймпади діють як один гравець. «вимк»: кожен геймпад — окремий гравець.
 Camera speed for the mouse and trackpad (1 is the default). ||| Швидкість камери для миші й трекпада (типово 1).
 # ---- WinMac.app options, quick sets, button mappings
@@ -696,7 +692,6 @@ the game's own ||| власний гри
 previous ||| попередній
 standard ||| стандартний
 experimental ||| експериментальний
-What scales the picture up to the output size. MetalFX temporal (WinMac's default here) is sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion: install it first with the Install FSR 4 button; fast on M5, experimental and slower on M1 to M4, needs 1920x1080 output; Lite is the fastest model, the full models cost more GPU time. Without FSR 4 installed, MetalFX temporal upscales. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Що масштабує картинку до розміру виводу. MetalFX temporal (тут типовий для WinMac) чіткий і швидкий. FSR 4 тримає тонкі речі, як-от дроти, стабільними в русі: спершу встановіть його кнопкою «Встановити FSR 4»; швидкий на M5, експериментальний і повільніший на M1–M4, потрібен вивід 1920x1080; Lite — найшвидша модель, повні коштують більше часу GPU. Без встановленого FSR 4 масштабує MetalFX temporal. Вибір тут скидає апскейлер, обраний у меню F10, який інакше мав би перевагу.
 How big the frame-rate counter at the top is drawn, 1 to 6. ||| Наскільки великим малюється лічильник кадрів угорі, від 1 до 6.
 on (the default): F10, fn+F10 or View + Menu on a pad opens WinMac's settings over the game. off hides it. ||| «увімк» (типово): F10, fn+F10 або View + Menu на геймпаді відкривають налаштування WinMac поверх гри. «вимк» ховає їх.
 on (the default): the launcher presses Enter 20, 30 and 40 seconds in, so the game passes its first screens by itself. off leaves them to you. ||| «увімк» (типово): через 20, 30 і 40 секунд натискається Enter, тож гра сама проходить перші екрани. «вимк» лишає їх вам.
@@ -718,7 +713,6 @@ Balanced ||| Збалансовано
 Best picture ||| Найкраща картинка
 Reset all ||| Скинути все
 720p output, balanced render quality, MetalFX, fewer people and cars, shorter draw distance. For any Mac, and the first choice on 16 GB. ||| Вивід 720p, якість рендерингу balanced, MetalFX, менше людей і машин, коротша прорисовка. Для будь-якого Mac і перший вибір на 16 ГБ.
-WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with MetalFX. ||| Власні налаштування WinMac за замовчуванням: вивід гри 1080p, якість рендерингу balanced (58 %) з MetalFX.
 1080p at the game's own render size (quality), FSR 4 Lite where it is installed, the game's own crowds, traffic and draw distance. Needs a fast Mac (M3 Pro or newer, 24 GB or more). ||| 1080p у власному розмірі рендерингу гри (quality), FSR 4 Lite, якщо встановлено, натовп, трафік і прорисовка як у самій грі. Потрібен швидкий Mac (M3 Pro або новіший, 24 ГБ і більше).
 Every option on this page back to default: WinMac's own choices and the launcher's recommended settings. ||| Усі параметри на цій сторінці — назад до типових: власний вибір WinMac і рекомендовані налаштування лаунчера.
 Quick set-up: one click picks the main options for you. You can change any of them below. ||| Швидке налаштування: один клік обирає головні параметри за вас. Будь-який з них можна змінити нижче.
@@ -786,5 +780,110 @@ Done. The launcher is as on a first start. ||| Готово. Лаунчер та
 Starting over ||| Починаю з нуля
 Saved in the runner's settings.ini. ||| Зберігається у settings.ini раннера.
 Start the game once with this runner: it writes the file with every option. ||| Запустіть гру з цим раннером один раз: він створить файл з усіма параметрами.
+# ---- WinMac 0.1.8: reduced-grid FSR 4, screen effects, native DualSense
+Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port (its v4.7 release): a 31 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Once installed, FSR 4 Lite upscales by default; Game Settings, Picture, Upscaler picks another model. ||| Встановлює апскейлер AMD FSR 4 для WinMac через спільнотний порт на Metal (його реліз v4.7): завантаження 31 МБ і близько хвилини збирання. Потрібні macOS 26 або новіша та Metal toolchain з Xcode. Після встановлення FSR 4 Lite апскейлить типово; іншу модель можна вибрати в Налаштуваннях гри, Картинка, Апскейлер.
+What scales the picture up to the output size. FSR 4 Lite is WinMac's default on every Mac once FSR 4 is installed (the Install FSR 4 button), else MetalFX temporal, sharp and fast. FSR 4 keeps thin things such as overhead wires steady in motion and needs 1920x1080 output; on M1 to M4 it costs more GPU time than on M5, so choose MetalFX temporal there if the frame rate matters more. The full models cost more than Lite; the reduced-grid ones cost less and lose some detail, and need FSR 4 installed again (Reinstall FSR 4) if it was installed before WinMac 0.1.8. Picking here clears the upscaler chosen in the F10 menu, which would win over it. ||| Що масштабує картинку до розміру виводу. FSR 4 Lite — типовий вибір WinMac на всіх Mac, щойно FSR 4 встановлено (кнопка Install FSR 4), інакше MetalFX temporal, чіткий і швидкий. FSR 4 тримає тонкі речі, як-от дроти над дорогою, стабільними в русі й потребує виводу 1920x1080; на M1–M4 він забирає більше часу GPU, ніж на M5, тож там вибирайте MetalFX temporal, якщо FPS важливіший. Повні моделі дорожчі за Lite; моделі зі зменшеною сіткою дешевші, але втрачають частину деталей і потребують повторного встановлення FSR 4 (Reinstall FSR 4), якщо його встановили до WinMac 0.1.8. Вибір тут скидає апскейлер з меню F10, який інакше мав би перевагу.
+WinMac's own defaults: the game's 1080p output at balanced render quality (58 %) with FSR 4 Lite where it is installed, else MetalFX. ||| Власні типові налаштування WinMac: вивід гри 1080p зі збалансованою якістю рендеру (58 %) і FSR 4 Lite там, де його встановлено, інакше MetalFX.
+What you play with. keyboard and mouse: the game sees no controller and shows your keys in its prompts. A controller: pair it with macOS first; the game shows its buttons (Xbox, DualSense / PlayStation or Nintendo) and the keyboard and mouse keep working. whatever I used last: the prompts follow the last device used (with a DualSense on native input, the DualSense tab). The xbox control layout always shows Xbox buttons. ||| На чому ви граєте. клавіатура й миша: гра не бачить геймпада й показує ваші клавіші в підказках. Геймпад: спершу підключіть його в macOS; гра показує його кнопки (Xbox, DualSense / PlayStation або Nintendo), а клавіатура й миша далі працюють. те, чим грав останнім: підказки йдуть за останнім пристроєм (з DualSense на рідному вводі, вкладка DualSense). Розкладка xbox завжди показує кнопки Xbox.
+Controller rumble (Wine) ||| Вібрація геймпада (Wine)
+Vibration of Xbox and other controllers through Wine; off by default. A DualSense on native input vibrates through its own settings (the DualSense tab). ||| Вібрація Xbox та інших геймпадів через Wine; типово вимкнена. DualSense на рідному вводі вібрує за власними налаштуваннями (вкладка DualSense).
+Flicker and flash fixes: launch variables ||| Виправлення мерехтіння й спалахів: змінні запуску
+Screen effects: launch variables ||| Екранні ефекти: змінні запуску
+Input and prompts: launch variables ||| Ввід і підказки: змінні запуску
+Vibration: launch variables ||| Вібрація: змінні запуску
+Driving and game effects: launch variables ||| Водіння та ефекти гри: змінні запуску
+Touchpad, light and USB: launch variables ||| Тачпад, світло й USB: змінні запуску
+Controller speaker and radio: launch variables ||| Динамік геймпада й радіо: змінні запуску
+FSR 4 Lite, reduced grid ||| FSR 4 Lite, зменшена сітка
+FSR 4.1.1 full, reduced grid ||| FSR 4.1.1 повна, зменшена сітка
+whatever I used last ||| те, чим грав останнім
+Reflection speckle fix ||| Виправлення цяток у відбиттях
+on: clears stale ray directions, so reflections show no colored flashes with stand-in lighting. Off by default. ||| увімк: очищає застарілі напрямки променів, тож відбиття не дають кольорових спалахів із замінним освітленням. Типово вимкнено.
+Scenery flicker fix ||| Виправлення мерехтіння пейзажу
+on: waits for the GPU before culling distant scenery. Can stop trees and buildings blinking out for a frame, but may lower the frame rate. Off by default. ||| увімк: чекає на GPU перед відсіканням далеких об'єктів. Може прибрати зникання дерев і будівель на кадр, але може знизити FPS. Типово вимкнено.
+Depth of field ||| Глибина різкості
+off keeps the whole picture in focus, backgrounds in cutscenes and when aiming included. A change translates those shaders again on the next start. ||| вимк тримає всю картинку різкою, разом із фоном у кат-сценах і під час прицілювання. Зміна знову перекладає ці шейдери під час наступного запуску.
+Dark screen edges ||| Темні краї екрана
+off removes the dark gradient at the top and bottom of the screen. It is strongest at night. ||| вимк прибирає темний градієнт угорі й унизу екрана. Найсильніший він уночі.
+Vignette ||| Віньєтка
+off removes the darker corners. ||| вимк прибирає темніші кути.
+Heat haze ||| Марево від спеки
+off removes heat shimmer. The sky and haze stay. ||| вимк прибирає тремтіння повітря від спеки. Небо й серпанок лишаються.
+Native DualSense input ||| Рідний ввід DualSense
+on: a DualSense paired over USB or Bluetooth goes straight to the game through Metal, with its own vibration, adaptive triggers, light bar and touchpad. Off by default. Needs Game controllers on (Controls). Every other row of this tab needs it. ||| увімк: DualSense, підключений через USB або Bluetooth, іде прямо в гру через Metal, з власною вібрацією, адаптивними тригерами, світловою панеллю й тачпадом. Типово вимкнено. Потрібні ввімкнені геймпади (Керування). Усі інші рядки цієї вкладки потребують цього.
+Native feedback ||| Рідний відгук
+on (the default): vibration, triggers and light. input only: buttons and sticks alone. The DualSense page of the F10 menu needs it. ||| увімк (типово): вібрація, тригери й світло. лише ввід: тільки кнопки й стіки. Сторінка DualSense у меню F10 потребує цього.
+input only ||| лише ввід
+Diagnostic trace ||| Діагностичний журнал
+on: writes controller activity summaries to the game log. ||| увімк: записує підсумки активності геймпада в журнал гри.
+Grip vibration ||| Вібрація рукояток
+Strength of the grips' vibration, 0 to 10 (10 by default). ||| Сила вібрації рукояток, від 0 до 10 (типово 10).
+Soft vibration boost ||| Підсилення слабкої вібрації
+Lifts faint effects while keeping silence silent and full impacts as they are. Off by default. ||| Підсилює слабкі ефекти, лишаючи тишу тишею, а повні удари такими, як є. Типово вимкнено.
+light ||| легке
+medium ||| середнє
+high ||| сильне
+Short grip pulses ||| Короткі імпульси рукояток
+on: short pulses in the grips. Off by default. ||| увімк: короткі імпульси в рукоятках. Типово вимкнено.
+Grip routing ||| Розподіл між рукоятками
+combined (the default) or split: low and high tones in separate grips when both are available. ||| разом (типово) або окремо: низькі й високі тони в різних рукоятках, коли доступні обидві.
+combined ||| разом
+split ||| окремо
+Trigger vibration ||| Вібрація тригерів
+Strength of the triggers' vibration, 0 to 10 (10 by default). Resistance takes priority during a vehicle stop. ||| Сила вібрації тригерів, від 0 до 10 (типово 10). Під час упору в машині пріоритет має опір.
+Adaptive triggers for driving ||| Адаптивні тригери для водіння
+on: R2 gets a stop at 70 % of its travel. Off by default. The other driving rows need it. ||| увімк: R2 отримує упор на 70 % ходу. Типово вимкнено. Інші рядки водіння потребують цього.
+Brake resistance ||| Опір гальма
+on: an L2 stop for the braking effects WinMac recognizes. ||| увімк: упор L2 для ефектів гальмування, які розпізнає WinMac.
+Game effects ||| Ефекти гри
+on: the game's own light bar colors, adaptive triggers and more brake detection. ||| увімк: власні кольори світлової панелі гри, адаптивні тригери й краще розпізнавання гальмування.
+Early braking ||| Раннє гальмування
+on: readies L2 after acceleration and between quick brake taps, and retries short L2 pulls. Needs Brake resistance and Game effects. ||| увімк: готує L2 після прискорення й між швидкими натисканнями гальма та повторює короткі натискання L2. Потрібні Опір гальма й Ефекти гри.
+Adaptive speed limiter ||| Адаптивний обмежувач швидкості
+allow: changes driving input. Brake or squeeze R2 to 88 % to override; F10 can pause it. Off by default. ||| дозволити: змінює ввід під час водіння. Щоб перебити, гальмуйте або втисніть R2 на 88 %; F10 може його призупинити. Типово вимкнено.
+allow ||| дозволити
+Vehicle resistance ||| Опір у машині
+How hard R2 pushes back in a vehicle (20 % by default). ||| Наскільки сильно R2 опирається в машині (типово 20 %).
+Adaptive resistance ||| Адаптивний опір
+The game's trigger effects outside vehicles, 0 to 10 (5 with Game effects, else 0). Needs Game effects. ||| Ефекти тригерів гри поза машинами, від 0 до 10 (5 з Ефектами гри, інакше 0). Потрібні Ефекти гри.
+Touchpad ||| Тачпад
+click (the default): a click sends View. map: drag and pinch the map (needs Map gestures). swipes: swipes tap the D-pad. both: map and swipes. ||| клік (типово): клік надсилає View. мапа: перетягування й масштабування мапи (потрібні Жести мапи). свайпи: свайпи натискають хрестовину. обидва: мапа й свайпи.
+click ||| клік
+map ||| мапа
+swipes ||| свайпи
+both ||| обидва
+Map gestures ||| Жести мапи
+on: map drag and pinch on the touchpad. A touchpad click always sends View. ||| увімк: перетягування й масштабування мапи на тачпаді. Клік тачпада завжди надсилає View.
+Light bar ||| Світлова панель
+system: macOS's color (the default; game with Game effects on). game: the game's colors, needs Game effects. Or a fixed color, or off. ||| система: колір macOS (типово; гра, коли ввімкнено Ефекти гри). гра: кольори гри, потрібні Ефекти гри. Або сталий колір, або вимк.
+system ||| система
+game ||| гра
+blue ||| синій
+red ||| червоний
+amber ||| бурштиновий
+white ||| білий
+USB audio observer ||| USB-аудіо спостерігач
+on: USB playback of the game's haptics by default. A muted or missing controller output falls back to ordinary vibration. The USB rows below need it. ||| увімк: типово відтворення тактильних ефектів гри через USB. Якщо вихід геймпада вимкнено чи його немає, працює звичайна вібрація. Рядки USB нижче потребують цього.
+USB haptics ||| USB-тактильність
+off, trace only or USB playback (the default with the USB audio observer on). One compatible wired DualSense; F10 shows what is available. ||| вимк, лише журнал або відтворення через USB (типово з увімкненим USB-аудіо спостерігачем). Один сумісний дротовий DualSense; F10 показує, що доступно.
+trace only ||| лише журнал
+USB playback ||| відтворення через USB
+USB strength ||| Сила USB
+Strength of USB vibration, 0 to 10 (10 by default). 0 also mutes the controller speaker. ||| Сила вібрації через USB, від 0 до 10 (типово 10). 0 також вимикає динамік геймпада.
+USB detail enhancement ||| Підсилення деталей USB
+Boosts quiet wired effects: standard up to 2.5×, strong (the default) up to 6×. Both keep full-scale impacts. ||| Підсилює тихі дротові ефекти: стандартне до 2,5×, сильне (типово) до 6×. Обидва зберігають повні удари.
+strong ||| сильне
+Temporary USB volume ||| Тимчасова гучність USB
+on: raises a silent controller to −12 dB for USB playback and restores the old level after. Keep headphones unplugged. ||| увімк: піднімає гучність беззвучного геймпада до −12 дБ для відтворення через USB і потім повертає старий рівень. Не підключайте навушники.
+Controller speaker ||| Динамік геймпада
+USB only. on: GPS and phone ringing play from the controller (turns on the USB audio observer and the speaker trial with it). Bluetooth keeps sound on the Mac. Off by default. ||| Лише USB. увімк: GPS і дзвінки телефона звучать із геймпада (разом вмикає USB-аудіо спостерігач і пробний динамік). Через Bluetooth звук лишається на Mac. Типово вимкнено.
+USB speaker trial ||| Пробний USB-динамік
+on: the wired speaker controls in F10, through WinMac's speaker bridge (setup builds it). Needs the USB audio observer and USB playback. ||| увімк: керування дротовим динаміком у F10 через окремий міст WinMac для динаміка (його збирає setup). Потрібні USB-аудіо спостерігач і відтворення через USB.
+Police scanner ||| Поліцейський сканер
+dispatch plays when the game sends it; automatic adds nearby radio when it is quiet; off mutes only the scanner. Needs the controller speaker. ||| диспетчер звучить, коли гра його надсилає; автоматично додає ближнє радіо, коли тихо; вимк глушить лише сканер. Потрібен динамік геймпада.
+dispatch ||| диспетчер
+environmental radio ||| радіо довкола
+Speaker volume ||| Гучність динаміка
+Controller speaker volume, 0 to 10 (3 by default). 0 mutes only the controller speaker. ||| Гучність динаміка геймпада, від 0 до 10 (типово 3). 0 глушить лише динамік геймпада.
 """;
 }
