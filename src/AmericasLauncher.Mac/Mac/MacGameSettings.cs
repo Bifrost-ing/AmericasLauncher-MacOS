@@ -147,6 +147,14 @@ public static class MacGameSettings
     /// <summary>0..10, the strength steps of WinMac's DualSense rows.</summary>
     private static readonly string[] Steps = [.. Enumerable.Range(0, 11).Select(n => n.ToString())];
 
+    /// <summary>Native DualSense input works only when the game sees controllers: on sets Play with to follow input
+    /// (WINMAC_PROMPTS=auto, WinMac.app's default with native input), which also clears WINMAC_HOST_PADS=0.</summary>
+    private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> NativePad = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["on"] = new Dictionary<string, string?> { ["WINMAC_HOST_PADS"] = null, ["WINMAC_PROMPTS"] = "auto" },
+        ["off"] = new Dictionary<string, string?>(),
+    };
+
     /// <summary>The wired speaker needs WinMac's second bridge (target/metal-speaker-trial, built by setup.sh).</summary>
     private static readonly Dictionary<string, IReadOnlyDictionary<string, string?>> SpeakerBridge = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -260,8 +268,8 @@ public static class MacGameSettings
             ["off", "on"], false, OnOff, ControlsGroup),
         // WinMac 0.1.8's native DualSense (tools/macos/launcher/Launch.swift, PadOptions): USB or Bluetooth with Metal.
         new(LaunchSection, "WINMAC_DUALSENSE", "Native DualSense input",
-            "on: a DualSense paired over USB or Bluetooth goes straight to the game through Metal, with its own vibration, adaptive triggers, light bar and touchpad. Off by default. Needs Game controllers on (Controls). Every other row of this tab needs it.",
-            ["on", "off"], false, OnOff, PadRouteGroup),
+            "To play with a DualSense: connect it to the Mac (USB cable, or pair it in System Settings → Bluetooth) and set this to on. That is all: on also sets Play with to whatever I used last, so the game sees the controller. You get the DualSense's own vibration, adaptive triggers, light bar and touchpad. The other rows on this tab only work with this on. Off by default; applies on the next game start.",
+            ["on", "off"], false, OnOff, PadRouteGroup, NativePad),
         new(LaunchSection, "WINMAC_DUALSENSE_FEEDBACK", "Native feedback",
             "on (the default): vibration, triggers and light. input only: buttons and sticks alone. The DualSense page of the F10 menu needs it.",
             ["on", "input only"], false, Named(("on", "1"), ("input only", "0")), PadRouteGroup),
