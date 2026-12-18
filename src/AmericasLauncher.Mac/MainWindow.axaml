@@ -359,6 +359,10 @@
                                                     Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="RayTracing_Click"/>
                                             <Button x:Name="LightingButton" Classes="patriot-blue-button banner-button" Content="Lighting: auto"
                                                     Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Lighting_Click"/>
+                                            <Button x:Name="AspectButton" Classes="patriot-blue-button banner-button" Content="Aspect ratio: default"
+                                                    Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Aspect_Click"/>
+                                            <Button x:Name="ResolutionButton" Classes="patriot-blue-button banner-button" Content="Resolution: default"
+                                                    Padding="16,11" Margin="0,0,8,8" IsVisible="False" Click="Resolution_Click"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Grid>
@@ -518,6 +522,14 @@
                                         Content="{Binding #LightingButton.Content}"
                                         IsVisible="{Binding #LightingButton.IsVisible}"
                                         IsEnabled="{Binding #LightingButton.IsEnabled}" Click="Lighting_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #AspectButton.Content}"
+                                        IsVisible="{Binding #AspectButton.IsVisible}"
+                                        IsEnabled="{Binding #AspectButton.IsEnabled}" Click="Aspect_Click"/>
+                                <Button Classes="patriot-blue-button" Padding="16,9" Margin="0,0,8,8"
+                                        Content="{Binding #ResolutionButton.Content}"
+                                        IsVisible="{Binding #ResolutionButton.IsVisible}"
+                                        IsEnabled="{Binding #ResolutionButton.IsEnabled}" Click="Resolution_Click"/>
                             </WrapPanel>
                         </Border>
                     </StackPanel>

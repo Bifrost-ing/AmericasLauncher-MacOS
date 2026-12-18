@@ -73,6 +73,7 @@ public partial class MainWindow
         UpdateUpscalerState();
         UpdateMemoryState();
         UpdateRayTracingState(); UpdateLightingState();
+        UpdateDisplayState();
         UpdateBenchButton();
         UpdateRunnerLegendAndButtons(Selected);
         _ = RefreshVersionAsync();
@@ -90,6 +91,7 @@ public partial class MainWindow
             UpdateUpscalerState();
             UpdateMemoryState();
             UpdateRayTracingState(); UpdateLightingState();
+            UpdateDisplayState();
             UpdateBenchButton();
             UpdateRunnerLegendAndButtons(Selected);
             _ = RefreshVersionAsync();
@@ -328,6 +330,53 @@ public partial class MainWindow
         else _macSettings.Lighting[profile.Id] = next;
         _macSettings.Save();
         UpdateLightingState();
+    }
+
+    // ---- Aspect ratio and Resolution (a runner's mac.display) ---------------------------------------------------
+
+    /// <summary>The Aspect ratio and Resolution buttons: shown for a runner that lists the output sizes its engine
+    /// draws (mac.display). Aspect ratio only when it draws more than one shape. The size is the runner's own launch
+    /// variable, the one the Resolution row of Game settings sets, so the two always agree.</summary>
+    private void UpdateDisplayState()
+    {
+        var display = Selected is { } p ? _catalog.Extras(p).Display : null;
+        ResolutionButton.IsVisible = ResolutionButton.IsEnabled = display != null;
+        AspectButton.IsVisible = AspectButton.IsEnabled = display != null && MacDisplay.Aspects(display).Count > 1;
+        if (display == null) return;
+        var size = LaunchVariable(display.Env);
+        AspectButton.Content = $"Aspect ratio: {MacDisplay.CurrentAspect(size)}";
+        ResolutionButton.Content = $"Resolution: {(string.IsNullOrWhiteSpace(size) ? MacDisplay.Default : size)}";
+        ToolTip.SetTip(AspectButton,
+            "Click to cycle the picture's shape: default (the runner's own), then each shape this runner draws, such as " +
+            "16:9, 21:9 or 32:9. Pick your screen's shape: the game draws its picture and HUD in it, with no black bars " +
+            "and nothing stretched. It applies at the next start.");
+        ToolTip.SetTip(ResolutionButton,
+            "Click to cycle the output sizes of the chosen aspect ratio. A larger size is sharper and costs more GPU " +
+            "time. It is the same setting as Resolution in Game settings, and applies at the next start.");
+    }
+
+    private void Aspect_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).Display is not { } display) return;
+        SetDisplaySize(display, MacDisplay.NextAspect(display, LaunchVariable(display.Env)));
+    }
+
+    private void Resolution_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).Display is not { } display) return;
+        SetDisplaySize(display, MacDisplay.NextSize(display, LaunchVariable(display.Env)));
+    }
+
+    /// <summary>Saves the size (null: the runner's own). A shape other than 16:9 picked here clears a fit choice
+    /// of the runner's window, so the launch shows the picture whole (<see cref="MacDisplay.FillShape"/>).</summary>
+    private void SetDisplaySize(MacRunnerDisplay display, string? size)
+    {
+        var problem = SetLaunchVariable(display.Env, size);
+        if (problem == null && display.FillEnv != "" && !MacDisplay.Is16By9(size) && LaunchVariable(display.FillEnv) != display.FillValue)
+            problem = SetLaunchVariable(display.FillEnv, null);
+        if (problem != null) Log("[!] Not saved: " + problem);
+        UpdateDisplayState();
+        UpdateGameSettings();
     }
 
     private void Console_Click(object? sender, RoutedEventArgs e)

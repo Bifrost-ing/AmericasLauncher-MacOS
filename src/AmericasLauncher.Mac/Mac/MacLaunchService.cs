@@ -80,6 +80,7 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         env.TryAdd("NO_COLOR", "1");
         foreach (var (name, value) in catalog.Extras(p).AlwaysEnv) env.TryAdd(name, value);   // the runner's own (mac.env)
         MacGameSettings.DefaultUpscaler(p, sourceDir, catalog.Extras(p).Tool?.Done, env, log);
+        MacDisplay.FillShape(catalog.Extras(p).Display, env, log);
         if (!string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot)) env.TryAdd("VICTORY_CACHE_DIR", RunnerService.CustomCacheRoot);
         // Ray tracing turned off with its button: the runner's switch, over the preset and the launch options.
         var rtEnv = catalog.Extras(p).RayTracingEnv;
