@@ -174,7 +174,7 @@ public static class MacGameSettings
     private static readonly string[] UltrawideSizes = ["2560x1080", "3440x1440", "3840x1080", "5120x1440"];
 
     private const string UltrawideHint =
-        "The ultrawide sizes (21:9: 2560x1080 and 3440x1440; 32:9: 3840x1080 and 5120x1440) need WinMac 0.1.10 or newer: the game draws its picture and HUD in that shape, for a screen of the same shape. A larger size costs more GPU time: 5120x1440 is close to 3840x2160.";
+        "The ultrawide sizes (21:9: 2560x1080 and 3440x1440; 32:9: 3840x1080 and 5120x1440) need WinMac 0.1.10 or newer: the game draws its picture and HUD in that shape, for a screen of the same shape. A larger size costs more GPU time: 5120x1440 is close to 3840x2160. fit my screen: the launcher picks the size at each start from the display it is on, in that display's shape.";
 
     /// <summary>WinMac's (sahib453) launch variables, from its README and docs/tuning.md (v0.1.7): Resolution,
     /// Frame-rate cap and Upscaler mode (no longer F10 options), FSR 4, the window, the world's density, shader
@@ -182,7 +182,8 @@ public static class MacGameSettings
     private static readonly GameSettingEntry[] WinMacLaunch =
     [
         new(LaunchSection, "WINMAC_OUTPUT", "Resolution", ResolutionHint + " 2560x1440 and 3840x2160 need the Series X console. " + UltrawideHint,
-            ["1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160", .. UltrawideSizes], false),
+            ["fit my screen", "1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160", .. UltrawideSizes], false,
+            Named(("fit my screen", MacDisplay.Fit))),
         new(LaunchSection, "WINMAC_FRAME_HZ", "Frame-rate cap", FrameRateHint, ["30", "40", "60"], false),
         new(LaunchSection, "WINMAC_UPSCALER_MODE", "Render quality",
             "The size the title draws before the upscaler scales it up. balanced (58 %) is WinMac's default: 1120x624 for 1080p. quality is the title's own size (1280x720 for 1080p), sharper and slower; the percentages lie between.",

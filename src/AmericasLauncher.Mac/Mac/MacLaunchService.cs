@@ -23,7 +23,7 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         RunnerProfile p, string gameFolder, string gameExe, Action<string> log, Action? onExited,
         RunnerLaunchOptions? options, string consoleMode, string upscaler, string fidelityFxDir, bool useRecommended,
         Action<string>? status = null, IReadOnlyDictionary<string, string>? extraEnv = null, string? memoryKey = null,
-        bool rayTracing = true, IReadOnlyDictionary<string, string>? lightingEnv = null)
+        bool rayTracing = true, IReadOnlyDictionary<string, string>? lightingEnv = null, (int Width, int Height)? screen = null)
     {
         if (!catalog.IsInstalled(p)) throw new InvalidOperationException($"{p.Name} is not installed yet.");
         if (!Directory.Exists(gameFolder)) throw new InvalidOperationException("Game folder not found: " + gameFolder);
@@ -80,6 +80,7 @@ public sealed class MacLaunchService(MacRunnerCatalog catalog)
         env.TryAdd("NO_COLOR", "1");
         foreach (var (name, value) in catalog.Extras(p).AlwaysEnv) env.TryAdd(name, value);   // the runner's own (mac.env)
         MacGameSettings.DefaultUpscaler(p, sourceDir, catalog.Extras(p).Tool?.Done, env, log);
+        MacDisplay.ResolveFit(catalog.Extras(p).Display, env, screen, log);   // the size for this screen, before it is read
         MacDisplay.FillShape(catalog.Extras(p).Display, env, log);
         if (!string.IsNullOrWhiteSpace(RunnerService.CustomCacheRoot)) env.TryAdd("VICTORY_CACHE_DIR", RunnerService.CustomCacheRoot);
         // Ray tracing turned off with its button: the runner's switch, over the preset and the launch options.

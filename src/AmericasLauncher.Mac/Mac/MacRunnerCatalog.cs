@@ -105,7 +105,8 @@ public sealed class MacRunnerCatalog
                     : null,
                 mac.TryGetProperty("display", out var display) && display.ValueKind == JsonValueKind.Object
                     && Str(display, "env") != "" && List(display, "sizes").Where(s => MacDisplay.Parse(s) != null).ToList() is { Count: > 0 } sizes
-                    ? new MacRunnerDisplay(Str(display, "env"), sizes, Str(display, "fillEnv"), Str(display, "fillValue"))
+                    ? new MacRunnerDisplay(Str(display, "env"), sizes, Str(display, "fillEnv"), Str(display, "fillValue"),
+                        display.TryGetProperty("anySize", out var any) && any.ValueKind == JsonValueKind.True)
                     : null);
         }
     }
