@@ -411,6 +411,7 @@ public partial class MainWindow
         _launchStore.Set(profile.Id, options);
         if (_launchStore.Save() is { } problem) return problem;
         if (_launchOptionsRunner?.Id == profile.Id) ShowLaunchOptions(profile);
+        UpdateDisplayState();
         return null;
     }
 
@@ -754,6 +755,7 @@ public partial class MainWindow
             return;
         }
 
+        UpdateDisplayState();
         var saved = "Saved. " + DescribeLaunchOptions(options);
         if (_launchStore.TakeNotice() is { } notice)
             SetLaunchOptionsStatus($"{saved} {notice}", Brush.Parse("#FFD60A"));

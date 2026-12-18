@@ -73,6 +73,7 @@ public partial class MainWindow
         UpdateUpscalerState();
         UpdateMemoryState();
         UpdateRayTracingState(); UpdateLightingState();
+        UpdateDisplayState();
         UpdateBenchButton();
         UpdateRunnerLegendAndButtons(Selected);
         _ = RefreshVersionAsync();
@@ -90,6 +91,7 @@ public partial class MainWindow
             UpdateUpscalerState();
             UpdateMemoryState();
             UpdateRayTracingState(); UpdateLightingState();
+            UpdateDisplayState();
             UpdateBenchButton();
             UpdateRunnerLegendAndButtons(Selected);
             _ = RefreshVersionAsync();
@@ -328,6 +330,83 @@ public partial class MainWindow
         else _macSettings.Lighting[profile.Id] = next;
         _macSettings.Save();
         UpdateLightingState();
+    }
+
+    // ---- Fit my screen, Aspect ratio and Resolution (a runner's mac.display) -------------------------------------
+
+    /// <summary>The pixels a fullscreen game gets on the display this window is on (the notch band left out), or
+    /// null when Avalonia cannot say. Read again at each launch, so the size follows the display in use.</summary>
+    private (int Width, int Height)? CurrentScreen()
+    {
+        try
+        {
+            var screen = Screens.ScreenFromWindow(this) ?? Screens.Primary;
+            return screen is null ? null : MacScreen.Usable(screen.Bounds.Width, screen.Bounds.Height, screen.Scaling);
+        }
+        catch (Exception) { return null; }
+    }
+
+    /// <summary>The Fit my screen, Aspect ratio and Resolution buttons: shown for a runner that lists the output
+    /// sizes its engine draws (mac.display). Fit my screen only when it draws any size (the screen's shape); Aspect
+    /// ratio only when it draws more than one shape. The choice is the runner's own launch variable, the one the
+    /// Resolution row of Game settings sets, so the two always agree.</summary>
+    private void UpdateDisplayState()
+    {
+        var display = Selected is { } p ? _catalog.Extras(p).Display : null;
+        ResolutionButton.IsVisible = ResolutionButton.IsEnabled = display != null;
+        FitScreenButton.IsVisible = FitScreenButton.IsEnabled = display is { AnySize: true };
+        AspectButton.IsVisible = display != null && MacDisplay.Aspects(display).Count > 1;
+        if (display == null) return;
+        var value = LaunchVariable(display.Env);
+        var fit = MacDisplay.IsFit(value);
+        var screen = fit ? CurrentScreen() : null;
+        AspectButton.IsEnabled = AspectButton.IsVisible && !fit;   // the screen decides the shape
+        FitScreenButton.Content = fit ? "Fit my screen: ON" : "Fit my screen: OFF";
+        AspectButton.Content = $"Aspect ratio: {MacDisplay.AspectLabel(value, screen)}";
+        ResolutionButton.Content = $"Resolution: {MacDisplay.SizeLabel(value, screen)}";
+        ToolTip.SetTip(FitScreenButton,
+            "On: at each start the launcher sizes the game to the display it is on, in that display's shape (32:9 on a " +
+            "super-ultrawide, 16:10 on a MacBook below the notch), so the picture fills it with no black bars and " +
+            "nothing stretched. Resolution then picks how tall (1080 by default). Off: the runner's own size.");
+        ToolTip.SetTip(AspectButton,
+            "Click to cycle the picture's shape: default (the runner's own), then each shape this runner draws, such as " +
+            "16:9, 21:9 or 32:9. Pick your screen's shape: the game draws its picture and HUD in it, with no black bars " +
+            "and nothing stretched. It applies at the next start.");
+        ToolTip.SetTip(ResolutionButton,
+            "Click to cycle the output sizes of the chosen aspect ratio. A larger size is sharper and costs more GPU " +
+            "time. It is the same setting as Resolution in Game settings, and applies at the next start.");
+    }
+
+    private void FitScreen_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).Display is not { AnySize: true } display) return;
+        SetDisplaySize(display, MacDisplay.IsFit(LaunchVariable(display.Env)) ? null : MacDisplay.Fit);
+    }
+
+    private void Aspect_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).Display is not { } display) return;
+        SetDisplaySize(display, MacDisplay.NextAspect(display, LaunchVariable(display.Env)));
+    }
+
+    private void Resolution_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile || _catalog.Extras(profile).Display is not { } display) return;
+        var value = LaunchVariable(display.Env);
+        SetDisplaySize(display, MacDisplay.NextSize(display, value, MacDisplay.IsFit(value) ? CurrentScreen() : null));
+    }
+
+    /// <summary>Saves the choice (null: the runner's own). A shape other than 16:9, or Fit my screen, clears a fit
+    /// choice of the runner's window, so the launch shows the picture whole (<see cref="MacDisplay.FillShape"/>).</summary>
+    private void SetDisplaySize(MacRunnerDisplay display, string? value)
+    {
+        var problem = SetLaunchVariable(display.Env, value);
+        if (problem == null && display.FillEnv != "" && (MacDisplay.IsFit(value) || !MacDisplay.Is16By9(value))
+            && LaunchVariable(display.FillEnv) is { } fill && fill != display.FillValue)
+            problem = SetLaunchVariable(display.FillEnv, null);
+        if (problem != null) Log("[!] Not saved: " + problem);
+        UpdateDisplayState();
+        UpdateGameSettings();
     }
 
     private void Console_Click(object? sender, RoutedEventArgs e)

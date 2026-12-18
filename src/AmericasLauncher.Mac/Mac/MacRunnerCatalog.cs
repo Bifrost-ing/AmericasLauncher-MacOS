@@ -12,7 +12,8 @@ namespace AmericasLauncher.Mac;
 /// ShaderConverterEnv: the variable that gets the path of Apple's Metal Shader Converter, for setup and launch.
 /// RayTracingEnv: the runner's switch for the game's ray tracing (MacBox's MACBOX_BVH_BUILDER, on by default); the
 /// Ray tracing button sets it to 0. GameDirIni: an ini file (relative to the source folder) whose game_dir line the
-/// runner reads instead of an argument (larp-macos's config/macos.ini); the launcher writes the game folder there.</summary>
+/// runner reads instead of an argument (larp-macos's config/macos.ini); the launcher writes the game folder there.
+/// Display: the output sizes the runner's engine draws (mac.display), for the Aspect ratio and Resolution buttons.</summary>
 public sealed record MacRunnerExtras(
     string BuiltFile,
     IReadOnlyList<string> Checks,
@@ -24,7 +25,8 @@ public sealed record MacRunnerExtras(
     string RayTracingEnv = "",
     string GameDirIni = "",
     IReadOnlyDictionary<string, string>? Env = null,
-    MacRunnerTool? Tool = null)
+    MacRunnerTool? Tool = null,
+    MacRunnerDisplay? Display = null)
 {
     /// <summary>Variables the launcher sets for this runner's setup and every launch (mac.env); the player's launch
     /// options win over them.</summary>
@@ -100,6 +102,11 @@ public sealed class MacRunnerCatalog
                 mac.TryGetProperty("tool", out var tool) && tool.ValueKind == JsonValueKind.Object && Str(tool, "command") != ""
                     ? new MacRunnerTool(Str(tool, "label"), Str(tool, "reinstallLabel"), Str(tool, "command"),
                         Str(tool, "done"), Str(tool, "hint"))
+                    : null,
+                mac.TryGetProperty("display", out var display) && display.ValueKind == JsonValueKind.Object
+                    && Str(display, "env") != "" && List(display, "sizes").Where(s => MacDisplay.Parse(s) != null).ToList() is { Count: > 0 } sizes
+                    ? new MacRunnerDisplay(Str(display, "env"), sizes, Str(display, "fillEnv"), Str(display, "fillValue"),
+                        display.TryGetProperty("anySize", out var any) && any.ValueKind == JsonValueKind.True)
                     : null);
         }
     }

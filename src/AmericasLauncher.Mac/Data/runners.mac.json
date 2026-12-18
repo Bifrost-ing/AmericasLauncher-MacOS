@@ -364,7 +364,14 @@
         "done": "target/metal-fsr4/x86_64-windows/winmac_metal.dll",
         "hint": "Sets up AMD's FSR 4 upscaler for WinMac through a community Metal port (its v4.7 release): a 31 MB download and about a minute of building. Needs macOS 26 or newer and Xcode's Metal toolchain. Once installed, FSR 4 Lite upscales by default; Game Settings, Picture, Upscaler picks another model."
       },
-      "console": "off"
+      "console": "off",
+      "display": {
+        "env": "WINMAC_OUTPUT",
+        "sizes": ["1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160", "2560x1080", "3440x1440", "3840x1080", "5120x1440"],
+        "fillEnv": "WINMAC_METAL_ASPECT_16_9",
+        "fillValue": "0",
+        "anySize": true
+      }
     }
   },
   {
@@ -428,7 +435,11 @@
       ],
       "upscalers": [],
       "winePrefix": "target/wineprefix-play",
-      "console": "off"
+      "console": "off",
+      "display": {
+        "env": "WINMAC_OUTPUT_SIZE",
+        "sizes": ["1280x720", "1664x936", "1920x1080"]
+      }
     }
   },
   {
@@ -608,7 +619,11 @@
       "winePrefix": "",
       "console": "s",
       "consoleFirst": true,
-      "shaderConverterEnv": "BAREMETAL_MSC_DYLIB"
+      "shaderConverterEnv": "BAREMETAL_MSC_DYLIB",
+      "display": {
+        "env": "BAREMETAL_OUTPUT",
+        "sizes": ["1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160"]
+      }
     }
   },
   {

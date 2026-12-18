@@ -170,19 +170,26 @@ public static class MacGameSettings
         ["off"] = new Dictionary<string, string?>(),
     };
 
+    /// <summary>WinMac's ultrawide output sizes, 21:9 and 32:9 (crates/winmac-ultrawide, WinMac 0.1.10).</summary>
+    private static readonly string[] UltrawideSizes = ["2560x1080", "3440x1440", "3840x1080", "5120x1440"];
+
+    private const string UltrawideHint =
+        "The ultrawide sizes (21:9: 2560x1080 and 3440x1440; 32:9: 3840x1080 and 5120x1440) need WinMac 0.1.10 or newer: the game draws its picture and HUD in that shape, for a screen of the same shape. A larger size costs more GPU time: 5120x1440 is close to 3840x2160. fit my screen: the launcher picks the size at each start from the display it is on, in that display's shape.";
+
     /// <summary>WinMac's (sahib453) launch variables, from its README and docs/tuning.md (v0.1.7): Resolution,
     /// Frame-rate cap and Upscaler mode (no longer F10 options), FSR 4, the window, the world's density, shader
     /// preparation and the controls.</summary>
     private static readonly GameSettingEntry[] WinMacLaunch =
     [
-        new(LaunchSection, "WINMAC_OUTPUT", "Resolution", ResolutionHint + " 2560x1440 and 3840x2160 need the Series X console.",
-            ["1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160"], false),
+        new(LaunchSection, "WINMAC_OUTPUT", "Resolution", ResolutionHint + " 2560x1440 and 3840x2160 need the Series X console. " + UltrawideHint,
+            ["fit my screen", "1280x720", "1664x936", "1920x1080", "2560x1440", "3840x2160", .. UltrawideSizes], false,
+            Named(("fit my screen", MacDisplay.Fit))),
         new(LaunchSection, "WINMAC_FRAME_HZ", "Frame-rate cap", FrameRateHint, ["30", "40", "60"], false),
         new(LaunchSection, "WINMAC_UPSCALER_MODE", "Render quality",
             "The size the title draws before the upscaler scales it up. balanced (58 %) is WinMac's default: 1120x624 for 1080p. quality is the title's own size (1280x720 for 1080p), sharper and slower; the percentages lie between.",
             ["quality", "balanced", "59%", "60%", "61%", "62%", "63%", "64%", "65%", "66%"], false),
         new(LaunchSection, "WINMAC_METAL_ASPECT_16_9", "Aspect ratio",
-            "fit 16:9 (WinMac's default) keeps the picture 16:9 with black bars where the window or screen is wider or taller. stretch to fill uses the whole window and can distort the picture.",
+            "fit 16:9 (WinMac's default) keeps the picture 16:9 with black bars where the window or screen is wider or taller. stretch to fill uses the whole window and can distort the picture. With an ultrawide Resolution, default is stretch to fill: the game then draws its picture in that shape.",
             ["fit 16:9", "stretch to fill"], false, Named(("fit 16:9", "1"), ("stretch to fill", "0")), DisplayGroup),
         new(LaunchSection, "WINMAC_METAL_RETINA", "Retina drawing",
             "on (the default) draws at the display's own pixels. Turn it off if the game window stays black.",
